@@ -1,11 +1,11 @@
 {
-  "title": "A night in Graz",
+  "title": "Graz",
   "date": "-175 days",
   "steps": [
     {
       "ability": "travel-app/create-travel-plan",
       "input": {
-        "title": "A night in Graz",
+        "title": "Graz",
         "starts_at": "{{date -145 days}}",
         "ends_at": "{{date -144 days}}"
       },

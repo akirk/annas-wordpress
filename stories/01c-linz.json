@@ -1,11 +1,11 @@
 {
-  "title": "Weekend with Simon and Mira",
+  "title": "Linz",
   "date": "-9 days",
   "steps": [
     {
       "ability": "travel-app/create-travel-plan",
       "input": {
-        "title": "Weekend with Simon and Mira",
+        "title": "Linz",
         "starts_at": "{{date +54 days}}",
         "ends_at": "{{date +56 days}}"
       },
@@ -17,7 +17,7 @@
         "trip_id": "{{linz.trip.id}}",
         "segment": {
           "type": "train",
-          "title": "Vienna to Linz after school",
+          "title": "Vienna to Linz",
           "date": "{{date +54 days}}",
           "time": "16:30"
         }
@@ -29,7 +29,7 @@
         "trip_id": "{{linz.trip.id}}",
         "segment": {
           "type": "activity",
-          "title": "Mira’s puppet show in the living room",
+          "title": "Mira’s puppet show",
           "date": "{{date +55 days}}",
           "time": "11:00"
         }

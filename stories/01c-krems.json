@@ -1,11 +1,11 @@
 {
-  "title": "A box of photographs in Krems",
+  "title": "Krems",
   "date": "-92 days",
   "steps": [
     {
       "ability": "travel-app/create-travel-plan",
       "input": {
-        "title": "A box of photographs in Krems",
+        "title": "Krems",
         "starts_at": "{{date -62 days}}",
         "ends_at": "{{date -62 days}}"
       },
@@ -17,7 +17,7 @@
         "trip_id": "{{krems.trip.id}}",
         "segment": {
           "type": "activity",
-          "title": "Scan pictures at Rosa’s kitchen table",
+          "title": "Scan photos at Rosa’s",
           "date": "{{date -62 days}}",
           "time": "10:30"
         }

@@ -1,11 +1,11 @@
 {
-  "title": "Rovinj with the kids",
+  "title": "Rovinj",
   "date": "-512 days",
   "steps": [
     {
       "ability": "travel-app/create-travel-plan",
       "input": {
-        "title": "Rovinj with the kids",
+        "title": "Rovinj",
         "starts_at": "{{date -482 days}}",
         "ends_at": "{{date -474 days}}"
       },
@@ -29,7 +29,7 @@
         "trip_id": "{{rovinj.trip.id}}",
         "segment": {
           "type": "lodging",
-          "title": "Dora’s aunt’s flat · green shutters",
+          "title": "Dora’s aunt’s flat",
           "date": "{{date -482 days}}",
           "time": "16:00",
           "end_date": "{{date -474 days}}"
@@ -66,7 +66,7 @@
         "trip_id": "{{rovinj.trip.id}}",
         "segment": {
           "type": "activity",
-          "title": "Dinner on the balcony with Dora",
+          "title": "Dinner with Dora",
           "date": "{{date -477 days}}",
           "time": "18:00"
         }
