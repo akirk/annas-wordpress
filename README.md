@@ -93,7 +93,8 @@ Only run trusted stories and plugins. The runner allows write operations.
   Rebuild regularly to keep London upcoming. The story date backdates new
   WordPress posts and recorded messages.
 - A `familypedia/create-person` step can include a `biography` array alongside
-  `input`. Each paragraph becomes an editable WordPress block. Without a
+  `input`. Each paragraph becomes an editable WordPress block. Link to a
+  relative by slug, for example `[Rosa](rosa-leitner)`. Without a
   biography, the person appears in Familypedia’s Stubs list.
 - `memex/capture` appends to the daily note for the story date.
   Its `daily_date` can be reused by `memex/get-note`.

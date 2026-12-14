@@ -206,10 +206,11 @@ function record_conversation($story, $messages, $time) {
 // Familypedia’s creation ability handles facts and relationships only.
 function write_family_page($id, $paragraphs) {
     if ($paragraphs) {
-        $blocks = array_map(static fn($text) =>
-            "<!-- wp:paragraph -->\n<p>".esc_html($text)."</p>\n<!-- /wp:paragraph -->",
-            $paragraphs
-        );
+        $blocks = array_map(static function ($text) {
+            // Familypedia resolves these paths against the current site at render time.
+            $html = preg_replace('/\[([^\]]+)\]\(([a-z0-9-]+)\)/', '<a href="/familypedia/$2/">$1</a>', esc_html($text));
+            return "<!-- wp:paragraph -->\n<p>$html</p>\n<!-- /wp:paragraph -->";
+        }, $paragraphs);
         anna_checked(wp_update_post(wp_slash([
             'ID' => $id,
             'post_content' => implode("\n\n", $blocks),

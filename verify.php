@@ -57,8 +57,16 @@ foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_T
                 $person = $people[$title] ?? throw new RuntimeException("Missing person: $title");
                 $bio = $step['biography'] ?? [];
                 $text = \Family_Wiki\Stubs::detail($person)['biography'];
+                $rendered = \Family_Wiki\Links::filter_content($person->post_content);
+                $plain = preg_replace_callback('/\[([^\]]+)\]\(([^)]+)\)/', static function ($match) use ($rendered) {
+                    $url = home_url('/familypedia/'.$match[2].'/');
+                    if (!str_contains($rendered, 'href="'.$url.'">'.$match[1].'</a>')) {
+                        throw new RuntimeException("Broken family link: $match[0]");
+                    }
+                    return $match[1];
+                }, implode(' ', $bio));
                 if (in_array($person->ID, $stubs, true) !== !$bio ||
-                    trim(preg_replace('/\s+/', ' ', $text)) !== implode(' ', $bio)) {
+                    trim(preg_replace('/\s+/', ' ', $text)) !== $plain) {
                     throw new RuntimeException("Wrong biography or stub status: $title");
                 }
             }
