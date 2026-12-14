@@ -1,0 +1,44 @@
+{
+  "strudel": {
+    "url": "https://unsplash.com/photos/a-slice-of-apple-strudel-on-a-plate-with-plant-wN29cyAuD5w",
+    "src": "https://images.unsplash.com/photo-1776940486660-075c0d30f036",
+    "by": "Yulya F",
+    "alt": "A slice of apple strudel on a white plate"
+  },
+  "kaiserschmarrn": {
+    "url": "https://unsplash.com/photos/brown-and-white-food-in-stainless-steel-bowl-0PRjbLtmIJU",
+    "src": "https://images.unsplash.com/photo-1628412277158-f0f551fc47c3",
+    "by": "Babette Landmesser",
+    "alt": "Kaiserschmarrn dusted with icing sugar at a mountain hut"
+  },
+  "focaccia": {
+    "url": "https://unsplash.com/photos/fresh-focaccia-bread-with-rosemary-on-a-wooden-board-dopPlfxOCOs",
+    "src": "https://images.unsplash.com/photo-1767065887387-0f5b0676123d",
+    "by": "Diego Arenas de Rodrigo",
+    "alt": "Rosemary focaccia on a wooden board"
+  },
+  "pumpkin": {
+    "url": "https://unsplash.com/photos/a-bowl-of-soup-with-pumpkins-and-pumpkin-seeds-R31F-f4clnE",
+    "src": "https://images.unsplash.com/photo-1680798599147-620573ff7ec7",
+    "by": "James Hardman",
+    "alt": "Pumpkin soup topped with toasted pumpkin seeds"
+  },
+  "tiramisu": {
+    "url": "https://unsplash.com/photos/a-slice-of-tiramisu-with-cocoa-powder-and-a-drink-SNgLVJTcInM",
+    "src": "https://images.unsplash.com/photo-1782503708390-4e5fff098d57",
+    "by": "Vlad Krytikov",
+    "alt": "A slice of tiramisu dusted with cocoa"
+  },
+  "schnitzel": {
+    "url": "https://unsplash.com/photos/brown-bread-on-black-frying-pan-E9a4aL-XcDI",
+    "src": "https://images.unsplash.com/photo-1626402639736-298643055a92",
+    "by": "Piet Althoff",
+    "alt": "Two breaded schnitzels frying in a pan"
+  },
+  "risotto": {
+    "url": "https://unsplash.com/photos/mushroom-risotto-with-garlic-and-arugula-noaP9Z9Ta2Y",
+    "src": "https://images.unsplash.com/photo-1791409287840-f56f8611bc84",
+    "by": "Zoshua Colah",
+    "alt": "Mushroom risotto topped with rocket and crisp garlic"
+  }
+}

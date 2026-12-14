@@ -12,7 +12,7 @@
         {
           "ability": "cook-app/save-recipe",
           "input": {
-            "title": "Lemon spaghetti with peas",
+            "title": "Spaghetti al limone con piselli",
             "servings": 4,
             "description": "Felix can make this on his own now.",
             "ingredients": [
@@ -48,7 +48,7 @@
           }
         }
       ],
-      "reply": "Saved as “Lemon spaghetti with peas”. I put the mug of pasta water before the draining step so nobody forgets."
+      "reply": "Saved as “Spaghetti al limone con piselli”. I put the mug of pasta water before the draining step so nobody forgets."
     },
     {
       "prompt": "One more while I remember. Pumpkin soup for four. 800 g Hokkaido, one onion, 750 ml veg stock. Simmer 20 minutes and blend. A teaspoon of Mum’s seed oil on each bowl.",
@@ -56,7 +56,7 @@
         {
           "ability": "cook-app/save-recipe",
           "input": {
-            "title": "Pumpkin soup with seed oil",
+            "title": "Kürbiscremesuppe mit Kernöl",
             "servings": 4,
             "description": "Use the dark green oil Eva brought back from Styria.",
             "ingredients": [
@@ -84,10 +84,11 @@
               "Dice the squash and onion and simmer in the stock until soft, about 20 minutes.",
               "Blend until smooth, season and swirl a spoonful of seed oil into each bowl."
             ]
-          }
+          },
+          "photo": "pumpkin"
         }
       ],
-      "reply": "Saved “Pumpkin soup with seed oil” for four. The oil goes on at the table."
+      "reply": "Saved “Kürbiscremesuppe mit Kernöl” for four. The oil goes on at the table."
     }
   ]
 }

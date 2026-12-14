@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import photos from './photos/credits.json' with { type: 'json' };
 import { ZipWriter, Uint8ArrayReader, Uint8ArrayWriter } from '@zip.js/zip.js';
 
 export function installPlugin(app, name, activate) {
@@ -21,8 +22,13 @@ export const wp = '7.1.3';
 
 export async function packageDemo(apps, landingPage, { beforeInstall = false, site } = {}) {
     const database = 'wp-content/database/.ht.sqlite';
-    if (!beforeInstall && !site) {
-        site = { bytes: await zipFiles({ [database]: readFileSync('cache/site.sqlite') }) };
+    const files = {};
+    if (!site) {
+        files[database] = readFileSync('cache/site.sqlite');
+        for (const key of Object.keys(photos)) {
+            files[`wp-content/uploads/recipes/${key}.jpg`] = readFileSync(`photos/${key}.jpg`);
+        }
+        if (!beforeInstall) site = { bytes: await zipFiles(files) };
     }
     const origin = site?.origin ?? readFileSync('cache/origin', 'utf8');
     const blueprint = {
@@ -53,11 +59,11 @@ export async function packageDemo(apps, landingPage, { beforeInstall = false, si
         ],
     };
 
-    if (beforeInstall) blueprint.filesBeforeInstall = [database];
+    if (beforeInstall) blueprint.filesBeforeInstall = Object.keys(files);
 
     return zipFiles({
         'blueprint.json': Buffer.from(JSON.stringify(blueprint, null, 2)),
-        [site ? 'site.zip' : database]: site?.bytes ?? readFileSync('cache/site.sqlite'),
+        ...(site ? { 'site.zip': site.bytes } : files),
         'restore.php': Buffer.from(readFileSync('restore.php', 'utf8').replace('OLD_ORIGIN', JSON.stringify(origin))),
     });
 }

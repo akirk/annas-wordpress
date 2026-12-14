@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import apps from './apps.json' with { type: 'json' };
@@ -14,6 +14,7 @@ if (full) {
     // directory so the full export never mutates the verified compact build.
     const build = resolve('cache/full-export');
     mkdirSync(build, { recursive: true });
+    cpSync('photos', build + '/photos', { recursive: true });
     for (const file of ['runner.php', 'stories.json']) {
         copyFileSync('cache/' + file, build + '/' + file);
     }

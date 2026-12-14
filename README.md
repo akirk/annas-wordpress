@@ -49,15 +49,19 @@ Only run trusted stories and plugins. The runner allows write operations.
 
 The build produces a native Playground Blueprint Bundle at `dist/anna.zip`.
 Its first step, `importWordPressFiles`, restores a bundled `site.zip` containing
-only `wp-content/database/.ht.sqlite`. The importer replaces wp-content,
+`wp-content/database/.ht.sqlite` and the recipe photos. The importer replaces wp-content,
 so use a fresh Playground. Plugins are downloaded after import. The remaining
 PHP script updates links, including those in encoded conversations.
 
 Both the build and each fresh launch download the public `dist/main` ZIPs
 for the plugins listed in `apps.json`. Launching requires network access.
 Plugin updates can affect older demos. Rebuild to test a snapshot against
-the latest versions. The current stories create no media files. Extend the
-bundle before adding local uploads or other persistent files.
+the latest versions. Recipe photos are stored locally under `photos/` and included
+in the bundle under `wp-content/uploads/recipes/`. Set `photo` on a recipe step
+to a key in [the credits file](photos/credits.json). Each key names a JPEG
+and records its photographer, [Unsplash license](https://unsplash.com/license)
+source page, image URL, and alternative text. The runner sets the featured
+image and saves the credit in its Media Library caption.
 
 On the wpapps.kirk.at server, run `npm run deploy` to build, verify and
 publish the ZIP. This replaces the public file at

@@ -54,6 +54,21 @@ foreach ($refs as $ref) {
 verify_read('memex/get-note',['slug'=>'julias-london-recommendations'],'Padella');
 $expected = [];
 foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_THROW_ON_ERROR) as $story) {
+    foreach ($story['turns'] ?? [$story] as $turn) {
+        foreach ($turn['steps'] ?? [] as $step) {
+            if (!isset($step['photo'])) continue;
+            $title = $step['input']['title'];
+            $recipes = get_posts(['post_type'=>'cb-recipes', 'title'=>$title, 'numberposts'=>1]);
+            $image = $recipes ? get_post_thumbnail_id($recipes[0]) : 0;
+            if (!$image || !is_file(get_attached_file($image)) ||
+                basename(get_attached_file($image)) !== $step['photo'].'.jpg' ||
+                !get_post_meta($image, '_wp_attachment_image_alt', true) ||
+                !str_contains(wp_get_attachment_caption($image), 'unsplash.com') ||
+                !get_the_post_thumbnail($recipes[0], 'thumbnail')) {
+                throw new RuntimeException("Missing recipe photo or credit: $title");
+            }
+        }
+    }
     $prompts = array_column($story['turns'] ?? [$story], 'prompt');
     if ($prompts) {
         $expected[$story['title']] = $prompts;

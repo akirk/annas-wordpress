@@ -88,6 +88,9 @@ function run_steps($steps, $title, &$refs, &$log, $time) {
         } catch (Throwable $e) {
             throw new Exception($title." / $name: ".$e->getMessage(), 0, $e);
         }
+        if (isset($step['photo'])) {
+            attach_recipe_photo($result['id'], $step['photo']);
+        }
         if (isset($step['as'])) {
             $refs[$step['as']] = $result;
         }
@@ -162,4 +165,28 @@ function backdate_contact($username, $time) {
     $wpdb->update($wpdb->prefix.'personal_crm_people', $timestamps, ['id'=>$id]);
     $wpdb->update($wpdb->prefix.'personal_crm_notes', $timestamps, ['person_id'=>$id]);
     $wpdb->update($wpdb->prefix.'personal_crm_people_groups', ['created_at'=>$date], ['person_id'=>$id]);
+}
+
+function attach_recipe_photo($recipe, $key) {
+    $credits = json_decode(file_get_contents('/build/photos/credits.json'), true, 512, JSON_THROW_ON_ERROR);
+    $photo = $credits[$key] ?? throw new Exception("Missing photo credit: $key");
+    $directory = wp_upload_dir()['basedir'].'/recipes';
+    $file = "$directory/$key.jpg";
+    if (!wp_mkdir_p($directory) || !copy("/build/photos/$key.jpg", $file)) {
+        throw new RuntimeException("Cannot install recipe photo: $key");
+    }
+    $attachment = anna_checked(wp_insert_attachment([
+        'post_title' => get_the_title($recipe),
+        'post_mime_type' => 'image/jpeg',
+        'post_excerpt' => sprintf('Photo by <a href="%s">%s on Unsplash</a>', esc_url($photo['url']), esc_html($photo['by'])),
+    ], $file, $recipe, true));
+    // Keep the compact bundle to one web-sized JPEG per dish.
+    require_once ABSPATH.'wp-admin/includes/image.php';
+    add_filter('intermediate_image_sizes_advanced', '__return_empty_array');
+    wp_update_attachment_metadata($attachment, wp_generate_attachment_metadata($attachment, $file));
+    remove_filter('intermediate_image_sizes_advanced', '__return_empty_array');
+    update_post_meta($attachment, '_wp_attachment_image_alt', $photo['alt']);
+    if (!set_post_thumbnail($recipe, $attachment)) {
+        throw new RuntimeException("Cannot set recipe photo: $key");
+    }
 }

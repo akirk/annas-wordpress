@@ -1,14 +1,14 @@
 [
   {
-    "title": "Oma’s apricot dumplings",
+    "title": "Marillenknödel",
     "date": "-532 days",
     "steps": [
       {
         "ability": "cook-app/save-recipe",
         "input": {
-          "title": "Oma’s apricot dumplings",
+          "title": "Marillenknödel",
           "servings": 4,
-          "description": "Helga said the trick was to start with very dry curd.",
+          "description": "Oma Helga always drained the Topfen overnight. Use apricots just ripe enough to pull apart.",
           "categories": [
             "Family recipes"
           ],
@@ -57,15 +57,15 @@
     ]
   },
   {
-    "title": "Dora’s chard and potatoes",
+    "title": "Mangold mit Erdäpfeln",
     "date": "-471 days",
     "steps": [
       {
         "ability": "cook-app/save-recipe",
         "input": {
-          "title": "Dora’s chard and potatoes",
+          "title": "Mangold mit Erdäpfeln",
           "servings": 4,
-          "description": "We ate this on the balcony with the green shutters.",
+          "description": "Dora made this in Rovinj. We ate it on the balcony with the green shutters.",
           "categories": [
             "Rovinj"
           ],
@@ -105,55 +105,71 @@
     ]
   },
   {
-    "title": "Figs on toast",
+    "title": "Frittatensuppe",
     "date": "-466 days",
     "steps": [
       {
         "ability": "cook-app/save-recipe",
         "input": {
-          "title": "Figs on toast",
-          "servings": 2,
-          "description": "Best with the last slice of yesterday’s bread.",
+          "title": "Frittatensuppe",
+          "servings": 4,
+          "description": "I make extra pancakes on Sunday and save two for the soup.",
           "categories": [
-            "Breakfast"
+            "Soups"
           ],
           "ingredients": [
             {
-              "amount": "2",
-              "unit": "slices",
-              "name": "sourdough"
-            },
-            {
-              "amount": "4",
-              "name": "ripe figs"
-            },
-            {
-              "amount": "100",
+              "amount": "80",
               "unit": "g",
-              "name": "ricotta"
+              "name": "flour"
+            },
+            {
+              "amount": "1",
+              "name": "egg"
+            },
+            {
+              "amount": "160",
+              "unit": "ml",
+              "name": "milk"
+            },
+            {
+              "amount": "1",
+              "unit": "pinch",
+              "name": "salt"
             },
             {
               "amount": "1",
               "unit": "tsp",
-              "name": "honey"
+              "name": "butter"
+            },
+            {
+              "amount": "1",
+              "unit": "l",
+              "name": "clear beef broth"
+            },
+            {
+              "amount": "2",
+              "unit": "tbsp",
+              "name": "chopped chives"
             }
           ],
           "instructions": [
-            "Toast bread until the edges catch. Spread with ricotta.",
-            "Tear the figs over the toast and finish with honey."
+            "Whisk the flour, egg, milk and salt into a smooth batter. Rest for 15 minutes.",
+            "Butter a hot pan and cook thin pancakes until golden on both sides. Let them cool, then roll up tightly and slice into fine ribbons.",
+            "Divide the ribbons between four bowls. Pour over the hot broth and scatter with chives."
           ]
         }
       }
     ]
   },
   {
-    "title": "Tagliatelle with sage crumbs",
+    "title": "Tagliatelle al burro e salvia",
     "date": "-349 days",
     "steps": [
       {
         "ability": "cook-app/save-recipe",
         "input": {
-          "title": "Tagliatelle with sage crumbs",
+          "title": "Tagliatelle al burro e salvia",
           "servings": 2,
           "description": "Trying to remember what we had after the lettering walk.",
           "categories": [
@@ -195,64 +211,76 @@
     ]
   },
   {
-    "title": "Red lentil soup with lemon",
+    "title": "Käsespätzle",
     "date": "-302 days",
     "steps": [
       {
         "ability": "cook-app/save-recipe",
         "input": {
-          "title": "Red lentil soup with lemon",
+          "title": "Käsespätzle",
           "servings": 4,
-          "description": "Freezes well. Leave the lemon until serving.",
+          "description": "Matthias brings the Bergkäse back from Vorarlberg. Save the darkest onions for the top.",
           "categories": [
-            "Weeknights"
+            "Family recipes"
           ],
           "ingredients": [
             {
-              "amount": "1",
-              "name": "onion"
+              "amount": "3",
+              "name": "onions"
             },
             {
-              "amount": "1",
-              "unit": "tbsp",
-              "name": "olive oil"
+              "amount": "50",
+              "unit": "g",
+              "name": "butter"
+            },
+            {
+              "amount": "400",
+              "unit": "g",
+              "name": "flour"
+            },
+            {
+              "amount": "4",
+              "name": "eggs"
+            },
+            {
+              "amount": "150",
+              "unit": "ml",
+              "name": "water"
             },
             {
               "amount": "1",
               "unit": "tsp",
-              "name": "cumin"
+              "name": "salt"
             },
             {
-              "amount": "200",
+              "amount": "250",
               "unit": "g",
-              "name": "red lentils"
+              "name": "grated Bergkäse"
             },
             {
-              "amount": "1",
-              "unit": "l",
-              "name": "vegetable stock"
-            },
-            {
-              "amount": "1",
-              "name": "lemon"
+              "amount": "2",
+              "unit": "tbsp",
+              "name": "chopped chives"
             }
           ],
           "instructions": [
-            "Soften the diced onion in oil. Add cumin and stir for a minute.",
-            "Rinse lentils, add with stock and simmer for 20 minutes until soft. Blend and squeeze in lemon to taste."
+            "Slice the onions thinly. Fry slowly in the butter until deep golden, about 25 minutes.",
+            "Beat the flour, eggs, water and salt until the dough bubbles and falls in thick ribbons. Rest for 10 minutes.",
+            "Press batches through a Spätzle maker into simmering salted water. Once they float, cook another minute and lift out with a slotted spoon.",
+            "Layer the hot Spätzle and cheese in a warm dish. Cover briefly to melt the cheese, then top with onions and chives."
           ]
         }
       }
     ]
   },
   {
-    "title": "Eva’s cucumber salad",
+    "title": "Gurkensalat mit Rahm",
     "date": "-256 days",
     "steps": [
       {
         "ability": "cook-app/save-recipe",
         "input": {
-          "title": "Eva’s cucumber salad",
+          "title": "Gurkensalat mit Rahm",
           "servings": 4,
           "description": "Mum slices these so thin you can see the pattern on the plate.",
           "categories": [
@@ -298,13 +326,13 @@
     ]
   },
   {
-    "title": "Kaiserschmarrn for a rainy afternoon",
+    "title": "Kaiserschmarrn",
     "date": "-191 days",
     "steps": [
       {
         "ability": "cook-app/save-recipe",
         "input": {
-          "title": "Kaiserschmarrn for a rainy afternoon",
+          "title": "Kaiserschmarrn",
           "servings": 3,
           "description": "Felix likes the edges almost burnt. Emma picks out every raisin, so I leave them out.",
           "categories": [
@@ -341,18 +369,19 @@
             "Melt butter in a wide pan. Cook the batter covered over medium-low heat until set beneath, then quarter and flip.",
             "Tear into pieces and turn until cooked through and golden. Dust with sugar."
           ]
-        }
+        },
+        "photo": "kaiserschmarrn"
       }
     ]
   },
   {
-    "title": "Styrian bean salad",
+    "title": "Steirischer Käferbohnensalat",
     "date": "-137 days",
     "steps": [
       {
         "ability": "cook-app/save-recipe",
         "input": {
-          "title": "Styrian bean salad",
+          "title": "Steirischer Käferbohnensalat",
           "servings": 4,
           "description": "The jar travels better than the salad bowl.",
           "categories": [
@@ -393,15 +422,15 @@
     ]
   },
   {
-    "title": "Courtyard focaccia",
+    "title": "Focaccia al rosmarino",
     "date": "-105 days",
     "steps": [
       {
         "ability": "cook-app/save-recipe",
         "input": {
-          "title": "Courtyard focaccia",
+          "title": "Focaccia al rosmarino",
           "servings": 8,
-          "description": "Fits the big blue enamel tray.",
+          "description": "For the courtyard supper. Fits the big blue enamel tray.",
           "categories": [
             "Bread"
           ],
@@ -442,67 +471,79 @@
             "Spread in an oiled tray. Rest 30 minutes. Press dimples into the dough, drizzle over remaining oil and scatter rosemary.",
             "Bake at 220°C for 22–26 minutes until golden underneath."
           ]
-        }
+        },
+        "photo": "focaccia"
       }
     ]
   },
   {
-    "title": "Apple and oat jars",
+    "title": "Wiener Schnitzel",
     "date": "-81 days",
     "steps": [
       {
         "ability": "cook-app/save-recipe",
         "input": {
-          "title": "Apple and oat jars",
-          "servings": 2,
-          "description": "Make these the night before an early train.",
+          "title": "Wiener Schnitzel",
+          "servings": 4,
+          "description": "Put the Erdäpfelsalat on the table before the first schnitzel goes into the pan.",
           "categories": [
-            "Breakfast"
+            "Family recipes"
           ],
           "ingredients": [
             {
-              "amount": "90",
-              "unit": "g",
-              "name": "rolled oats"
-            },
-            {
-              "amount": "200",
-              "unit": "ml",
-              "name": "milk"
-            },
-            {
-              "amount": "100",
-              "unit": "g",
-              "name": "plain yoghurt"
+              "amount": "4",
+              "name": "veal cutlets, 150 g each"
             },
             {
               "amount": "1",
-              "name": "apple"
+              "unit": "tsp",
+              "name": "salt"
+            },
+            {
+              "amount": "80",
+              "unit": "g",
+              "name": "flour"
+            },
+            {
+              "amount": "2",
+              "name": "eggs"
+            },
+            {
+              "amount": "150",
+              "unit": "g",
+              "name": "fine dry breadcrumbs"
+            },
+            {
+              "amount": "400",
+              "unit": "g",
+              "name": "clarified butter"
             },
             {
               "amount": "1",
-              "unit": "pinch",
-              "name": "cinnamon"
+              "name": "lemon"
             }
           ],
           "instructions": [
-            "Grate the apple and stir with everything else.",
-            "Divide between two jars, close and refrigerate overnight."
+            "Pound the cutlets evenly to about 4 mm and season with salt. Set out shallow plates of flour, lightly beaten eggs and breadcrumbs.",
+            "Coat each cutlet in flour, shake off the excess, dip in egg and pass loosely through the crumbs without pressing.",
+            "Heat a generous layer of clarified butter in a wide pan. Fry one schnitzel at a time, gently swirling the pan, until golden and cooked through, about 2 minutes per side.",
+            "Drain briefly and serve straight away with lemon wedges."
           ]
-        }
+        },
+        "photo": "schnitzel"
       }
     ]
   },
   {
-    "title": "Emma’s chocolate birthday cake",
+    "title": "Schokoladenkuchen",
     "date": "-50 days",
     "steps": [
       {
         "ability": "cook-app/save-recipe",
         "input": {
-          "title": "Emma’s chocolate birthday cake",
+          "title": "Schokoladenkuchen",
           "servings": 10,
-          "description": "She wants the candles in a spiral this year.",
+          "description": "Emma wants the birthday candles in a spiral this year.",
           "categories": [
             "Baking"
           ],
@@ -557,56 +598,76 @@
     ]
   },
   {
-    "title": "Mustard potatoes from the tray",
+    "title": "Wiener Erdäpfelsalat",
     "date": "-32 days",
     "steps": [
       {
         "ability": "cook-app/save-recipe",
         "input": {
-          "title": "Mustard potatoes from the tray",
+          "title": "Wiener Erdäpfelsalat",
           "servings": 4,
-          "description": "The small ones crisp best.",
+          "description": "The potatoes should still be warm when the dressing goes on.",
           "categories": [
-            "Weeknights"
+            "Salads"
           ],
           "ingredients": [
             {
               "amount": "800",
               "unit": "g",
-              "name": "baby potatoes"
+              "name": "waxy potatoes"
             },
             {
-              "amount": "2",
-              "unit": "tbsp",
-              "name": "mustard"
+              "amount": "1",
+              "name": "small red onion"
+            },
+            {
+              "amount": "180",
+              "unit": "ml",
+              "name": "beef stock"
             },
             {
               "amount": "3",
               "unit": "tbsp",
-              "name": "oil"
+              "name": "white wine vinegar"
             },
             {
               "amount": "1",
               "unit": "tsp",
-              "name": "salt"
+              "name": "Estragon mustard"
+            },
+            {
+              "amount": "1",
+              "unit": "pinch",
+              "name": "sugar"
+            },
+            {
+              "amount": "3",
+              "unit": "tbsp",
+              "name": "sunflower oil"
+            },
+            {
+              "amount": "1",
+              "unit": "pinch",
+              "name": "salt and pepper"
             }
           ],
           "instructions": [
-            "Heat the oven to 210°C. Halve the potatoes and toss with mustard, oil and salt.",
-            "Spread cut side down. Roast for 35–40 minutes, until tender with crisp edges."
+            "Boil the potatoes in their skins until tender, about 25 minutes. Peel while warm and slice thinly into a bowl.",
+            "Finely dice the onion. Stir into the hot stock with vinegar, mustard and sugar, then pour over the potatoes.",
+            "Fold gently until the dressing turns creamy. Add the oil, season and rest for 20 minutes before serving."
           ]
         }
       }
     ]
   },
   {
-    "title": "Pear and walnut loaf",
+    "title": "Birnen-Walnuss-Kuchen",
     "date": "-12 days",
     "steps": [
       {
         "ability": "cook-app/save-recipe",
         "input": {
-          "title": "Pear and walnut loaf",
+          "title": "Birnen-Walnuss-Kuchen",
           "servings": 8,
           "description": "For Thursday when it’s my turn to host.",
           "categories": [
@@ -653,6 +714,130 @@
             "Bake for 45–55 minutes until a skewer comes out clean. Cool on a rack."
           ]
         }
+      }
+    ]
+  },
+  {
+    "title": "Tiramisù",
+    "date": "-62 days",
+    "steps": [
+      {
+        "ability": "cook-app/save-recipe",
+        "input": {
+          "title": "Tiramisù",
+          "servings": 6,
+          "description": "The small glass dish holds two neat layers. I use decaf when the children are having some.",
+          "categories": [
+            "Desserts"
+          ],
+          "ingredients": [
+            {
+              "amount": "250",
+              "unit": "ml",
+              "name": "cooled espresso"
+            },
+            {
+              "amount": "250",
+              "unit": "g",
+              "name": "mascarpone"
+            },
+            {
+              "amount": "200",
+              "unit": "ml",
+              "name": "whipping cream"
+            },
+            {
+              "amount": "45",
+              "unit": "g",
+              "name": "icing sugar"
+            },
+            {
+              "amount": "200",
+              "unit": "g",
+              "name": "savoiardi"
+            },
+            {
+              "amount": "2",
+              "unit": "tbsp",
+              "name": "unsweetened cocoa powder"
+            }
+          ],
+          "instructions": [
+            "Stir the mascarpone with the sugar until smooth. Whip the cream to soft peaks and fold it in.",
+            "Dip each biscuit briefly in the coffee. Line the dish with half the biscuits, spread over half the cream and repeat.",
+            "Cover and chill for at least 6 hours. Dust with cocoa just before serving."
+          ]
+        },
+        "photo": "tiramisu"
+      }
+    ]
+  },
+  {
+    "title": "Risotto ai funghi",
+    "date": "-18 days",
+    "steps": [
+      {
+        "ability": "cook-app/save-recipe",
+        "input": {
+          "title": "Risotto ai funghi",
+          "servings": 4,
+          "description": "We picked up the mushrooms at the Karmelitermarkt on Saturday.",
+          "categories": [
+            "Weeknights"
+          ],
+          "ingredients": [
+            {
+              "amount": "350",
+              "unit": "g",
+              "name": "mixed mushrooms"
+            },
+            {
+              "amount": "2",
+              "unit": "tbsp",
+              "name": "olive oil"
+            },
+            {
+              "amount": "2",
+              "name": "garlic cloves"
+            },
+            {
+              "amount": "1",
+              "name": "small onion"
+            },
+            {
+              "amount": "320",
+              "unit": "g",
+              "name": "Carnaroli rice"
+            },
+            {
+              "amount": "1",
+              "unit": "l",
+              "name": "hot vegetable stock"
+            },
+            {
+              "amount": "40",
+              "unit": "g",
+              "name": "butter"
+            },
+            {
+              "amount": "60",
+              "unit": "g",
+              "name": "grated Parmesan"
+            },
+            {
+              "amount": "1",
+              "unit": "handful",
+              "name": "rocket"
+            }
+          ],
+          "instructions": [
+            "Slice the mushrooms and garlic. Fry in the oil until golden and set aside.",
+            "Soften the diced onion in half the butter. Stir in the rice and toast for two minutes.",
+            "Add hot stock one ladle at a time, stirring often, until the rice is creamy with a little bite, about 18 minutes. Fold in most of the mushrooms.",
+            "Take off the heat and stir in the remaining butter and Parmesan. Top with the reserved mushrooms, garlic and rocket."
+          ]
+        },
+        "photo": "risotto"
       }
     ]
   }

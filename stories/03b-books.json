@@ -28,9 +28,9 @@
         {
           "ability": "cook-app/search-recipes",
           "input": {
-            "search": "Pear and walnut loaf"
+            "search": "Birnen-Walnuss-Kuchen"
           },
-          "expect": "Pear"
+          "expect": "Walnuss"
         },
         {
           "ability": "memex/get-note",

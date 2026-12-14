@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { verifyBundle } from './verify-bundle.mjs';
@@ -36,6 +36,7 @@ try {
 
 mkdirSync('cache', { recursive: true });
 mkdirSync('dist', { recursive: true });
+cpSync('photos', 'cache/photos', { recursive: true });
 for (const file of ['site.sqlite', 'log.json', 'refs.json', 'origin', 'error', 'verified']) {
     rmSync('cache/' + file, { force: true });
 }
