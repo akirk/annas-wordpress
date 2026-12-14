@@ -2,6 +2,7 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
+    "bundle:preview": "node bundle-preview.mjs",
     "deploy": "node deploy.mjs"
   },
   "dependencies": {

@@ -68,3 +68,12 @@ The default is My Apps. All entry points use the same output filename.
 During initial testing My Apps rejected its own `icon_background` property when
 validating the result of `my-apps/get-all`. The restore check uses the
 launcher's public PHP method instead. No plugin code is patched.
+
+## Testing Playground's proposed filesBeforeInstall support
+
+After a successful build, run `npm run bundle:preview` to package the cached
+site as `dist/anna-before-install.zip`. Use a Playground build that supports
+`filesBeforeInstall`. The bundled database starts at
+`wp-content/database/.ht.sqlite` and SQLite handles migration on first boot.
+The remaining PHP step updates site URLs. The normal deploy command continues
+to publish only `dist/anna.zip`.

@@ -17,7 +17,31 @@ export function locateDatabase() {
     return { step: 'runPHP', code: readFileSync('locate-database.php', 'utf8') };
 }
 
-export async function packageDemo(apps, wp, landingPage, checks = []) {
+function restoreDatabaseSteps() {
+    return [
+        {
+            step: 'writeFile',
+            path: '/tmp/anna.sqlite',
+            data: { resource: 'bundled', path: '/database.sqlite' },
+        },
+        locateDatabase(),
+        {
+            step: 'runPHP',
+            code: `<?php
+$path = file_get_contents('/tmp/anna-db-path');
+if (!copy('/tmp/anna.sqlite', $path)) {
+    throw new RuntimeException('Could not restore Anna’s database.');
+}
+unlink('/tmp/anna.sqlite');
+unlink('/tmp/anna-db-path');`,
+        },
+    ];
+}
+
+export const wp = '7.1.3';
+
+export async function packageDemo(apps, landingPage, { checks = [], beforeInstall = false } = {}) {
+    const database = beforeInstall ? 'wp-content/database/.ht.sqlite' : 'database.sqlite';
     const origin = readFileSync('cache/origin', 'utf8');
     const blueprint = {
         $schema: 'https://playground.wordpress.net/blueprint-schema.json',
@@ -32,22 +56,7 @@ export async function packageDemo(apps, wp, landingPage, checks = []) {
         steps: [
             // The restored database already has these plugins active.
             ...Object.entries(apps).map(([app, name]) => installPlugin(app, name, false)),
-            {
-                step: 'writeFile',
-                path: '/tmp/anna.sqlite',
-                data: { resource: 'bundled', path: '/database.sqlite' },
-            },
-            locateDatabase(),
-            {
-                step: 'runPHP',
-                code: `<?php
-$path = file_get_contents('/tmp/anna-db-path');
-if (!copy('/tmp/anna.sqlite', $path)) {
-    throw new RuntimeException('Could not restore Anna’s database.');
-}
-unlink('/tmp/anna.sqlite');
-unlink('/tmp/anna-db-path');`,
-            },
+            ...(beforeInstall ? [] : restoreDatabaseSteps()),
             {
                 step: 'writeFile',
                 path: '/tmp/restore.php',
@@ -58,10 +67,12 @@ unlink('/tmp/anna-db-path');`,
         ],
     };
 
+    if (beforeInstall) blueprint.filesBeforeInstall = [database];
+
     const zip = new ZipWriter(new Uint8ArrayWriter());
     const files = {
         'blueprint.json': Buffer.from(JSON.stringify(blueprint, null, 2)),
-        'database.sqlite': readFileSync('cache/site.sqlite'),
+        [database]: readFileSync('cache/site.sqlite'),
         'restore.php': Buffer.from(readFileSync('restore.php', 'utf8').replace('OLD_ORIGIN', JSON.stringify(origin))),
     };
     for (const [name, data] of Object.entries(files)) {

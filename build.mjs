@@ -3,9 +3,8 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import apps from './apps.json' with { type: 'json' };
-import { installPlugin, locateDatabase, packageDemo } from './package-demo.mjs';
+import { installPlugin, locateDatabase, packageDemo, wp } from './package-demo.mjs';
 
-const wp = '7.1.3';
 const { values: { entry } } = parseArgs({
     options: { entry: { type: 'string', default: 'workspace' } },
 });
@@ -59,8 +58,8 @@ const landingPage = {
     cook: `/cook-app/recipe/${refs.strudel.id}`,
     assistant: '/ai-assistant/conversations/',
 }[entry];
-writeFileSync('cache/restore.zip', await packageDemo(apps, wp, landingPage, [runScript('verify.php')]));
+writeFileSync('cache/restore.zip', await packageDemo(apps, landingPage, { checks: [runScript('verify.php')] }));
 runPlayground('cache/restore.zip');
 if (!existsSync('cache/verified')) throw new Error('Restore checks did not finish');
-writeFileSync('dist/anna.zip', await packageDemo(apps, wp, landingPage));
+writeFileSync('dist/anna.zip', await packageDemo(apps, landingPage));
 console.log('Verified dist/anna.zip');
