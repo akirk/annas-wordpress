@@ -55,6 +55,12 @@ foreach ($refs as $ref) {
         throw new RuntimeException('CRM birthday differs from Familypedia for '.$relative['title']);
     }
 }
+$daily = verify_read('memex/get-note', ['daily_date'=>$refs['kitchenDay']['daily_date']], '117 cm');
+if (!in_array('daily', $daily['tags'], true) ||
+    !str_contains(get_post_field('post_content', $daily['id']), '<strong>12:00</strong>') ||
+    get_post_modified_time('Y-m-d', false, $daily['id']) !== $daily['daily_date']) {
+    throw new RuntimeException('Unexpected daily note tags, timestamp or edit date');
+}
 verify_read('memex/get-note',['slug'=>'julias-london-recommendations'],'Padella');
 $expected = [];
 foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_THROW_ON_ERROR) as $story) {

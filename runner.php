@@ -52,7 +52,10 @@ $stories = json_decode(file_get_contents('/build/stories.json'), true, 512, JSON
 foreach ($stories as $story) {
     $time = current_datetime()->modify($story['date'])->setTime(12, 0);
     $backdate = function($data, $post, $raw, $update) use ($time) {
-        if (!$update) {
+        // Memex creates the daily note first, then saves its content in an update.
+        $daily = $update && $data['post_type'] === \Memex\CPT::POST_TYPE
+            && get_post_meta($post['ID'], \Memex\CPT::META_DAILY, true) === $time->format('Y-m-d');
+        if (!$update || $daily) {
             $data['post_date'] = $time->format('Y-m-d H:i:s');
             $data['post_date_gmt'] = gmdate('Y-m-d H:i:s', $time->getTimestamp());
             $data['post_modified'] = $data['post_date'];
@@ -92,7 +95,19 @@ function run_steps($steps, $title, &$refs, &$log, $time) {
         $input = resolve_input($step['input'] ?? [], $refs);
         $ability = wp_get_ability($name) ?? throw new Exception("Missing $name");
         try {
-            $result = anna_checked($ability->execute($input));
+            if ($name === 'memex/capture') {
+                // Capture uses wp_date() for both the daily note and the visible time.
+                $clock = static fn($value, $format) => in_array($format, ['Y-m-d', 'H:i'], true)
+                    ? $time->format($format) : $value;
+                add_filter('wp_date', $clock, 10, 2);
+                try {
+                    $result = anna_checked($ability->execute($input));
+                } finally {
+                    remove_filter('wp_date', $clock, 10);
+                }
+            } else {
+                $result = anna_checked($ability->execute($input));
+            }
             if (isset($step['expect']) && !str_contains(wp_json_encode($result, JSON_UNESCAPED_UNICODE), $step['expect'])) {
                 throw new Exception('Expected '.$step['expect']);
             }

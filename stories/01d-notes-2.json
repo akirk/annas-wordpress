@@ -66,17 +66,14 @@
     ]
   },
   {
-    "title": "Kitchen measurements",
+    "title": "Measuring up in the kitchen",
     "date": "-268 days",
     "steps": [
       {
-        "ability": "memex/save-note",
+        "ability": "memex/capture",
+        "as": "kitchenDay",
         "input": {
-          "title": "Kitchen measurements",
-          "tags": [
-            "home"
-          ],
-          "content": "Between the window and the upright pipe: 117 cm. Sill 91 cm high. Leave 4 cm for the radiator knob.\n\nMatthias has the measured drawing. Mine is on the back of a school letter."
+          "content": "kitchen window 117 cm to pipe (leave 4 for radiator knob)\nsill 91 cm"
         }
       }
     ]

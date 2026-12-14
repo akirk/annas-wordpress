@@ -34,6 +34,8 @@ Only run trusted stories and plugins. The runner allows write operations.
   WordPress posts and recorded messages.
   Personal CRM groups use the story date. Mark the preferred group with
   `defaultGroup: true` on its creation step.
+- `memex/capture` appends to the daily note for the story date.
+  Its `daily_date` can be reused by `memex/get-note`.
 - On a bulk `personal-crm/add-people` step, `contactDetails` maps each name to
   an `added` date relative to Vienna time and a `birthday` (YYYY-MM-DD or MM-DD).
   The runner updates birthdays by username after the bulk call and backdates
