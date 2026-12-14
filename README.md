@@ -31,8 +31,13 @@ Only run trusted stories and plugins. The runner allows write operations.
   the original type, including integers. Array indices start at zero.
 - `{{date +14 days}}` resolves relative to the build date in Vienna.
   Rebuild regularly to keep London upcoming. The story date backdates new
-  WordPress posts and recorded messages. It does not change the system clock
-  or timestamps in plugin-specific tables.
+  WordPress posts and recorded messages.
+  Personal CRM groups use the story date. Mark the preferred group with
+  `defaultGroup: true` on its creation step.
+- On a bulk `personal-crm/add-people` step, `contactDetails` maps each name to
+  an `added` date relative to Vienna time and a `birthday` (YYYY-MM-DD or MM-DD).
+  The runner updates birthdays by username after the bulk call and backdates
+  each new contact, initial note, and memberships together.
 - `expect` checks for a substring in the JSON result. A failed operation
   or assertion stops the build.
 - For a conversation, use an ordered `turns` array. Each turn has a

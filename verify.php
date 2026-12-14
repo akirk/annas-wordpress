@@ -30,6 +30,27 @@ foreach (['Family', 'Studio Nord'] as $name) {
     }
 }
 verify_read('personal-crm/search-people',['name'=>'Julia Steiner'],'Julia Steiner');
+$crm = \PersonalCRM\PersonalCrm::get_instance();
+if ($crm->get_default_group() !== $refs['family']['slug']) {
+    throw new RuntimeException('Family must be the default CRM group');
+}
+foreach (['family'=>'group','books'=>'group','friends'=>'group','studio'=>'team','print'=>'team'] as $key=>$type) {
+    if ($crm->storage->get_group_type($refs[$key]['slug']) !== $type) {
+        throw new RuntimeException("Wrong CRM context for $key");
+    }
+}
+global $wpdb;
+$contacts = $wpdb->get_results("SELECT name, birthday, created_at FROM {$wpdb->prefix}personal_crm_people");
+$birthdays = array_column($contacts, 'birthday', 'name');
+if (!$contacts || in_array('', $birthdays, true) || count(array_unique(array_column($contacts, 'created_at'))) < 2) {
+    throw new RuntimeException('Missing CRM birthdays or contact history');
+}
+foreach ($refs as $ref) {
+    $relative = $ref['person'] ?? null;
+    if (isset($relative['birth_date']) && isset($birthdays[$relative['title']]) && $birthdays[$relative['title']] !== $relative['birth_date']) {
+        throw new RuntimeException('CRM birthday differs from Familypedia for '.$relative['title']);
+    }
+}
 verify_read('memex/get-note',['slug'=>'julias-london-recommendations'],'Padella');
 $expected = [];
 foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_THROW_ON_ERROR) as $story) {

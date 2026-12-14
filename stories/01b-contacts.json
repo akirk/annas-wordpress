@@ -1,6 +1,6 @@
 {
   "title": "Family and old colleagues",
-  "date": "-230 days",
+  "date": "-714 days",
   "steps": [
     {
       "ability": "personal-crm/create-group",
@@ -8,7 +8,8 @@
       "input": {
         "name": "Family",
         "type": "social"
-      }
+      },
+      "defaultGroup": true
     },
     {
       "ability": "personal-crm/create-group",
@@ -208,6 +209,80 @@
             "note": "Shot the old Studio Nord catalogue. Ask before using his shopfront photos."
           }
         ]
+      },
+      "contactDetails": {
+        "Julia Steiner": {
+          "added": "-683 days 16:40",
+          "birthday": "03-08"
+        },
+        "Eva Berger": {
+          "added": "-707 days 09:12",
+          "birthday": "{{eva.person.birth_date}}"
+        },
+        "Felix Berger": {
+          "added": "-698 days 17:26",
+          "birthday": "{{felix.person.birth_date}}"
+        },
+        "Emma Berger": {
+          "added": "-698 days 17:31",
+          "birthday": "{{emma.person.birth_date}}"
+        },
+        "Max Hofer": {
+          "added": "-324 days 14:06",
+          "birthday": "06-24"
+        },
+        "Nina Weiss": {
+          "added": "-419 days 18:15",
+          "birthday": "11-04"
+        },
+        "Matthias Kern": {
+          "added": "-711 days 20:33",
+          "birthday": "{{matthias.person.birth_date}}"
+        },
+        "Simon Berger": {
+          "added": "-665 days 08:27",
+          "birthday": "{{simon.person.birth_date}}"
+        },
+        "Rosa Leitner": {
+          "added": "-541 days 14:50",
+          "birthday": "{{rosa.person.birth_date}}"
+        },
+        "Clara Berger": {
+          "added": "-57 days 11:24",
+          "birthday": "{{clara.person.birth_date}}"
+        },
+        "Lea Novak": {
+          "added": "-509 days 19:45",
+          "birthday": "09-18"
+        },
+        "Jonas Lang": {
+          "added": "-22 days 17:13",
+          "birthday": "01-14"
+        },
+        "Dora Petrić": {
+          "added": "-579 days 13:06",
+          "birthday": "07-09"
+        },
+        "Aylin Kaya": {
+          "added": "-95 days 21:17",
+          "birthday": "12-21"
+        },
+        "Pia Roth": {
+          "added": "-143 days 10:34",
+          "birthday": "02-18"
+        },
+        "Toni Gruber": {
+          "added": "-271 days 09:14",
+          "birthday": "05-25"
+        },
+        "Elena Conti": {
+          "added": "-356 days 15:23",
+          "birthday": "10-07"
+        },
+        "Tobias Fink": {
+          "added": "-11 days 11:53",
+          "birthday": "08-29"
+        }
       }
     }
   ]

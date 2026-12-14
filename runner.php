@@ -61,7 +61,7 @@ foreach ($stories as $story) {
     add_filter('wp_insert_post_data', $backdate, 10, 4);
     $messages = [];
     foreach ($story['turns'] ?? [$story] as $turn) {
-        $calls = run_steps($turn['steps'] ?? [], $story['title'], $refs, $log);
+        $calls = run_steps($turn['steps'] ?? [], $story['title'], $refs, $log, $time);
         if (isset($turn['prompt'])) {
             append_turn($messages, $turn, $calls);
         }
@@ -74,9 +74,9 @@ foreach ($stories as $story) {
 file_put_contents('/build/refs.json', json_encode($refs));
 file_put_contents('/build/origin', untrailingslashit(site_url()));
 
-function run_steps($steps, $title, &$refs, &$log) {
+function run_steps($steps, $title, &$refs, &$log, $time) {
     $calls = [];
-    foreach ($steps as $step) {
+    foreach ($steps as $index => $step) {
         $name = $step['ability'];
         $input = resolve_input($step['input'] ?? [], $refs);
         $ability = wp_get_ability($name) ?? throw new Exception("Missing $name");
@@ -92,6 +92,21 @@ function run_steps($steps, $title, &$refs, &$log) {
             $refs[$step['as']] = $result;
         }
         $calls[] = $log[] = compact('name','input','result');
+        if ($name === 'personal-crm/create-group' && $result['created']) {
+            configure_group($result['slug'], $step['defaultGroup'] ?? false, $time->modify("+$index minutes"));
+        }
+        if ($name === 'personal-crm/add-people' && isset($step['contactDetails'])) {
+            foreach ($result as $person) {
+                if (!$person['created']) continue;
+                $details = $step['contactDetails'][$person['name']] ?? throw new Exception('Missing details for '.$person['name']);
+                $update = [
+                    'ability' => 'personal-crm/update-person',
+                    'input' => ['username'=>$person['username'], 'birthday'=>$details['birthday']],
+                ];
+                run_steps([$update], $title, $refs, $log, $time);
+                backdate_contact($person['username'], current_datetime()->modify($details['added']));
+            }
+        }
         file_put_contents('/build/log.json', json_encode($log, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
     }
     return $calls;
@@ -121,4 +136,30 @@ function record_conversation($story, $messages, $time) {
         'post_content'=>base64_encode(wp_json_encode($messages, JSON_UNESCAPED_SLASHES))],true));
     update_post_meta($id,'_ai_message_count',count($messages));
     update_post_meta($id,'_ai_title_status','generated');
+}
+
+function configure_group($slug, $default, $time) {
+    global $wpdb;
+    $storage = \PersonalCRM\PersonalCrm::get_instance()->storage;
+    if ($default) {
+        $storage->set_default_group($slug);
+    }
+    $date = $time->format('Y-m-d H:i:s');
+    $fields = ['created_at'=>$date, 'updated_at'=>$date];
+    // The creation ability stores "social", but the Personal filter expects "group".
+    if ($storage->get_group_type($slug) === 'social') {
+        $fields['type'] = 'group';
+    }
+    $wpdb->update($wpdb->prefix.'personal_crm_groups', $fields, ['slug'=>$slug]);
+}
+
+function backdate_contact($username, $time) {
+    global $wpdb;
+    $id = \PersonalCRM\PersonalCrm::get_instance()->storage->get_person_id($username);
+    $date = $time->format('Y-m-d H:i:s');
+    $timestamps = ['created_at'=>$date, 'updated_at'=>$date];
+    // Only the initial note and memberships exist immediately after the bulk call.
+    $wpdb->update($wpdb->prefix.'personal_crm_people', $timestamps, ['id'=>$id]);
+    $wpdb->update($wpdb->prefix.'personal_crm_notes', $timestamps, ['person_id'=>$id]);
+    $wpdb->update($wpdb->prefix.'personal_crm_people_groups', ['created_at'=>$date], ['person_id'=>$id]);
 }
