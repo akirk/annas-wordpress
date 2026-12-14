@@ -1,0 +1,13 @@
+{
+  "title": "Choosing a background for My Apps",
+  "date": "-731 days",
+  "steps": [
+    {
+      "ability": "my-apps/set-background",
+      "input": {
+        "background": "gradient-coral"
+      },
+      "expect": "gradient-coral"
+    }
+  ]
+}

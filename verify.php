@@ -9,6 +9,9 @@ function verify_read($name, $input, $needle) {
     }
     return $result;
 }
+if (\My_Apps\My_Apps::current_background_state_payload()["slug"] !== "gradient-coral") {
+    throw new RuntimeException("My Apps did not restore Anna’s Coral background");
+}
 $launcher = \My_Apps\My_Apps::get_apps();
 file_put_contents('/build/launcher.json',wp_json_encode($launcher, JSON_PRETTY_PRINT));
 foreach (['cook-app','memex','familypedia','ai-assistant','travel-app','personal-crm'] as $slug) {

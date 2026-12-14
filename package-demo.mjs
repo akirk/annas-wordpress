@@ -1,14 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { ZipWriter, Uint8ArrayReader, Uint8ArrayWriter } from '@zip.js/zip.js';
 
-export function installPlugin(app, activate) {
+export function installPlugin(app, name, activate) {
     return {
         step: 'installPlugin',
         pluginData: {
             resource: 'url',
+            caption: `Downloading ${name}`,
             url: `https://codeload.github.com/akirk/${app}/zip/refs/heads/dist/main`,
         },
-        options: { activate, targetFolderName: app },
+        options: { activate, targetFolderName: app, humanReadableName: name },
     };
 }
 
@@ -30,7 +31,7 @@ export async function packageDemo(apps, wp, landingPage, checks = []) {
         landingPage,
         steps: [
             // The restored database already has these plugins active.
-            ...apps.map(app => installPlugin(app, false)),
+            ...Object.entries(apps).map(([app, name]) => installPlugin(app, name, false)),
             {
                 step: 'writeFile',
                 path: '/tmp/anna.sqlite',

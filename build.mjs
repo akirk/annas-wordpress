@@ -40,7 +40,7 @@ for (const file of ['site.sqlite', 'log.json', 'refs.json', 'origin', 'error', '
     rmSync('cache/' + file, { force: true });
 }
 
-const steps = apps.map(app => installPlugin(app, true));
+const steps = Object.entries(apps).map(([app, name]) => installPlugin(app, name, true));
 const stories = readdirSync('stories')
     .filter(file => file.endsWith('.json'))
     .sort()

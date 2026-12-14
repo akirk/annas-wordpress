@@ -1,9 +1,9 @@
-[
-  "ai-assistant",
-  "cook-app",
-  "family-wiki",
-  "memex",
-  "my-apps",
-  "personal-crm",
-  "travel-app"
-]
+{
+  "ai-assistant": "AI Assistant",
+  "cook-app": "Cook App",
+  "family-wiki": "Familypedia",
+  "memex": "Memex",
+  "my-apps": "My Apps",
+  "personal-crm": "Personal CRM",
+  "travel-app": "Travel App"
+}
