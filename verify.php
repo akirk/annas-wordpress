@@ -14,11 +14,15 @@ if (\My_Apps\My_Apps::current_background_state_payload()["slug"] !== "gradient-c
 }
 $launcher = \My_Apps\My_Apps::get_apps();
 file_put_contents('/build/launcher.json',wp_json_encode($launcher, JSON_PRETTY_PRINT));
-foreach (['cook-app','memex','familypedia','ai-assistant','travel-app','personal-crm'] as $slug) {
+foreach (['cook-app','memex','familypedia','ai-assistant','travel-app','personal-crm','collectibles'] as $slug) {
     if (!str_starts_with($launcher[$slug]['url'] ?? '', home_url('/'))) {
         throw new RuntimeException("Missing launcher entry or wrong URL for $slug");
     }
 }
+if (empty($launcher['personal-crm']['hide']) || !empty($launcher['collectibles']['hide'])) {
+    throw new RuntimeException('Unexpected launcher visibility');
+}
+verify_read('collectibles/search-items', ['collection'=>$refs['figures']['id']], 'Football fan');
 verify_read('cook-app/get-recipe',['id'=>$refs['strudel']['id']],'Helga');
 verify_read('familypedia/get-person',['person_id'=>$refs['anna']['person']['id']],'Eva Berger');
 verify_read('travel-app/get-trip',['id'=>$refs['london']['trip']['id']],'Studio Nord design review');
@@ -58,14 +62,21 @@ foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_T
         foreach ($turn['steps'] ?? [] as $step) {
             if (!isset($step['photo'])) continue;
             $title = $step['input']['title'];
-            $recipes = get_posts(['post_type'=>'cb-recipes', 'title'=>$title, 'numberposts'=>1]);
-            $image = $recipes ? get_post_thumbnail_id($recipes[0]) : 0;
+            $figure = $step['ability'] === 'collectibles/add-item';
+            $posts = get_posts(['post_type'=>$figure ? 'coll_item' : 'cb-recipes', 'title'=>$title, 'numberposts'=>1]);
+            $image = $posts ? get_post_thumbnail_id($posts[0]) : 0;
             if (!$image || !is_file(get_attached_file($image)) ||
                 basename(get_attached_file($image)) !== $step['photo'].'.jpg' ||
                 !get_post_meta($image, '_wp_attachment_image_alt', true) ||
-                !str_contains(wp_get_attachment_caption($image), 'unsplash.com') ||
-                !get_the_post_thumbnail($recipes[0], 'thumbnail')) {
-                throw new RuntimeException("Missing recipe photo or credit: $title");
+                !str_contains(wp_get_attachment_caption($image), $figure ? 'pixabay.com' : 'unsplash.com') ||
+                !get_the_post_thumbnail($posts[0], 'thumbnail')) {
+                throw new RuntimeException("Missing photo or credit: $title");
+            }
+            if ($figure) {
+                [$width, $height] = getimagesize(get_attached_file($image));
+                if (!$width || $width !== $height || (int) $posts[0]->post_parent !== $refs["figures"]["id"]) {
+                    throw new RuntimeException("Wrong crop or collection for $title");
+                }
             }
         }
     }

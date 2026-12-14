@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import photos from './photos/credits.json' with { type: 'json' };
+import figures from './photos/figures/credits.json' with { type: 'json' };
 import { ZipWriter, Uint8ArrayReader, Uint8ArrayWriter } from '@zip.js/zip.js';
 
 export function installPlugin(app, name, activate) {
@@ -27,6 +28,9 @@ export async function packageDemo(apps, landingPage, { beforeInstall = false, si
         files[database] = readFileSync('cache/site.sqlite');
         for (const key of Object.keys(photos)) {
             files[`wp-content/uploads/recipes/${key}.jpg`] = readFileSync(`photos/${key}.jpg`);
+        }
+        for (const key of Object.keys(figures)) {
+            files[`wp-content/uploads/figures/${key}.jpg`] = readFileSync(`cache/figure-thumbs/${key}.jpg`);
         }
         if (!beforeInstall) site = { bytes: await zipFiles(files) };
     }

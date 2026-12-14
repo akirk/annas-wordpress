@@ -43,6 +43,8 @@ foreach (get_posts(['post_type'=>['post','page'],'post_status'=>'any','numberpos
 global $wp_rewrite;
 $wp_rewrite->set_permalink_structure('/%postname%/');
 flush_rewrite_rules();
+// The launcher visibility ability currently rejects its own icon_background output.
+update_user_option(get_current_user_id(), \My_Apps\My_Apps::HIDDEN_APPS_OPTION, ["personal-crm"]);
 
 $refs = [];
 $log = [];
@@ -59,6 +61,15 @@ foreach ($stories as $story) {
         return $data;
     };
     add_filter('wp_insert_post_data', $backdate, 10, 4);
+    if (isset($story['collection'])) {
+        $collection = $story['collection'];
+        $refs[$collection['as']] = ['id' => anna_checked(wp_insert_post([
+            'post_type' => \Collectibles\Collection::POST_TYPE,
+            'post_title' => $collection['title'],
+            'post_status' => 'publish',
+            'meta_input' => [\Collectibles\Collection::KIND_META_KEY => \Collectibles\Schema::KIND_OTHER],
+        ], true))];
+    }
     $messages = [];
     foreach ($story['turns'] ?? [$story] as $turn) {
         $calls = run_steps($turn['steps'] ?? [], $story['title'], $refs, $log, $time);
@@ -89,7 +100,7 @@ function run_steps($steps, $title, &$refs, &$log, $time) {
             throw new Exception($title." / $name: ".$e->getMessage(), 0, $e);
         }
         if (isset($step['photo'])) {
-            attach_recipe_photo($result['id'], $step['photo']);
+            attach_photo($result['id'], $step['photo'], $name === 'collectibles/add-item');
         }
         if (isset($step['as'])) {
             $refs[$step['as']] = $result;
@@ -167,26 +178,39 @@ function backdate_contact($username, $time) {
     $wpdb->update($wpdb->prefix.'personal_crm_people_groups', ['created_at'=>$date], ['person_id'=>$id]);
 }
 
-function attach_recipe_photo($recipe, $key) {
-    $credits = json_decode(file_get_contents('/build/photos/credits.json'), true, 512, JSON_THROW_ON_ERROR);
+function attach_photo($post_id, $key, $figure) {
+    $source = $figure ? '/build/photos/figures' : '/build/photos';
+    $credits = json_decode(file_get_contents("$source/credits.json"), true, 512, JSON_THROW_ON_ERROR);
     $photo = $credits[$key] ?? throw new Exception("Missing photo credit: $key");
-    $directory = wp_upload_dir()['basedir'].'/recipes';
+    $directory = wp_upload_dir()['basedir'].($figure ? '/figures' : '/recipes');
     $file = "$directory/$key.jpg";
-    if (!wp_mkdir_p($directory) || !copy("/build/photos/$key.jpg", $file)) {
+    if (!wp_mkdir_p($directory)) {
+        throw new RuntimeException("Cannot create $directory");
+    }
+    if ($figure) {
+        $crop = $photo['crop'];
+        $editor = anna_checked(wp_get_image_editor("$source/$key.jpg"));
+        anna_checked($editor->crop($crop['x'], $crop['y'], $crop['width'], $crop['height']));
+        $editor->set_quality(75);
+        anna_checked($editor->save($file, 'image/jpeg'));
+        if (!wp_mkdir_p('/build/figure-thumbs') || !copy($file, "/build/figure-thumbs/$key.jpg")) {
+            throw new RuntimeException("Cannot export figure photo: $key");
+        }
+    } elseif (!copy("$source/$key.jpg", $file)) {
         throw new RuntimeException("Cannot install recipe photo: $key");
     }
     $attachment = anna_checked(wp_insert_attachment([
-        'post_title' => get_the_title($recipe),
+        'post_title' => get_the_title($post_id),
         'post_mime_type' => 'image/jpeg',
-        'post_excerpt' => sprintf('Photo by <a href="%s">%s on Unsplash</a>', esc_url($photo['url']), esc_html($photo['by'])),
-    ], $file, $recipe, true));
-    // Keep the compact bundle to one web-sized JPEG per dish.
+        'post_excerpt' => sprintf('Photo by <a href="%s">%s on %s</a>', esc_url($photo['url']), esc_html($photo['by']), $figure ? 'Pixabay' : 'Unsplash'),
+    ], $file, $post_id, true));
+    // Keep the compact bundle to one web-sized JPEG per item.
     require_once ABSPATH.'wp-admin/includes/image.php';
     add_filter('intermediate_image_sizes_advanced', '__return_empty_array');
     wp_update_attachment_metadata($attachment, wp_generate_attachment_metadata($attachment, $file));
     remove_filter('intermediate_image_sizes_advanced', '__return_empty_array');
     update_post_meta($attachment, '_wp_attachment_image_alt', $photo['alt']);
-    if (!set_post_thumbnail($recipe, $attachment)) {
-        throw new RuntimeException("Cannot set recipe photo: $key");
+    if (!set_post_thumbnail($post_id, $attachment)) {
+        throw new RuntimeException("Cannot set photo: $key");
     }
 }

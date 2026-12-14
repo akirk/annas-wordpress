@@ -1,0 +1,153 @@
+[
+  {
+    "title": "Hippo with a pocket computer",
+    "date": "-640 days",
+    "collection": {
+      "title": "Ü-Ei figures",
+      "as": "figures"
+    },
+    "steps": [
+      {
+        "ability": "collectibles/add-item",
+        "input": {
+          "collection": "{{figures.id}}",
+          "request_id": "anna-figure-2017653",
+          "title": "Hippo with a pocket computer",
+          "tags": "Happy Hippos",
+          "notes": "The one Simon and I used to fight over. Found it in the bottom of my old pencil case.",
+          "values": {
+            "maker": "Ferrero",
+            "material": "Plastic"
+          }
+        },
+        "photo": "2017653"
+      }
+    ]
+  },
+  {
+    "title": "Dinosaur in an orange hard hat",
+    "date": "-605 days",
+    "steps": [
+      {
+        "ability": "collectibles/add-item",
+        "input": {
+          "collection": "{{figures.id}}",
+          "request_id": "anna-figure-2018424",
+          "title": "Dinosaur in an orange hard hat",
+          "tags": "Dapsy Dinos",
+          "notes": "50 cents at the Naschmarkt. The silver pipe still has all its paint.",
+          "values": {
+            "maker": "Ferrero",
+            "material": "Plastic"
+          }
+        },
+        "photo": "2018424"
+      }
+    ]
+  },
+  {
+    "title": "Elephant with a telephoto lens",
+    "date": "-422 days",
+    "steps": [
+      {
+        "ability": "collectibles/add-item",
+        "input": {
+          "collection": "{{figures.id}}",
+          "request_id": "anna-figure-2018519",
+          "title": "Elephant with a telephoto lens",
+          "tags": "Funny Fants",
+          "notes": "Emma spotted the camera in a whole tray of blue elephants.",
+          "values": {
+            "maker": "Ferrero",
+            "material": "Plastic"
+          }
+        },
+        "photo": "2018519"
+      }
+    ]
+  },
+  {
+    "title": "Penguin with a red pencil",
+    "date": "-312 days",
+    "steps": [
+      {
+        "ability": "collectibles/add-item",
+        "input": {
+          "collection": "{{figures.id}}",
+          "request_id": "anna-figure-2018390",
+          "title": "Penguin with a red pencil",
+          "tags": "Penguins",
+          "notes": "Keep the little green piece in the same bag. It falls off every time I move the shelf.",
+          "values": {
+            "maker": "Ferrero",
+            "material": "Plastic"
+          }
+        },
+        "photo": "2018390"
+      }
+    ]
+  },
+  {
+    "title": "Hippo in a purple suit",
+    "date": "-209 days",
+    "steps": [
+      {
+        "ability": "collectibles/add-item",
+        "input": {
+          "collection": "{{figures.id}}",
+          "request_id": "anna-figure-2017655",
+          "title": "Hippo in a purple suit",
+          "tags": "Happy Hippos",
+          "notes": "Simon sent this one in a matchbox for my birthday.",
+          "values": {
+            "maker": "Ferrero",
+            "material": "Plastic"
+          }
+        },
+        "photo": "2017655"
+      }
+    ]
+  },
+  {
+    "title": "Dinosaur with a first aid kit",
+    "date": "-94 days",
+    "steps": [
+      {
+        "ability": "collectibles/add-item",
+        "input": {
+          "collection": "{{figures.id}}",
+          "request_id": "anna-figure-2018436",
+          "title": "Dinosaur with a first aid kit",
+          "tags": "Dapsy Dinos",
+          "notes": "Swapped a second hard hat for her at the school flea market.",
+          "values": {
+            "maker": "Ferrero",
+            "material": "Plastic"
+          }
+        },
+        "photo": "2018436"
+      }
+    ]
+  },
+  {
+    "title": "Football fan in an armchair",
+    "date": "-18 days",
+    "steps": [
+      {
+        "ability": "collectibles/add-item",
+        "input": {
+          "collection": "{{figures.id}}",
+          "request_id": "anna-figure-2018191",
+          "title": "Football fan in an armchair",
+          "tags": "Football",
+          "notes": "Felix insists the television needs to face the sofa. He turns it around after every photo.",
+          "values": {
+            "maker": "Ferrero",
+            "material": "Plastic"
+          }
+        },
+        "photo": "2018191"
+      }
+    ]
+  }
+]
