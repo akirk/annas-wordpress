@@ -60,3 +60,17 @@ recipe using its generated post ID.
 The pinned My Apps version rejects its own `icon_background` property when
 validating the result of `my-apps/get-all`. The restore check uses the
 launcher's public PHP method instead. No plugin code is patched.
+
+## Publish a secret Gist
+
+With GitHub CLI authenticated to github.com with the gist scope, run
+
+```sh
+npm run publish:gist
+```
+
+This builds and verifies the demo, creates a new secret Gist containing only
+`blueprint.json`, then prints the Gist and Playground links. Anyone with the
+link can read the entire snapshot. Each run creates a separate Gist.
+Use `npm run publish:gist -- --entry cook` or `--entry assistant` to change
+the landing page. Ordinary `npm run build` stays local.
