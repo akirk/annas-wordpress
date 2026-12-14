@@ -4,16 +4,18 @@
   "turns": [
     {
       "prompt": "Who did I lend The Summer Book to?",
+      "intro": "I’ll check your lending list.",
       "steps": [
         {
           "ability": "memex/get-note",
           "input": {
             "title": "Borrowed and lent"
           },
-          "expect": "Lea"
+          "expect": "Lea",
+          "as": "loans"
         }
       ],
-      "reply": "Lea upstairs has it. You also wrote down that you still have Jonas’s folding table and Pia’s bone folder."
+      "reply": "**Lea** has it, according to [Borrowed and lent]({{loans.view_url}})."
     }
   ]
 }

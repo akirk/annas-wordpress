@@ -4,6 +4,7 @@
   "turns": [
     {
       "prompt": "How much of my second day in London is actually free?",
+      "intro": "I’ll check your London itinerary for day two.",
       "steps": [
         {
           "ability": "travel-app/list-trips",
@@ -17,13 +18,15 @@
           "input": {
             "id": "{{london.trip.id}}"
           },
-          "expect": "Studio Nord design review"
+          "expect": "Studio Nord design review",
+          "as": "itinerary"
         }
       ],
-      "reply": "Your Studio Nord design review runs from 10 am to 1 pm. The rest of the day is open on your itinerary."
+      "reply": "The [Studio Nord design review]({{itinerary.segments.0.app_url}}) runs from 10 am to 1 pm. The rest of the day is clear on your [itinerary]({{itinerary.url}})."
     },
     {
       "prompt": "Wasn’t I going to meet someone afterwards?",
+      "intro": "I’ll look for lunch plans in your London notes.",
       "steps": [
         {
           "ability": "memex/search-notes",
@@ -38,13 +41,15 @@
           "input": {
             "id": "{{matches.notes.0.id}}"
           },
-          "expect": "Padella"
+          "expect": "Padella",
+          "as": "lunchNote"
         }
       ],
-      "reply": "You saved a note from Julia Steiner. She can meet you at Padella near Borough Market at 1:30. You left it off the itinerary."
+      "reply": "Julia Steiner can meet you at **Padella at 1:30 pm**, near Borough Market. You saved it in [Julia’s London recommendations]({{lunchNote.view_url}}) and left it off the itinerary."
     },
     {
       "prompt": "Julia from the studio? When did she move over there?",
+      "intro": "I’ll check your contact note for Julia.",
       "steps": [
         {
           "ability": "personal-crm/search-people",
@@ -59,14 +64,15 @@
           "input": {
             "username": "{{colleague.Julia Steiner.0.username}}"
           },
-          "expect": "2022"
+          "expect": "2022",
+          "as": "juliaContact"
         }
       ],
-      "reply": "Yes, the art director you shared a desk with in Vienna. Your contact note says she moved to London in 2022."
+      "reply": "Yes, [Julia Steiner]({{juliaContact.url}}) shared a desk with you at Studio Nord in Vienna. She moved to London in **2022**."
     },
     {
       "prompt": "Oh, that long already! What was the walk she suggested?",
-      "reply": "Your note says to follow the Thames west from Borough Market to Tate Modern. It doesn’t say whether the walk was Julia’s idea or yours."
+      "reply": "[Your note]({{lunchNote.view_url}}) says to walk along the river from Borough Market to Tate Modern. It doesn’t say whose idea it was."
     },
     {
       "prompt": "Can you draft a quick text? I don’t want to promise half one if we run late.",

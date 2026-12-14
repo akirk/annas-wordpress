@@ -8,6 +8,7 @@
     },
     {
       "prompt": "For four of us it’s 400 g spaghetti, 200 g frozen peas, a lemon, three tablespoons of olive oil and 60 g Parmesan. Peas go in for the last two minutes. He always saves a mug of pasta water.",
+      "intro": "I’ll save Felix’s version for four, including his pasta water trick.",
       "steps": [
         {
           "ability": "cook-app/save-recipe",
@@ -45,13 +46,19 @@
               "Boil spaghetti in salted water. Add peas for the last two minutes.",
               "Save a mug of pasta water and drain. Toss with lemon zest, juice, olive oil and grated Parmesan. Loosen with pasta water."
             ]
-          }
+          },
+          "as": "spaghetti"
         }
       ],
-      "reply": "Saved as “Spaghetti al limone con piselli”. I put the mug of pasta water before the draining step so nobody forgets."
+      "reply": "Saved. The recipe says to set aside a mug of pasta water before draining.",
+      "navigate": {
+        "url": "{{spaghetti.view_url}}",
+        "link_text": "Spaghetti al limone con piselli"
+      }
     },
     {
       "prompt": "One more while I remember. Pumpkin soup for four. 800 g Hokkaido, one onion, 750 ml veg stock. Simmer 20 minutes and blend. A teaspoon of Mum’s seed oil on each bowl.",
+      "intro": "I’ll add the soup to your cookbook too.",
       "steps": [
         {
           "ability": "cook-app/save-recipe",
@@ -85,10 +92,15 @@
               "Blend until smooth, season and swirl a spoonful of seed oil into each bowl."
             ]
           },
-          "photo": "pumpkin"
+          "photo": "pumpkin",
+          "as": "pumpkinSoup"
         }
       ],
-      "reply": "Saved “Kürbiscremesuppe mit Kernöl” for four. The oil goes on at the table."
+      "reply": "Saved for four, with a teaspoon of pumpkin seed oil on each bowl.",
+      "navigate": {
+        "url": "{{pumpkinSoup.view_url}}",
+        "link_text": "Kürbiscremesuppe mit Kernöl"
+      }
     }
   ]
 }

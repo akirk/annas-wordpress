@@ -4,6 +4,7 @@
   "turns": [
     {
       "prompt": "The London dates are finally confirmed. Five weeks from today, four nights. Can you put that in Travel App?",
+      "intro": "I’ll add the four nights to Travel App.",
       "steps": [
         {
           "ability": "travel-app/create-travel-plan",
@@ -15,10 +16,15 @@
           }
         }
       ],
-      "reply": "London is in your trips for four nights. Do you have any fixed appointments yet?"
+      "reply": "London is on your itinerary for four nights. Any appointments to add?",
+      "navigate": {
+        "url": "{{london.trip.url}}",
+        "link_text": "London itinerary"
+      }
     },
     {
       "prompt": "The morning after I arrive, block ten to one for the Studio Nord design review. London time. We always run over.",
+      "intro": "I’ll block out the full three hours on your second day.",
       "steps": [
         {
           "ability": "travel-app/add-itinerary-item",
@@ -31,10 +37,15 @@
               "time": "10:00",
               "end_time": "13:00"
             }
-          }
+          },
+          "as": "review"
         }
       ],
-      "reply": "I added the review from 10 am to 1 pm local time on your second day."
+      "reply": "Added the Studio Nord design review from 10 am to 1 pm, London time.",
+      "navigate": {
+        "url": "{{review.item.app_url}}",
+        "link_text": "Studio Nord design review"
+      }
     },
     {
       "prompt": "Julia Steiner just texted. She can meet me at Padella by Borough Market at half one. Maybe walk to Tate Modern along the river after. Keep that somewhere?",
@@ -42,6 +53,7 @@
     },
     {
       "prompt": "Just a note for now. I need to see where the review is first.",
+      "intro": "I’ll save the lunch and walk together in Memex.",
       "steps": [
         {
           "ability": "memex/save-note",
@@ -52,10 +64,15 @@
               "food"
             ],
             "content": "Julia Steiner suggests Padella near Borough Market after the Studio Nord review. She can meet me there at half past one. Walk along the river to Tate Modern afterwards."
-          }
+          },
+          "as": "londonNote"
         }
       ],
-      "reply": "Saved both ideas in Memex under “Julia’s London recommendations”. The review is still the only appointment on your itinerary."
+      "reply": "Saved both ideas. I left lunch off your [London itinerary]({{london.trip.url}}).",
+      "navigate": {
+        "url": "{{londonNote.view_url}}",
+        "link_text": "Julia’s London recommendations"
+      }
     }
   ]
 }

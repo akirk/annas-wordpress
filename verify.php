@@ -109,7 +109,8 @@ foreach ($chats as $chat) {
     $messages = json_decode($body, true, 512, JSON_THROW_ON_ERROR);
     $prompts = [];
     $replies = 0;
-    $calls = $results = [];
+    $calls = $results = $links = $suggestions = [];
+    $sources = [];
     foreach ($messages as $message) {
         if (is_string($message['content'])) {
             $prompts[] = $message['content'];
@@ -117,16 +118,37 @@ foreach ($chats as $chat) {
         }
         foreach ($message['content'] as $block) {
             switch ($block['type']) {
-                case 'text': $replies++; break;
-                case 'tool_use': $calls[] = $block['id']; break;
-                case 'tool_result': $results[] = $block['tool_use_id']; break;
+                case 'text':
+                    if (count($message['content']) === 1) $replies++;
+                    if (str_contains($block['text'], '{{')) throw new RuntimeException("Unresolved reference in $chat->post_title");
+                    preg_match_all('/\[[^\]]+\]\(([^)]+)\)/', $block['text'], $matches);
+                    foreach ($matches[1] as $url) {
+                        if (!str_starts_with($url, home_url('/')) || !isset($sources[$url])) {
+                            throw new RuntimeException("Unverified link in $chat->post_title: $url");
+                        }
+                        $links[] = $url;
+                    }
+                    break;
+                case 'tool_use':
+                    $calls[] = $block['id'];
+                    if ($block['name'] === 'navigate') $suggestions[] = $block['input']['url'];
+                    break;
+                case 'tool_result':
+                    $results[] = $block['tool_use_id'];
+                    $payload = json_decode($block['content'], true, 512, JSON_THROW_ON_ERROR);
+                    if (isset($payload['ability'], $payload['result'])) {
+                        array_walk_recursive($payload['result'], static function ($value) use (&$sources) {
+                            if (is_string($value) && str_starts_with($value, home_url('/'))) $sources[$value] = true;
+                        });
+                    }
+                    break;
             }
         }
     }
     if (($expected[$chat->post_title] ?? null) !== $prompts || count($prompts) !== $replies || $calls !== $results || $calls !== array_unique($calls)) {
         throw new RuntimeException("Incomplete conversation: $chat->post_title");
     }
-    if (!str_contains($body, home_url()) || !str_contains($body, 'tool_result')) {
+    if (!$links || array_diff($suggestions, $links)) {
         throw new Exception("Missing restored links or results in $chat->post_title");
     }
 }

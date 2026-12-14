@@ -102,10 +102,23 @@ Only run trusted stories and plugins. The runner allows write operations.
   each new contact, initial note, and memberships together.
 - `expect` checks for a substring in the JSON result. A failed operation
   or assertion stops the build.
-- For a conversation, use an ordered `turns` array. Each turn has a
-  `prompt`, optional `steps` and a `reply`. The prose is authored. The calls
-  and results are recorded from WordPress between each prompt and reply.
-  Visitors need a provider to ask new questions.
+
+### Assistant conversations
+
+Each story’s `turns` array pairs Anna’s `prompt` with an authored `reply`.
+For a turn with `steps`, add a short `intro` explaining what the assistant
+will check or change. The runner uses AI Assistant’s executor to discover
+abilities, inspect their schemas and run the calls. Visitors can read the
+saved conversation without a provider. They need one to ask new questions.
+
+Link to records returned during the conversation. For example, a step
+saved as `loans` makes `[Borrowed and lent]({{loans.view_url}})` available
+in the reply. The restore check verifies that each link points to a URL
+returned by an earlier call on the restored site.
+
+After a write, add `navigate` to the turn with `url` and `link_text`.
+The runner calls the navigation tool after saving and records the clickable
+suggestion. See [Thursday at ours](stories/03b-books.json) for both patterns.
 
 ## Photos
 

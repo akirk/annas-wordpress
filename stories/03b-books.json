@@ -4,33 +4,38 @@
   "turns": [
     {
       "prompt": "What did we settle on for book club?",
+      "intro": "I’ll check the book club note and your reading list.",
       "steps": [
         {
           "ability": "memex/get-note",
           "input": {
             "title": "Thursday book club · next pick"
           },
-          "expect": "Dora"
+          "expect": "Dora",
+          "as": "bookClub"
         },
         {
           "ability": "memex/get-note",
           "input": {
             "title": "Books to take on a train"
           },
-          "expect": "Szab"
+          "expect": "Szab",
+          "as": "readingList"
         }
       ],
-      "reply": "The Door by Magda Szabó. Pia suggested it, and Dora’s bringing her translation notes. You’re hosting."
+      "reply": "Pia suggested [The Door by Magda Szabó]({{readingList.view_url}}). Your [book club note]({{bookClub.view_url}}) says you’re hosting and Dora’s bringing her translation notes."
     },
     {
       "prompt": "I want to bake the pear loaf. Anything else I said I’d do?",
+      "intro": "I’ll check the recipe and your hosting notes.",
       "steps": [
         {
           "ability": "cook-app/search-recipes",
           "input": {
             "search": "Birnen-Walnuss-Kuchen"
           },
-          "expect": "Walnuss"
+          "expect": "Walnuss",
+          "as": "pearCake"
         },
         {
           "ability": "memex/get-note",
@@ -40,10 +45,11 @@
           "expect": "chairs"
         }
       ],
-      "reply": "Borrow two chairs and have tea for Aylin. Your pear and walnut loaf serves eight. Allow about an hour for baking, plus cooling time."
+      "reply": "Borrow **two extra chairs** and have **tea for Aylin** ready, according to your [Thursday note]({{bookClub.view_url}}). The [pear and walnut loaf]({{pearCake.recipes.0.view_url}}) serves eight."
     },
     {
       "prompt": "Add that to my list. And return Pia’s bone folder!",
+      "intro": "I’ll make a Thursday checklist in Memex.",
       "steps": [
         {
           "ability": "memex/save-note",
@@ -55,10 +61,15 @@
             ],
             "content": "- [ ] Borrow two chairs\n- [ ] Bake the pear and walnut loaf early enough to cool\n- [ ] Put out tea for Aylin\n- [ ] Leave Pia’s bone folder by the door\n\n[[Thursday book club · next pick]]"
           },
-          "expect": "Thursday"
+          "expect": "Thursday",
+          "as": "checklist"
         }
       ],
-      "reply": "I made a Thursday checklist in Memex. The bone folder is on it too."
+      "reply": "Added the chairs, tea and baking. I also put Pia’s bone folder on the list.",
+      "navigate": {
+        "url": "{{checklist.view_url}}",
+        "link_text": "Thursday checklist"
+      }
     }
   ]
 }

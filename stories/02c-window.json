@@ -4,16 +4,18 @@
   "turns": [
     {
       "prompt": "Would a 115 cm cabinet fit under the kitchen window?",
+      "intro": "I’ll check your kitchen measurements in Memex.",
       "steps": [
         {
           "ability": "memex/get-note",
           "input": {
             "daily_date": "{{kitchenDay.daily_date}}"
           },
-          "expect": "117 cm"
+          "expect": "117 cm",
+          "as": "measurements"
         }
       ],
-      "reply": "No, it’s 2 cm too wide. You’ve got 113 cm once you leave room for the radiator knob."
+      "reply": "No, it’s **2 cm too wide**. [Your measurements]({{measurements.view_url}}) give you 117 cm to the pipe. Leaving 4 cm for the radiator knob brings that down to 113 cm."
     }
   ]
 }

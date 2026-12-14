@@ -73,29 +73,32 @@ foreach ($stories as $story) {
             'meta_input' => [\Collectibles\Collection::KIND_META_KEY => \Collectibles\Schema::KIND_OTHER],
         ], true))];
     }
-    $messages = [];
+    $chat = null;
     foreach ($story['turns'] ?? [$story] as $turn) {
-        $calls = run_steps($turn['steps'] ?? [], $story['title'], $refs, $log, $time);
         if (isset($turn['prompt'])) {
-            append_turn($messages, $turn, $calls);
+            $chat ??= new AnnaChat();
+            $chat->start($turn);
         }
+        run_steps($turn['steps'] ?? [], $story['title'], $refs, $log, $time, $chat);
+        $chat?->finish($turn, $refs);
     }
-    if ($messages) {
-        record_conversation($story, $messages, $time->getTimestamp());
+    if ($chat) {
+        record_conversation($story, $chat->messages, $time->getTimestamp());
     }
     remove_filter('wp_insert_post_data', $backdate, 10);
 }
 file_put_contents('/build/refs.json', json_encode($refs));
 file_put_contents('/build/origin', untrailingslashit(site_url()));
 
-function run_steps($steps, $title, &$refs, &$log, $time) {
-    $calls = [];
+function run_steps($steps, $title, &$refs, &$log, $time, ?AnnaChat $chat = null) {
     foreach ($steps as $index => $step) {
         $name = $step['ability'];
         $input = resolve_input($step['input'] ?? [], $refs);
         $ability = wp_get_ability($name) ?? throw new Exception("Missing $name");
         try {
-            if ($name === 'memex/capture') {
+            if ($chat) {
+                $result = $chat->execute($name, $input);
+            } elseif ($name === 'memex/capture') {
                 // Capture uses wp_date() for both the daily note and the visible time.
                 $clock = static fn($value, $format) => in_array($format, ['Y-m-d', 'H:i'], true)
                     ? $time->format($format) : $value;
@@ -120,7 +123,7 @@ function run_steps($steps, $title, &$refs, &$log, $time) {
         if (isset($step['as'])) {
             $refs[$step['as']] = $result;
         }
-        $calls[] = $log[] = compact('name','input','result');
+        $log[] = compact('name','input','result');
         if ($name === 'personal-crm/create-group' && $result['created']) {
             configure_group($result['slug'], $step['defaultGroup'] ?? false, $time->modify("+$index minutes"));
         }
@@ -138,23 +141,70 @@ function run_steps($steps, $title, &$refs, &$log, $time) {
         }
         file_put_contents('/build/log.json', json_encode($log, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
     }
-    return $calls;
 }
 
-function append_turn(&$messages, $turn, $calls) {
-    $messages[] = ['role'=>'user','content'=>$turn['prompt']];
-    foreach ($calls as $call) {
-        $id = 'call' . count($messages);
-        $messages[] = ['role'=>'assistant','content'=>[[
-            'type'=>'tool_use', 'id'=>$id, 'name'=>'ability',
-            'input'=>['action'=>'execute','ability'=>$call['name'],'arguments'=>$call['input']],
-        ]]];
-        $messages[] = ['role'=>'user','content'=>[[
-            'type'=>'tool_result', 'tool_use_id'=>$id,
-            'content'=>wp_json_encode($call['result'], JSON_UNESCAPED_SLASHES),
-        ]]];
+// Run chat tools through the same executor as AI Assistant. Reuse discovery
+// within a conversation, but keep each saved conversation self-contained.
+class AnnaChat {
+    public array $messages = [];
+    private array $categories = [];
+    private array $abilities = [];
+    private string $intro = '';
+    private \AI_Assistant\Executor $executor;
+
+    function __construct() {
+        $this->executor = new \AI_Assistant\Executor(new \AI_Assistant\Tools());
     }
-    $messages[] = ['role'=>'assistant','content'=>[['type'=>'text','text'=>$turn['reply']]]];
+
+    function start($turn) {
+        $this->messages[] = ['role'=>'user', 'content'=>$turn['prompt']];
+        $this->intro = $turn['intro'] ?? '';
+    }
+
+    private function tool($name, $input) {
+        $result = $this->executor->execute_tool($name, $input);
+        $id = 'call' . count($this->messages);
+        $blocks = [];
+        if ($this->intro !== '') {
+            $blocks[] = ['type'=>'text', 'text'=>$this->intro];
+            $this->intro = '';
+        }
+        $blocks[] = ['type'=>'tool_use', 'id'=>$id, 'name'=>$name, 'input'=>$input];
+        $this->messages[] = ['role'=>'assistant', 'content'=>$blocks];
+        $this->messages[] = ['role'=>'user', 'content'=>[[
+            'type'=>'tool_result', 'tool_use_id'=>$id,
+            'content'=>wp_json_encode($result, JSON_UNESCAPED_SLASHES),
+        ]]];
+        return $result;
+    }
+
+    function execute($name, $input) {
+        $category = explode('/', $name)[0];
+        if (!isset($this->categories[$category])) {
+            $list = $this->tool('ability', ['action'=>'list', 'category'=>$category]);
+            $this->categories[$category] = array_column($list['abilities'], 'id');
+        }
+        if (!in_array($name, $this->categories[$category], true)) {
+            throw new RuntimeException("Assistant did not discover $name");
+        }
+        if (!isset($this->abilities[$name])) {
+            $this->tool('ability', ['action'=>'get', 'ability'=>$name]);
+            $this->abilities[$name] = true;
+        }
+        return $this->tool('ability', ['action'=>'execute', 'ability'=>$name, 'arguments'=>$input])['result'];
+    }
+
+    function finish($turn, $refs) {
+        $reply = preg_replace_callback('/{{[^{}]+}}/', fn($match) => resolve_input($match[0], $refs), $turn['reply']);
+        if (isset($turn['navigate'])) {
+            $this->intro = $reply;
+            $link = $this->tool('navigate', resolve_input($turn['navigate'], $refs));
+            // Match chat-execution.js getNavigationSuggestionContent on replay.
+            $url = str_replace(')', '%29', $link['url']);
+            $reply = "You can open [{$link['link_text']}]($url).";
+        }
+        $this->messages[] = ['role'=>'assistant', 'content'=>[['type'=>'text', 'text'=>$reply]]];
+    }
 }
 
 function record_conversation($story, $messages, $time) {

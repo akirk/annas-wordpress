@@ -4,49 +4,56 @@
   "turns": [
     {
       "prompt": "I’m doing the captions for the family album. Did we ever work out who the other girl on the bicycle was?",
+      "intro": "I’ll look for what Rosa said about the photo.",
       "steps": [
         {
           "ability": "memex/get-note",
           "input": {
             "title": "Rosa identified the girl"
           },
-          "expect": "Leopold"
+          "expect": "Leopold",
+          "as": "rosaNote"
         }
       ],
-      "reply": "Rosa identified herself next to Helga. She said the bike was their father Leopold’s. The note doesn’t say either girl was riding it."
+      "reply": "It was **Rosa**, next to Helga. [Your note from Rosa]({{rosaNote.view_url}}) says the bicycle belonged to their father, Leopold."
     },
     {
       "prompt": "Right. How old were they?",
+      "intro": "I’ll check both birth dates in Familypedia.",
       "steps": [
         {
           "ability": "familypedia/list-people",
           "input": {
             "search": "Rosa"
           },
-          "expect": "Rosa"
+          "expect": "Rosa",
+          "as": "rosaSearch"
         },
         {
           "ability": "familypedia/get-person",
           "input": {
             "person_id": "{{helga.person.id}}"
           },
-          "expect": "1937"
+          "expect": "1937",
+          "as": "helgaEntry"
         }
       ],
-      "reply": "Helga was born in April 1937 and Rosa in November 1940. In 1958 they would have been 20 or 21 and 17 or 18. Do we know the month?"
+      "reply": "In 1958, [Helga]({{helgaEntry.person.url}}) was 20 or 21 and [Rosa]({{rosaSearch.people.0.url}}) was 17 or 18. Do you know the month?"
     },
     {
       "prompt": "No. What’s actually written on the back?",
+      "intro": "I’ll check your transcription.",
       "steps": [
         {
           "ability": "memex/get-note",
           "input": {
             "title": "The back of the photo"
           },
-          "expect": "Regen"
+          "expect": "Regen",
+          "as": "photoBack"
         }
       ],
-      "reply": "“Stein, nach dem Regen, 1958”. Just the place, “after the rain”, and the year."
+      "reply": "“Stein, nach dem Regen, 1958”. [The pencil inscription]({{photoBack.view_url}}) gives the place and year, but no month."
     },
     {
       "prompt": "Give me a caption. Keep the German.",
@@ -58,6 +65,7 @@
     },
     {
       "prompt": "That one! Save it so I can show Rosa before we go to print.",
+      "intro": "I’ll save that version in Memex with a checkbox for reading it to Rosa.",
       "steps": [
         {
           "ability": "memex/save-note",
@@ -69,10 +77,15 @@
               "archive"
             ]
           },
-          "expect": "Stein"
+          "expect": "Stein",
+          "as": "captionNote"
         }
       ],
-      "reply": "Saved in Memex as “Album caption · Stein, 1958” with a reminder in the note to check the wording with Rosa."
+      "reply": "Saved the caption and linked it to [Rosa’s account]({{rosaNote.view_url}}).",
+      "navigate": {
+        "url": "{{captionNote.view_url}}",
+        "link_text": "Album caption · Stein, 1958"
+      }
     }
   ]
 }

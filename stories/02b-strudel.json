@@ -4,27 +4,30 @@
   "turns": [
     {
       "prompt": "Did I ever write down how much flour we used for Oma’s strudel? Emma swears it was half a kilo.",
+      "intro": "I’ll check the flour and serving size in your cookbook.",
       "steps": [
         {
           "ability": "cook-app/search-recipes",
           "input": {
             "search": "Apfelstrudel"
           },
-          "expect": "Helga"
+          "expect": "Helga",
+          "as": "strudelMatches"
         },
         {
           "ability": "cook-app/get-recipe",
           "input": {
-            "id": "{{strudel.id}}"
+            "id": "{{strudelMatches.recipes.0.id}}"
           },
-          "expect": "flour"
+          "expect": "flour",
+          "as": "originalStrudel"
         }
       ],
-      "reply": "You wrote down 250 g for one strudel, which serves six. Half a kilo would make two."
+      "reply": "[Oma Helga’s Apfelstrudel]({{originalStrudel.view_url}}) takes **250 g of flour** for six servings. Emma’s half kilo would make two."
     },
     {
       "prompt": "Ah, we’ll need two then. Can you do the maths for me?",
-      "reply": "For two strudels, use 500 g flour, 250 ml warm water, 4 tbsp oil, 2 kg tart apples, 160 g butter, 160 g breadcrumbs and 120 g cinnamon sugar. I left Oma’s original recipe at six servings."
+      "reply": "For two strudels, about 12 servings, double [Oma’s recipe]({{originalStrudel.view_url}}).\n\n- **Dough** — 500 g flour, 250 ml warm water, 4 tbsp oil\n- **Filling** — 2 kg tart apples, 160 g butter, 160 g breadcrumbs, 120 g cinnamon sugar"
     }
   ]
 }
