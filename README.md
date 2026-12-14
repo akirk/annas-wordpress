@@ -59,9 +59,11 @@ Plugin updates can affect older demos. Rebuild to test a snapshot against
 the latest versions. Recipe photos are stored locally under `photos/` and included
 in the bundle under `wp-content/uploads/recipes/`. Set `photo` on a recipe step
 to a key in [the credits file](photos/credits.json). Each key names a JPEG
-and records its photographer, [Unsplash license](https://unsplash.com/license)
-source page, image URL, and alternative text. The runner sets the featured
-image and saves the credit in its Media Library caption.
+and records its photographer, source page, image URL, and alternative text.
+Recipe images default to [Unsplash](https://unsplash.com/license). The
+Marillenknödel photo by fotogoocom comes from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marillenkn%C3%B6del_-_panoramio.jpg)
+under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The runner sets
+the featured image and includes the credit and any license link in the Media Library caption.
 
 The first story in `stories/02e-figures.json` creates the Ü-Ei collection.
 Each `collectibles/add-item` step references a photo in

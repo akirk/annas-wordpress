@@ -65,10 +65,18 @@ foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_T
             $figure = $step['ability'] === 'collectibles/add-item';
             $posts = get_posts(['post_type'=>$figure ? 'coll_item' : 'cb-recipes', 'title'=>$title, 'numberposts'=>1]);
             $image = $posts ? get_post_thumbnail_id($posts[0]) : 0;
+            $caption = $image ? wp_get_attachment_caption($image) : '';
+            $credit = $figure ? 'pixabay.com' : 'unsplash.com';
+            if ($step['photo'] === 'marillenknoedel') {
+                $credit = 'commons.wikimedia.org';
+                if (!str_contains($caption, 'fotogoocom') || !str_contains($caption, 'https://creativecommons.org/licenses/by/3.0/')) {
+                    throw new RuntimeException("Missing attribution for $title");
+                }
+            }
             if (!$image || !is_file(get_attached_file($image)) ||
                 basename(get_attached_file($image)) !== $step['photo'].'.jpg' ||
                 !get_post_meta($image, '_wp_attachment_image_alt', true) ||
-                !str_contains(wp_get_attachment_caption($image), $figure ? 'pixabay.com' : 'unsplash.com') ||
+                !str_contains($caption, $credit) ||
                 !get_the_post_thumbnail($posts[0], 'thumbnail')) {
                 throw new RuntimeException("Missing photo or credit: $title");
             }

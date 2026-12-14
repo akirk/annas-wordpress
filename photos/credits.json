@@ -40,5 +40,14 @@
     "src": "https://images.unsplash.com/photo-1791409287840-f56f8611bc84",
     "by": "Zoshua Colah",
     "alt": "Mushroom risotto topped with rocket and crisp garlic"
+  },
+  "marillenknoedel": {
+    "url": "https://commons.wikimedia.org/wiki/File:Marillenkn%C3%B6del_-_panoramio.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Marillenkn%C3%B6del_-_panoramio.jpg/500px-Marillenkn%C3%B6del_-_panoramio.jpg",
+    "by": "fotogoocom",
+    "alt": "Marillenknödel in golden breadcrumbs, one cut open to show the apricot",
+    "source": "Wikimedia Commons",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
   }
 }

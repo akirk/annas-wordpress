@@ -5,6 +5,7 @@
     "steps": [
       {
         "ability": "cook-app/save-recipe",
+        "photo": "marillenknoedel",
         "input": {
           "title": "Marillenknödel",
           "servings": 4,

@@ -199,10 +199,15 @@ function attach_photo($post_id, $key, $figure) {
     } elseif (!copy("$source/$key.jpg", $file)) {
         throw new RuntimeException("Cannot install recipe photo: $key");
     }
+    $sourceName = $photo['source'] ?? ($figure ? 'Pixabay' : 'Unsplash');
+    $caption = sprintf('Photo by <a href="%s">%s on %s</a>', esc_url($photo['url']), esc_html($photo['by']), esc_html($sourceName));
+    if (isset($photo['licenseUrl'])) {
+        $caption .= sprintf(' (<a href="%s">%s</a>)', esc_url($photo['licenseUrl']), esc_html($photo['license']));
+    }
     $attachment = anna_checked(wp_insert_attachment([
         'post_title' => get_the_title($post_id),
         'post_mime_type' => 'image/jpeg',
-        'post_excerpt' => sprintf('Photo by <a href="%s">%s on %s</a>', esc_url($photo['url']), esc_html($photo['by']), $figure ? 'Pixabay' : 'Unsplash'),
+        'post_excerpt' => $caption,
     ], $file, $post_id, true));
     // Keep the compact bundle to one web-sized JPEG per item.
     require_once ABSPATH.'wp-admin/includes/image.php';
