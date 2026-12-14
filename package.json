@@ -1,9 +1,10 @@
 {
   "private": true,
   "scripts": {
-    "build": "python3 build.py"
+    "build": "node build.mjs"
   },
   "dependencies": {
-    "@wp-playground/cli": "3.1.50"
+    "@wp-playground/cli": "3.1.50",
+    "adm-zip": "0.6.1"
   }
 }

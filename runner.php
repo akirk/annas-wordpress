@@ -84,6 +84,7 @@ foreach ($stories as $story) {
     remove_filter('wp_insert_post_data', $backdate, 10);
 }
 file_put_contents('/build/refs.json', json_encode($refs));
+file_put_contents('/build/origin', untrailingslashit(site_url()));
 
 function record_conversation($story, $calls, $time) {
     $messages = [['role'=>'user','content'=>$story['prompt']]];

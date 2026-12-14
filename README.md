@@ -6,7 +6,7 @@ No API keys, production database or private plugin checkouts are required.
 
 ## Build
 
-Use Node 24, npm, Python 3 with sqlite3, and curl. From this directory run
+Use Node 24 and npm. From this directory run
 
 ```sh
 npm ci
