@@ -3,6 +3,7 @@
   "scripts": {
     "build": "node build.mjs",
     "bundle:preview": "node bundle-preview.mjs",
+    "bundle:import": "node bundle-import.mjs",
     "deploy": "node deploy.mjs"
   },
   "dependencies": {

@@ -40,9 +40,9 @@ unlink('/tmp/anna-db-path');`,
 
 export const wp = '7.1.3';
 
-export async function packageDemo(apps, landingPage, { checks = [], beforeInstall = false } = {}) {
+export async function packageDemo(apps, landingPage, { checks = [], beforeInstall = false, site } = {}) {
     const database = beforeInstall ? 'wp-content/database/.ht.sqlite' : 'database.sqlite';
-    const origin = readFileSync('cache/origin', 'utf8');
+    const origin = site?.origin ?? readFileSync('cache/origin', 'utf8');
     const blueprint = {
         $schema: 'https://playground.wordpress.net/blueprint-schema.json',
         meta: {
@@ -54,9 +54,15 @@ export async function packageDemo(apps, landingPage, { checks = [], beforeInstal
         login: true,
         landingPage,
         steps: [
+            // The importer replaces wp-content, so install any external plugins afterwards.
+            ...(site ? [{
+                step: 'importWordPressFiles',
+                wordPressFilesZip: { resource: 'bundled', path: '/site.zip' },
+                ...(site.pathInZip ? { pathInZip: site.pathInZip } : {}),
+            }] : []),
             // The restored database already has these plugins active.
             ...Object.entries(apps).map(([app, name]) => installPlugin(app, name, false)),
-            ...(beforeInstall ? [] : restoreDatabaseSteps()),
+            ...(beforeInstall || site ? [] : restoreDatabaseSteps()),
             {
                 step: 'writeFile',
                 path: '/tmp/restore.php',
@@ -69,14 +75,17 @@ export async function packageDemo(apps, landingPage, { checks = [], beforeInstal
 
     if (beforeInstall) blueprint.filesBeforeInstall = [database];
 
-    const zip = new ZipWriter(new Uint8ArrayWriter());
-    const files = {
+    return zipFiles({
         'blueprint.json': Buffer.from(JSON.stringify(blueprint, null, 2)),
-        [database]: readFileSync('cache/site.sqlite'),
+        [site ? 'site.zip' : database]: site?.bytes ?? readFileSync('cache/site.sqlite'),
         'restore.php': Buffer.from(readFileSync('restore.php', 'utf8').replace('OLD_ORIGIN', JSON.stringify(origin))),
-    };
+    });
+}
+
+export async function zipFiles(files) {
+    const zip = new ZipWriter(new Uint8ArrayWriter());
     for (const [name, data] of Object.entries(files)) {
-        await zip.add(name, new Uint8ArrayReader(data));
+        await zip.add(name, new Uint8ArrayReader(data), name.endsWith('.zip') ? { level: 0 } : {});
     }
     return zip.close();
 }
