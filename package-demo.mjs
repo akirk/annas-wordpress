@@ -1,19 +1,19 @@
-import { readFileSync, writeFileSync } from 'node:fs';
-import AdmZip from 'adm-zip';
+import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 
-export function packageDemo(archives, wp, landingPage) {
-    const site = new AdmZip();
-    site.addFile('wp-content/database/.ht.sqlite', readFileSync('cache/site.sqlite'));
-    for (const [app, archive] of archives) {
-        for (const file of archive.getEntries()) {
-            if (file.isDirectory) continue;
-            // Replace GitHub's revision-specific root with the installed plugin slug.
-            const path = file.entryName.slice(file.entryName.indexOf('/') + 1);
-            site.addFile(`wp-content/plugins/${app}/${path}`, file.getData());
-        }
-    }
-    const zip = site.toBuffer();
-    writeFileSync('cache/site.zip', zip);
+export function installPlugin(app, activate) {
+    return {
+        step: 'installPlugin',
+        pluginData: {
+            resource: 'url',
+            url: `https://codeload.github.com/akirk/${app}/zip/refs/heads/dist/main`,
+        },
+        options: { activate, targetFolderName: app },
+    };
+}
+
+export function packageDemo(apps, wp, landingPage) {
+    const database = gzipSync(readFileSync('cache/site.sqlite'));
     const origin = readFileSync('cache/origin', 'utf8');
     return {
         $schema: 'https://playground.wordpress.net/blueprint-schema.json',
@@ -26,22 +26,17 @@ export function packageDemo(archives, wp, landingPage) {
         login: true,
         landingPage,
         steps: [
-            { step: 'writeFile', path: '/tmp/anna.b64', data: zip.toString('base64') },
+            // The restored database already has these plugins active.
+            ...apps.map(app => installPlugin(app, false)),
+            { step: 'writeFile', path: '/tmp/anna.b64', data: database.toString('base64') },
             {
                 step: 'runPHP',
                 code: `<?php
-file_put_contents('/tmp/anna.zip', base64_decode(file_get_contents('/tmp/anna.b64'), true));
-unlink('/tmp/anna.b64');`,
-            },
-            {
-                step: 'runPHP',
-                code: `<?php
-$zip = new ZipArchive;
-if ($zip->open('/tmp/anna.zip') !== true || !$zip->extractTo('/wordpress')) {
-    throw new Exception('Could not restore Anna’s WordPress');
+$db = gzdecode(base64_decode(file_get_contents('/tmp/anna.b64'), true));
+if (!$db || file_put_contents('/wordpress/wp-content/database/.ht.sqlite', $db) !== strlen($db)) {
+    throw new Exception('Could not restore Anna’s database');
 }
-$zip->close();
-unlink('/tmp/anna.zip');`,
+unlink('/tmp/anna.b64');`,
             },
             {
                 step: 'runPHP',

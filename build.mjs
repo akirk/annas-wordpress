@@ -2,9 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import AdmZip from 'adm-zip';
 import apps from './apps.json' with { type: 'json' };
-import { packageDemo } from './package-demo.mjs';
+import { installPlugin, packageDemo } from './package-demo.mjs';
 
 const wp = '7.1.3';
 const { values: { entry } } = parseArgs({
@@ -12,25 +11,6 @@ const { values: { entry } } = parseArgs({
 });
 if (!['workspace', 'cook', 'assistant'].includes(entry)) {
     throw new Error('Expected --entry workspace, cook or assistant');
-}
-
-async function pluginArchive(app, revision) {
-    const path = `cache/${app}.zip`;
-    const cached = existsSync(path);
-    let bytes;
-    if (cached) {
-        bytes = readFileSync(path);
-    } else {
-        const response = await fetch(`https://codeload.github.com/akirk/${app}/zip/${revision}`);
-        if (!response.ok) throw new Error(`Downloading ${app} failed with HTTP ${response.status}`);
-        bytes = Buffer.from(await response.arrayBuffer());
-    }
-    const archive = new AdmZip(bytes);
-    if (archive.getZipComment() !== revision) {
-        throw new Error(`Wrong revision for ${app}. Clear ${path} and retry.`);
-    }
-    if (!cached) writeFileSync(path, bytes);
-    return archive;
 }
 
 function runPlayground(name, blueprint) {
@@ -62,16 +42,7 @@ for (const file of ['site.sqlite', 'log.json', 'refs.json', 'origin', 'error', '
     rmSync('cache/' + file, { force: true });
 }
 
-const archives = new Map();
-const steps = [];
-for (const [app, revision] of Object.entries(apps)) {
-    archives.set(app, await pluginArchive(app, revision));
-    steps.push({
-        step: 'installPlugin',
-        pluginData: { resource: 'vfs', path: `/build/${app}.zip` },
-        options: { activate: true, targetFolderName: app },
-    });
-}
+const steps = apps.map(app => installPlugin(app, true));
 const stories = readdirSync('stories')
     .filter(file => file.endsWith('.json'))
     .sort()
@@ -89,7 +60,7 @@ const landingPage = {
     cook: `/cook-app/recipe/${refs.strudel.id}`,
     assistant: '/ai-assistant/conversations/',
 }[entry];
-const blueprint = packageDemo(archives, wp, landingPage);
+const blueprint = packageDemo(apps, wp, landingPage);
 runPlayground('restore', {
     ...blueprint,
     steps: [...blueprint.steps, runScript('verify.php')],

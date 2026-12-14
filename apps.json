@@ -1,9 +1,9 @@
-{
-  "ai-assistant": "bfe24fd688d0be2926771b3d3fbb14cf72c4ceba",
-  "cook-app": "8e40ddfe30d35fcacf3911429e1757beeb623b0f",
-  "family-wiki": "4072b87d85e255f32672b7831d1fb57545a26742",
-  "memex": "fd16633f2b4c7e4ca6b4a247c34245c2a7d2bfcd",
-  "my-apps": "23e54808e39f7261c8ec005fbe8c8da456664cb7",
-  "personal-crm": "51cd15041d695f4278fb4f0181bbe398764bfe0a",
-  "travel-app": "a9d5814f6056832ea2909337292da80b210b017e"
-}
+[
+  "ai-assistant",
+  "cook-app",
+  "family-wiki",
+  "memex",
+  "my-apps",
+  "personal-crm",
+  "travel-app"
+]

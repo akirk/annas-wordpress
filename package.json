@@ -5,7 +5,6 @@
     "publish:gist": "node publish-gist.mjs"
   },
   "dependencies": {
-    "@wp-playground/cli": "3.1.50",
-    "adm-zip": "0.6.1"
+    "@wp-playground/cli": "3.1.50"
   }
 }

@@ -13,9 +13,7 @@ npm ci
 npm run build
 ```
 
-The first build downloads the pinned public distribution commits in
-`apps.json` and WordPress. Remove the corresponding cached ZIP when changing
-a revision. The CLI runs twice. The first instance creates the site and the
+The CLI runs twice. The first instance creates the site and the
 second restores and checks it before replacing the output. See `cache/error`
 for PHP failures. The CLI needs a few GB of free memory.
 
@@ -46,7 +44,11 @@ URL, percent encoded, as the `blueprint-url` query parameter to
 the database in a **fresh, disposable Playground**. Never apply it to a
 Playground with data you want to keep.
 
-The archive contains the SQLite database and the seven plugin distributions.
+The JSON embeds only the compressed SQLite database and setup instructions.
+Both the build and each fresh launch download the public `dist/main` ZIPs
+for the plugins listed in `apps.json`. Launching requires network access.
+Plugin updates can affect older demos. Rebuild to test a snapshot against
+the latest versions.
 WordPress and its default theme come from Playground. The current stories
 create no media files. Extend the exporter before adding local uploads or
 apps that write other persistent files. The restore step adjusts the launcher
@@ -57,7 +59,7 @@ To generate the same installation with another landing page, use
 Each build replaces the same output file. The cookbook opens the strudel
 recipe using its generated post ID.
 
-The pinned My Apps version rejects its own `icon_background` property when
+During initial testing My Apps rejected its own `icon_background` property when
 validating the result of `my-apps/get-all`. The restore check uses the
 launcher's public PHP method instead. No plugin code is patched.
 
