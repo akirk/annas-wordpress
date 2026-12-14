@@ -53,24 +53,6 @@
           "Bake at 190°C for 35–40 minutes."
         ]
       }
-    },
-    {
-      "ability": "personal-crm/add-people",
-      "input": {
-        "people": [
-          {
-            "name": "Julia Steiner",
-            "location": "London",
-            "role": "Art director",
-            "note": "We shared a desk at Studio Nord in Vienna. Moved to London in 2022. Always knows where to eat."
-          },
-          {
-            "name": "Eva Berger",
-            "location": "Vienna",
-            "note": "Mum. Ask about the photos from Krems."
-          }
-        ]
-      }
     }
   ]
 }

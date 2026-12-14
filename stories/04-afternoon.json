@@ -1,44 +1,76 @@
 {
   "title": "A free afternoon by the Thames",
   "date": "-1 day",
-  "prompt": "What could I do after my meeting in London? I think someone suggested a place nearby.",
-  "reply": "Your Studio Nord review ends at 1 pm. Julia Steiner, your old colleague who lives in London, suggested Padella near Borough Market at 1:30. You saved a walking idea too. Follow the river west to Tate Modern after lunch.",
-  "steps": [
+  "turns": [
     {
-      "ability": "travel-app/list-trips",
-      "input": {
-        "status": "upcoming"
-      },
-      "expect": "London"
+      "prompt": "How much of my second day in London is actually free?",
+      "steps": [
+        {
+          "ability": "travel-app/list-trips",
+          "input": {
+            "status": "upcoming"
+          },
+          "expect": "London"
+        },
+        {
+          "ability": "travel-app/get-trip",
+          "input": {
+            "id": "{{london.trip.id}}"
+          },
+          "expect": "Studio Nord design review"
+        }
+      ],
+      "reply": "Your Studio Nord design review runs from 10 am to 1 pm. The rest of the day is open on your itinerary."
     },
     {
-      "ability": "travel-app/get-trip",
-      "input": {
-        "id": "{{london.trip.id}}"
-      },
-      "expect": "Studio Nord design review"
+      "prompt": "Wasn’t I going to meet someone afterwards?",
+      "steps": [
+        {
+          "ability": "memex/search-notes",
+          "as": "matches",
+          "input": {
+            "query": "London"
+          },
+          "expect": "Julia"
+        },
+        {
+          "ability": "memex/get-note",
+          "input": {
+            "id": "{{matches.notes.0.id}}"
+          },
+          "expect": "Padella"
+        }
+      ],
+      "reply": "You saved a note from Julia Steiner. She can meet you at Padella near Borough Market at 1:30. You left it off the itinerary."
     },
     {
-      "ability": "memex/search-notes",
-      "as": "matches",
-      "input": {
-        "query": "London"
-      },
-      "expect": "Julia"
+      "prompt": "Julia from the studio? When did she move over there?",
+      "steps": [
+        {
+          "ability": "personal-crm/search-people",
+          "input": {
+            "name": "Julia Steiner"
+          },
+          "expect": "Julia Steiner",
+          "as": "colleague"
+        },
+        {
+          "ability": "personal-crm/get-person",
+          "input": {
+            "username": "{{colleague.Julia Steiner.0.username}}"
+          },
+          "expect": "2022"
+        }
+      ],
+      "reply": "Yes, the art director you shared a desk with in Vienna. Your contact note says she moved to London in 2022."
     },
     {
-      "ability": "memex/get-note",
-      "input": {
-        "id": "{{matches.notes.0.id}}"
-      },
-      "expect": "Padella"
+      "prompt": "Oh, that long already! What was the walk she suggested?",
+      "reply": "Your note says to follow the Thames west from Borough Market to Tate Modern. It doesn’t say whether the walk was Julia’s idea or yours."
     },
     {
-      "ability": "personal-crm/search-people",
-      "input": {
-        "name": "Julia Steiner"
-      },
-      "expect": "Julia Steiner"
+      "prompt": "Can you draft a quick text? I don’t want to promise half one if we run late.",
+      "reply": "“Julia! Would love to catch up over pasta. I’m meant to finish at one, but you know how those reviews go. Can I text you as I’m leaving? Maybe a walk along the river afterwards if you’ve got time?”"
     }
   ]
 }

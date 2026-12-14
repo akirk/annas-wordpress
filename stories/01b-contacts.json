@@ -1,0 +1,80 @@
+{
+  "title": "Family and old colleagues",
+  "date": "-230 days",
+  "steps": [
+    {
+      "ability": "personal-crm/create-group",
+      "as": "family",
+      "input": {
+        "name": "Family",
+        "type": "social"
+      }
+    },
+    {
+      "ability": "personal-crm/create-group",
+      "as": "studio",
+      "input": {
+        "name": "Studio Nord",
+        "type": "team"
+      }
+    },
+    {
+      "ability": "personal-crm/add-people",
+      "input": {
+        "people": [
+          {
+            "name": "Julia Steiner",
+            "location": "London",
+            "role": "Art director",
+            "note": "We shared a desk at Studio Nord in Vienna. Moved to London in 2022. Always knows where to eat.",
+            "groups": [
+              "{{studio.slug}}"
+            ]
+          },
+          {
+            "name": "Eva Berger",
+            "location": "Vienna",
+            "note": "Mum. Ask about the photos from Krems.",
+            "groups": [
+              "{{family.slug}}"
+            ]
+          },
+          {
+            "name": "Felix Berger",
+            "location": "Vienna",
+            "note": "My son. Ask him to pick the music for Sunday lunch.",
+            "groups": [
+              "{{family.slug}}"
+            ]
+          },
+          {
+            "name": "Emma Berger",
+            "location": "Vienna",
+            "note": "My daughter and chief strudel tester.",
+            "groups": [
+              "{{family.slug}}"
+            ]
+          },
+          {
+            "name": "Max Hofer",
+            "role": "Designer",
+            "location": "Vienna",
+            "note": "Still at the studio. He has the print proofs for the London review.",
+            "groups": [
+              "{{studio.slug}}"
+            ]
+          },
+          {
+            "name": "Nina Weiss",
+            "role": "Illustrator",
+            "location": "Graz",
+            "note": "Met through Julia on the first Studio Nord summer catalogue. Send her the photos from Krems.",
+            "groups": [
+              "{{studio.slug}}"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

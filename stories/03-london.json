@@ -1,41 +1,65 @@
 {
   "title": "A few days in London",
   "date": "-21 days",
-  "prompt": "Add my London trip and block out the morning for the Studio Nord design review. Save Julia's lunch suggestion too.",
-  "reply": "I added London to Travel App, blocked 10 to 1 for the design review and saved Julia’s suggestion in Memex. That leaves the afternoon free.",
-  "steps": [
+  "turns": [
     {
-      "ability": "travel-app/create-travel-plan",
-      "as": "london",
-      "input": {
-        "title": "London",
-        "starts_at": "{{date +14 days}}",
-        "ends_at": "{{date +18 days}}"
-      }
-    },
-    {
-      "ability": "travel-app/add-itinerary-item",
-      "input": {
-        "trip_id": "{{london.trip.id}}",
-        "segment": {
-          "type": "activity",
-          "title": "Studio Nord design review",
-          "date": "{{date +15 days}}",
-          "time": "10:00",
-          "end_time": "13:00"
+      "prompt": "The London dates are finally confirmed. Five weeks from today, four nights. Can you put that in Travel App?",
+      "steps": [
+        {
+          "ability": "travel-app/create-travel-plan",
+          "as": "london",
+          "input": {
+            "title": "London",
+            "starts_at": "{{date +14 days}}",
+            "ends_at": "{{date +18 days}}"
+          }
         }
-      }
+      ],
+      "reply": "London is in your trips for four nights. Do you have any fixed appointments yet?"
     },
     {
-      "ability": "memex/save-note",
-      "input": {
-        "title": "Julia’s London recommendations",
-        "tags": [
-          "London",
-          "food"
-        ],
-        "content": "Julia Steiner suggests Padella near Borough Market after the Studio Nord review. She can meet me there at half past one. Walk along the river to Tate Modern afterwards."
-      }
+      "prompt": "Studio Nord design review the morning after I arrive. Starts at ten.",
+      "reply": "When should I block it out until?"
+    },
+    {
+      "prompt": "One, London time. We always run over.",
+      "steps": [
+        {
+          "ability": "travel-app/add-itinerary-item",
+          "input": {
+            "trip_id": "{{london.trip.id}}",
+            "segment": {
+              "type": "activity",
+              "title": "Studio Nord design review",
+              "date": "{{date +15 days}}",
+              "time": "10:00",
+              "end_time": "13:00"
+            }
+          }
+        }
+      ],
+      "reply": "I added the review from 10 am to 1 pm local time on your second day."
+    },
+    {
+      "prompt": "Julia Steiner just texted. She can meet me at Padella by Borough Market at half one. Maybe walk to Tate Modern along the river after. Keep that somewhere?",
+      "reply": "I can put lunch on the itinerary or save both ideas in Memex. Is lunch confirmed?"
+    },
+    {
+      "prompt": "Just a note for now. I need to see where the review is first.",
+      "steps": [
+        {
+          "ability": "memex/save-note",
+          "input": {
+            "title": "Julia’s London recommendations",
+            "tags": [
+              "London",
+              "food"
+            ],
+            "content": "Julia Steiner suggests Padella near Borough Market after the Studio Nord review. She can meet me there at half past one. Walk along the river to Tate Modern afterwards."
+          }
+        }
+      ],
+      "reply": "Saved both ideas in Memex under “Julia’s London recommendations”. The review is still the only appointment on your itinerary."
     }
   ]
 }

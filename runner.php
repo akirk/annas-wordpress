@@ -59,8 +59,24 @@ foreach ($stories as $story) {
         return $data;
     };
     add_filter('wp_insert_post_data', $backdate, 10, 4);
+    $messages = [];
+    foreach ($story['turns'] ?? [$story] as $turn) {
+        $calls = run_steps($turn['steps'] ?? [], $story['title'], $refs, $log);
+        if (isset($turn['prompt'])) {
+            append_turn($messages, $turn, $calls);
+        }
+    }
+    if ($messages) {
+        record_conversation($story, $messages, $time->getTimestamp());
+    }
+    remove_filter('wp_insert_post_data', $backdate, 10);
+}
+file_put_contents('/build/refs.json', json_encode($refs));
+file_put_contents('/build/origin', untrailingslashit(site_url()));
+
+function run_steps($steps, $title, &$refs, &$log) {
     $calls = [];
-    foreach ($story['steps'] as $step) {
+    foreach ($steps as $step) {
         $name = $step['ability'];
         $input = resolve_input($step['input'] ?? [], $refs);
         $ability = wp_get_ability($name) ?? throw new Exception("Missing $name");
@@ -70,7 +86,7 @@ foreach ($stories as $story) {
                 throw new Exception('Expected '.$step['expect']);
             }
         } catch (Throwable $e) {
-            throw new Exception($story['title']." / $name: ".$e->getMessage(), 0, $e);
+            throw new Exception($title." / $name: ".$e->getMessage(), 0, $e);
         }
         if (isset($step['as'])) {
             $refs[$step['as']] = $result;
@@ -78,21 +94,26 @@ foreach ($stories as $story) {
         $calls[] = $log[] = compact('name','input','result');
         file_put_contents('/build/log.json', json_encode($log, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
     }
-    if (isset($story['prompt'])) {
-        record_conversation($story, $calls, $time->getTimestamp());
-    }
-    remove_filter('wp_insert_post_data', $backdate, 10);
+    return $calls;
 }
-file_put_contents('/build/refs.json', json_encode($refs));
-file_put_contents('/build/origin', untrailingslashit(site_url()));
 
-function record_conversation($story, $calls, $time) {
-    $messages = [['role'=>'user','content'=>$story['prompt']]];
-    foreach ($calls as $i => $call) {
-        $messages[] = ['role'=>'assistant','content'=>[['type'=>'tool_use','id'=>"call$i",'name'=>'ability','input'=>['action'=>'execute','ability'=>$call['name'],'arguments'=>$call['input']]]]];
-        $messages[] = ['role'=>'user','content'=>[['type'=>'tool_result','tool_use_id'=>"call$i",'content'=>wp_json_encode($call['result'], JSON_UNESCAPED_SLASHES)]]];
+function append_turn(&$messages, $turn, $calls) {
+    $messages[] = ['role'=>'user','content'=>$turn['prompt']];
+    foreach ($calls as $call) {
+        $id = 'call' . count($messages);
+        $messages[] = ['role'=>'assistant','content'=>[[
+            'type'=>'tool_use', 'id'=>$id, 'name'=>'ability',
+            'input'=>['action'=>'execute','ability'=>$call['name'],'arguments'=>$call['input']],
+        ]]];
+        $messages[] = ['role'=>'user','content'=>[[
+            'type'=>'tool_result', 'tool_use_id'=>$id,
+            'content'=>wp_json_encode($call['result'], JSON_UNESCAPED_SLASHES),
+        ]]];
     }
-    $messages[] = ['role'=>'assistant','content'=>[['type'=>'text','text'=>$story['reply']]]];
+    $messages[] = ['role'=>'assistant','content'=>[['type'=>'text','text'=>$turn['reply']]]];
+}
+
+function record_conversation($story, $messages, $time) {
     foreach ($messages as $i => &$message) {
         $message['_ts'] = ($time + $i * 20) * 1000;
     }

@@ -32,8 +32,9 @@ Only run trusted stories and plugins. The runner allows write operations.
   or timestamps in plugin-specific tables.
 - `expect` checks for a substring in the JSON result. A failed operation
   or assertion stops the build.
-- Supply both `prompt` and `reply` to create an AI Assistant conversation.
-  The prose is authored. The calls and results are recorded from WordPress.
+- For a conversation, use an ordered `turns` array. Each turn has a
+  `prompt`, optional `steps` and a `reply`. The prose is authored. The calls
+  and results are recorded from WordPress between each prompt and reply.
   Visitors need a provider to ask new questions.
 
 ## Bundle and deployment
