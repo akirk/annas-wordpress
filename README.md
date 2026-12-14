@@ -1,6 +1,6 @@
 # Anna’s WordPress
 
-A local Playground build. Only distribute `dist/blueprint.json`. All content in
+A local Playground build. Only distribute `dist/anna.zip`. All content in
 that file, including the SQLite database, is public. Use fictional data only.
 No API keys, production database or private plugin checkouts are required.
 
@@ -36,43 +36,30 @@ Only run trusted stories and plugins. The runner allows write operations.
   The prose is authored. The calls and results are recorded from WordPress.
   Visitors need a provider to ask new questions.
 
-## Distribution
+## Bundle and deployment
 
-Upload just the generated JSON to a CORS-enabled HTTPS location and pass its
-URL, percent encoded, as the `blueprint-url` query parameter to
-`https://playground.wordpress.net/`. It opens My Apps. The blueprint replaces
-the database in a **fresh, disposable Playground**. Never apply it to a
-Playground with data you want to keep.
+The build produces a native Playground Blueprint Bundle at `dist/anna.zip`.
+It contains a readable `blueprint.json`, Anna’s fictional `database.sqlite`
+and `restore.php` to update URLs for the new Playground. Use it only with
+a fresh Playground because it replaces the WordPress database.
 
-The JSON embeds only the compressed SQLite database and setup instructions.
 Both the build and each fresh launch download the public `dist/main` ZIPs
 for the plugins listed in `apps.json`. Launching requires network access.
 Plugin updates can affect older demos. Rebuild to test a snapshot against
-the latest versions.
-WordPress and its default theme come from Playground. The current stories
-create no media files. Extend the exporter before adding local uploads or
-apps that write other persistent files. The restore step adjusts the launcher
-and recorded conversation URLs for the new Playground scope.
+the latest versions. The current stories create no media files. Extend the
+bundle before adding local uploads or other persistent files.
 
-To generate the same installation with another landing page, use
-`npm run build -- --entry cook` or `npm run build -- --entry assistant`.
-Each build replaces the same output file. The cookbook opens the strudel
-recipe using its generated post ID.
+On the wpapps.kirk.at server, run `npm run deploy` to build, verify and
+publish the ZIP. This replaces the public file at
+`/home/kirk.at/wpapps/public/wp-content/uploads/demos/anna.zip`.
+The command checks the downloaded bytes and prints the Playground link.
+If the server omits CORS headers, it verifies the same ZIP through Playground’s
+CORS proxy and uses the proxy URL in the launch link.
+Ordinary `npm run build` keeps the result local.
+
+Both commands support `-- --entry cook` or `-- --entry assistant`.
+The default is My Apps. All entry points use the same output filename.
 
 During initial testing My Apps rejected its own `icon_background` property when
 validating the result of `my-apps/get-all`. The restore check uses the
 launcher's public PHP method instead. No plugin code is patched.
-
-## Publish a secret Gist
-
-With GitHub CLI authenticated to github.com with the gist scope, run
-
-```sh
-npm run publish:gist
-```
-
-This builds and verifies the demo, creates a new secret Gist containing only
-`blueprint.json`, then prints the Gist and Playground links. Anyone with the
-link can read the entire snapshot. Each run creates a separate Gist.
-Use `npm run publish:gist -- --entry cook` or `--entry assistant` to change
-the landing page. Ordinary `npm run build` stays local.

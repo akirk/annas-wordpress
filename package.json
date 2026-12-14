@@ -2,9 +2,10 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "publish:gist": "node publish-gist.mjs"
+    "deploy": "node deploy.mjs"
   },
   "dependencies": {
-    "@wp-playground/cli": "3.1.50"
+    "@wp-playground/cli": "3.1.50",
+    "@zip.js/zip.js": "2.7.57"
   }
 }

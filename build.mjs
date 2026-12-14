@@ -13,10 +13,8 @@ if (!['workspace', 'cook', 'assistant'].includes(entry)) {
     throw new Error('Expected --entry workspace, cook or assistant');
 }
 
-function runPlayground(name, blueprint) {
-    const path = `cache/${name}.json`;
-    writeFileSync(path, JSON.stringify(blueprint));
-    console.log('Running Playground', name);
+function runPlayground(path) {
+    console.log('Running Playground', path);
     execFileSync('node_modules/.bin/wp-playground-cli', [
         'run-blueprint', '--wp', wp, '--blueprint', path, '--mount', `${resolve('cache')}:/build`,
     ], { stdio: 'inherit' });
@@ -52,7 +50,8 @@ steps.push(runScript('runner.php'), {
     step: 'runPHP',
     code: "<?php copy('/wordpress/wp-content/database/.ht.sqlite', '/build/site.sqlite');",
 });
-runPlayground('setup', { steps });
+writeFileSync('cache/setup.json', JSON.stringify({ steps }));
+runPlayground('cache/setup.json');
 
 const refs = JSON.parse(readFileSync('cache/refs.json', 'utf8'));
 const landingPage = {
@@ -60,11 +59,8 @@ const landingPage = {
     cook: `/cook-app/recipe/${refs.strudel.id}`,
     assistant: '/ai-assistant/conversations/',
 }[entry];
-const blueprint = packageDemo(apps, wp, landingPage);
-runPlayground('restore', {
-    ...blueprint,
-    steps: [...blueprint.steps, runScript('verify.php')],
-});
+writeFileSync('cache/restore.zip', await packageDemo(apps, wp, landingPage, [runScript('verify.php')]));
+runPlayground('cache/restore.zip');
 if (!existsSync('cache/verified')) throw new Error('Restore checks did not finish');
-writeFileSync('dist/blueprint.json', JSON.stringify(blueprint));
-console.log('Verified dist/blueprint.json');
+writeFileSync('dist/anna.zip', await packageDemo(apps, wp, landingPage));
+console.log('Verified dist/anna.zip');
