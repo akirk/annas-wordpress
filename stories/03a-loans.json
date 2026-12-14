@@ -1,0 +1,19 @@
+{
+  "title": "Who has my Tove Jansson?",
+  "date": "-17 days",
+  "turns": [
+    {
+      "prompt": "Who did I lend The Summer Book to?",
+      "steps": [
+        {
+          "ability": "memex/get-note",
+          "input": {
+            "title": "Borrowed and lent"
+          },
+          "expect": "Lea"
+        }
+      ],
+      "reply": "Lea upstairs has it. You also wrote down that you still have Jonas’s folding table and Pia’s bone folder."
+    }
+  ]
+}

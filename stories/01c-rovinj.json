@@ -1,0 +1,88 @@
+{
+  "title": "Rovinj with the kids",
+  "date": "-512 days",
+  "steps": [
+    {
+      "ability": "travel-app/create-travel-plan",
+      "input": {
+        "title": "Rovinj with the kids",
+        "starts_at": "{{date -482 days}}",
+        "ends_at": "{{date -474 days}}"
+      },
+      "as": "rovinj"
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{rovinj.trip.id}}",
+        "segment": {
+          "type": "other",
+          "title": "Drive via Ljubljana",
+          "date": "{{date -482 days}}",
+          "time": "09:00"
+        }
+      }
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{rovinj.trip.id}}",
+        "segment": {
+          "type": "lodging",
+          "title": "Dora’s aunt’s flat · green shutters",
+          "date": "{{date -482 days}}",
+          "time": "16:00",
+          "end_date": "{{date -474 days}}"
+        }
+      }
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{rovinj.trip.id}}",
+        "segment": {
+          "type": "activity",
+          "title": "Market with Emma",
+          "date": "{{date -481 days}}",
+          "time": "08:30"
+        }
+      }
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{rovinj.trip.id}}",
+        "segment": {
+          "type": "activity",
+          "title": "Bikes to the old quarry",
+          "date": "{{date -479 days}}",
+          "time": "10:00"
+        }
+      }
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{rovinj.trip.id}}",
+        "segment": {
+          "type": "activity",
+          "title": "Dinner on the balcony with Dora",
+          "date": "{{date -477 days}}",
+          "time": "18:00"
+        }
+      }
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{rovinj.trip.id}}",
+        "segment": {
+          "type": "other",
+          "title": "Pack up and drive home",
+          "date": "{{date -474 days}}",
+          "time": "08:00"
+        }
+      }
+    }
+  ]
+}

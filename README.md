@@ -20,6 +20,7 @@ for PHP failures. The CLI needs a few GB of free memory.
 ## Write a story
 
 Files in `stories/` run in filename order as Anna, the demo administrator.
+Each file contains one story or an array of stories with individual dates.
 Each step uses a registered ability and its normal input schema. Inspect
 `cache/abilities.json` for schemas and `cache/log.json` for inputs and results.
 Only run trusted stories and plugins. The runner allows write operations.

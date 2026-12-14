@@ -19,6 +19,30 @@
       }
     },
     {
+      "ability": "personal-crm/create-group",
+      "input": {
+        "name": "Around the corner",
+        "type": "social"
+      },
+      "as": "friends"
+    },
+    {
+      "ability": "personal-crm/create-group",
+      "input": {
+        "name": "Thursday book club",
+        "type": "social"
+      },
+      "as": "books"
+    },
+    {
+      "ability": "personal-crm/create-group",
+      "input": {
+        "name": "Print and paper",
+        "type": "team"
+      },
+      "as": "print"
+    },
+    {
       "ability": "personal-crm/add-people",
       "input": {
         "people": [
@@ -72,6 +96,116 @@
             "groups": [
               "{{studio.slug}}"
             ]
+          },
+          {
+            "name": "Matthias Kern",
+            "location": "Vienna",
+            "groups": [
+              "{{family.slug}}"
+            ],
+            "role": "Architect",
+            "note": "My partner. Has the drawings for the kitchen and strong opinions about cupboard handles."
+          },
+          {
+            "name": "Simon Berger",
+            "location": "Linz",
+            "groups": [
+              "{{family.slug}}"
+            ],
+            "role": "Teacher",
+            "note": "My brother. Usually comes to Vienna with Mira on the first weekend of the month."
+          },
+          {
+            "name": "Rosa Leitner",
+            "location": "Krems",
+            "groups": [
+              "{{family.slug}}"
+            ],
+            "note": "Oma’s sister. Call after lunch. She still prints every photograph I send her."
+          },
+          {
+            "name": "Clara Berger",
+            "location": "Krems",
+            "groups": [
+              "{{family.slug}}"
+            ],
+            "role": "Ceramicist",
+            "note": "Cousin. Made the little green bowls we use for apricot jam."
+          },
+          {
+            "name": "Lea Novak",
+            "location": "Vienna",
+            "groups": [
+              "{{friends.slug}}",
+              "{{books.slug}}"
+            ],
+            "role": "Bookseller",
+            "note": "Lives upstairs. Has my copy of The Summer Book and a spare key."
+          },
+          {
+            "name": "Jonas Lang",
+            "location": "Vienna",
+            "groups": [
+              "{{friends.slug}}"
+            ],
+            "role": "Music teacher",
+            "note": "Felix and his son Oskar trade records. Borrowed his folding table for the courtyard."
+          },
+          {
+            "name": "Dora Petrić",
+            "location": "Vienna",
+            "groups": [
+              "{{friends.slug}}",
+              "{{books.slug}}"
+            ],
+            "role": "Translator",
+            "note": "Grew up in Rovinj. Her aunt lent us the flat with the green shutters."
+          },
+          {
+            "name": "Aylin Kaya",
+            "location": "Vienna",
+            "groups": [
+              "{{books.slug}}"
+            ],
+            "role": "Editor",
+            "note": "Always volunteers to host if we pick a short book. Prefers tea without milk."
+          },
+          {
+            "name": "Pia Roth",
+            "location": "Vienna",
+            "groups": [
+              "{{books.slug}}",
+              "{{print.slug}}"
+            ],
+            "role": "Bookbinder",
+            "note": "Met in the repair workshop. Ask her for scraps of blue book cloth for the family album."
+          },
+          {
+            "name": "Toni Gruber",
+            "location": "Vienna",
+            "groups": [
+              "{{print.slug}}"
+            ],
+            "role": "Printer",
+            "note": "Can run two colours on the old press. Bring a folded dummy, especially for odd formats."
+          },
+          {
+            "name": "Elena Conti",
+            "location": "Bologna",
+            "groups": [
+              "{{print.slug}}"
+            ],
+            "role": "Type designer",
+            "note": "Met at the lettering walk. Sent me the arcade rubbings in a cardboard tube."
+          },
+          {
+            "name": "Tobias Fink",
+            "location": "Berlin",
+            "groups": [
+              "{{studio.slug}}"
+            ],
+            "role": "Photographer",
+            "note": "Shot the old Studio Nord catalogue. Ask before using his shopfront photos."
           }
         ]
       }

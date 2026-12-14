@@ -1,0 +1,75 @@
+{
+  "title": "Bologna lettering weekend",
+  "date": "-388 days",
+  "steps": [
+    {
+      "ability": "travel-app/create-travel-plan",
+      "input": {
+        "title": "Bologna lettering weekend",
+        "starts_at": "{{date -358 days}}",
+        "ends_at": "{{date -355 days}}"
+      },
+      "as": "bologna"
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{bologna.trip.id}}",
+        "segment": {
+          "type": "train",
+          "title": "Vienna to Bologna via Venice",
+          "date": "{{date -358 days}}",
+          "time": "08:30"
+        }
+      }
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{bologna.trip.id}}",
+        "segment": {
+          "type": "activity",
+          "title": "Portico lettering walk with Elena",
+          "date": "{{date -357 days}}",
+          "time": "09:30"
+        }
+      }
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{bologna.trip.id}}",
+        "segment": {
+          "type": "activity",
+          "title": "Print workshop · bring tracing paper",
+          "date": "{{date -357 days}}",
+          "time": "15:00"
+        }
+      }
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{bologna.trip.id}}",
+        "segment": {
+          "type": "activity",
+          "title": "Flea market for old postcards",
+          "date": "{{date -356 days}}",
+          "time": "11:00"
+        }
+      }
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{bologna.trip.id}}",
+        "segment": {
+          "type": "train",
+          "title": "Home to Vienna",
+          "date": "{{date -355 days}}",
+          "time": "12:00"
+        }
+      }
+    }
+  ]
+}

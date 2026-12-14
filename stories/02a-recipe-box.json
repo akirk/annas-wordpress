@@ -1,0 +1,659 @@
+[
+  {
+    "title": "Oma’s apricot dumplings",
+    "date": "-532 days",
+    "steps": [
+      {
+        "ability": "cook-app/save-recipe",
+        "input": {
+          "title": "Oma’s apricot dumplings",
+          "servings": 4,
+          "description": "Helga said the trick was to start with very dry curd.",
+          "categories": [
+            "Family recipes"
+          ],
+          "ingredients": [
+            {
+              "amount": "250",
+              "unit": "g",
+              "name": "curd cheese"
+            },
+            {
+              "amount": "1",
+              "name": "egg"
+            },
+            {
+              "amount": "120",
+              "unit": "g",
+              "name": "flour"
+            },
+            {
+              "amount": "8",
+              "name": "small apricots"
+            },
+            {
+              "amount": "60",
+              "unit": "g",
+              "name": "butter"
+            },
+            {
+              "amount": "80",
+              "unit": "g",
+              "name": "breadcrumbs"
+            },
+            {
+              "amount": "2",
+              "unit": "tbsp",
+              "name": "sugar"
+            }
+          ],
+          "instructions": [
+            "Mix drained curd, egg and flour. Chill for half an hour.",
+            "Pit the fruit. Divide dough into eight pieces and wrap each around an apricot, pinching the seams shut.",
+            "Simmer gently in salted water for 12–15 minutes until cooked through. Brown crumbs in butter, stir in sugar and roll the drained dumplings in them."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Dora’s chard and potatoes",
+    "date": "-471 days",
+    "steps": [
+      {
+        "ability": "cook-app/save-recipe",
+        "input": {
+          "title": "Dora’s chard and potatoes",
+          "servings": 4,
+          "description": "We ate this on the balcony with the green shutters.",
+          "categories": [
+            "Rovinj"
+          ],
+          "ingredients": [
+            {
+              "amount": "600",
+              "unit": "g",
+              "name": "potatoes"
+            },
+            {
+              "amount": "400",
+              "unit": "g",
+              "name": "chard"
+            },
+            {
+              "amount": "2",
+              "unit": "cloves",
+              "name": "garlic"
+            },
+            {
+              "amount": "3",
+              "unit": "tbsp",
+              "name": "olive oil"
+            },
+            {
+              "amount": "1",
+              "unit": "pinch",
+              "name": "salt"
+            }
+          ],
+          "instructions": [
+            "Boil diced potatoes in salted water for 10 minutes. Add chopped stems for 4 minutes, then leaves for 2 more, until tender.",
+            "Drain well. Crush garlic with salt, stir into the oil and fold through the warm vegetables."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Figs on toast",
+    "date": "-466 days",
+    "steps": [
+      {
+        "ability": "cook-app/save-recipe",
+        "input": {
+          "title": "Figs on toast",
+          "servings": 2,
+          "description": "Best with the last slice of yesterday’s bread.",
+          "categories": [
+            "Breakfast"
+          ],
+          "ingredients": [
+            {
+              "amount": "2",
+              "unit": "slices",
+              "name": "sourdough"
+            },
+            {
+              "amount": "4",
+              "name": "ripe figs"
+            },
+            {
+              "amount": "100",
+              "unit": "g",
+              "name": "ricotta"
+            },
+            {
+              "amount": "1",
+              "unit": "tsp",
+              "name": "honey"
+            }
+          ],
+          "instructions": [
+            "Toast bread until the edges catch. Spread with ricotta.",
+            "Tear the figs over the toast and finish with honey."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Tagliatelle with sage crumbs",
+    "date": "-349 days",
+    "steps": [
+      {
+        "ability": "cook-app/save-recipe",
+        "input": {
+          "title": "Tagliatelle with sage crumbs",
+          "servings": 2,
+          "description": "Trying to remember what we had after the lettering walk.",
+          "categories": [
+            "Weeknights"
+          ],
+          "ingredients": [
+            {
+              "amount": "200",
+              "unit": "g",
+              "name": "tagliatelle"
+            },
+            {
+              "amount": "40",
+              "unit": "g",
+              "name": "butter"
+            },
+            {
+              "amount": "8",
+              "name": "sage leaves"
+            },
+            {
+              "amount": "3",
+              "unit": "tbsp",
+              "name": "breadcrumbs"
+            },
+            {
+              "amount": "30",
+              "unit": "g",
+              "name": "Parmesan"
+            }
+          ],
+          "instructions": [
+            "Cook the pasta in salted water. Reserve a little cooking water.",
+            "Fry sage and crumbs in butter until crisp. Set half aside.",
+            "Toss pasta with remaining crumbs, a splash of water and cheese. Scatter reserved crumbs on top."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Red lentil soup with lemon",
+    "date": "-302 days",
+    "steps": [
+      {
+        "ability": "cook-app/save-recipe",
+        "input": {
+          "title": "Red lentil soup with lemon",
+          "servings": 4,
+          "description": "Freezes well. Leave the lemon until serving.",
+          "categories": [
+            "Weeknights"
+          ],
+          "ingredients": [
+            {
+              "amount": "1",
+              "name": "onion"
+            },
+            {
+              "amount": "1",
+              "unit": "tbsp",
+              "name": "olive oil"
+            },
+            {
+              "amount": "1",
+              "unit": "tsp",
+              "name": "cumin"
+            },
+            {
+              "amount": "200",
+              "unit": "g",
+              "name": "red lentils"
+            },
+            {
+              "amount": "1",
+              "unit": "l",
+              "name": "vegetable stock"
+            },
+            {
+              "amount": "1",
+              "name": "lemon"
+            }
+          ],
+          "instructions": [
+            "Soften the diced onion in oil. Add cumin and stir for a minute.",
+            "Rinse lentils, add with stock and simmer for 20 minutes until soft. Blend and squeeze in lemon to taste."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Eva’s cucumber salad",
+    "date": "-256 days",
+    "steps": [
+      {
+        "ability": "cook-app/save-recipe",
+        "input": {
+          "title": "Eva’s cucumber salad",
+          "servings": 4,
+          "description": "Mum slices these so thin you can see the pattern on the plate.",
+          "categories": [
+            "Family recipes"
+          ],
+          "ingredients": [
+            {
+              "amount": "2",
+              "name": "cucumbers"
+            },
+            {
+              "amount": "1",
+              "unit": "tsp",
+              "name": "salt"
+            },
+            {
+              "amount": "2",
+              "unit": "tbsp",
+              "name": "cider vinegar"
+            },
+            {
+              "amount": "1",
+              "unit": "tsp",
+              "name": "sugar"
+            },
+            {
+              "amount": "3",
+              "unit": "tbsp",
+              "name": "sour cream"
+            },
+            {
+              "amount": "1",
+              "unit": "tbsp",
+              "name": "chopped dill"
+            }
+          ],
+          "instructions": [
+            "Slice cucumbers thinly, salt and leave for 15 minutes. Drain and squeeze lightly.",
+            "Dissolve sugar in vinegar, stir in sour cream and dill and fold through the cucumber."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Kaiserschmarrn for a rainy afternoon",
+    "date": "-191 days",
+    "steps": [
+      {
+        "ability": "cook-app/save-recipe",
+        "input": {
+          "title": "Kaiserschmarrn for a rainy afternoon",
+          "servings": 3,
+          "description": "Felix likes the edges almost burnt. Emma picks out every raisin, so I leave them out.",
+          "categories": [
+            "Family recipes"
+          ],
+          "ingredients": [
+            {
+              "amount": "3",
+              "name": "eggs"
+            },
+            {
+              "amount": "150",
+              "unit": "ml",
+              "name": "milk"
+            },
+            {
+              "amount": "100",
+              "unit": "g",
+              "name": "flour"
+            },
+            {
+              "amount": "25",
+              "unit": "g",
+              "name": "butter"
+            },
+            {
+              "amount": "1",
+              "unit": "tbsp",
+              "name": "icing sugar"
+            }
+          ],
+          "instructions": [
+            "Separate eggs. Whisk yolks with milk and flour. Beat whites until stiff and fold in.",
+            "Melt butter in a wide pan. Cook the batter covered over medium-low heat until set beneath, then quarter and flip.",
+            "Tear into pieces and turn until cooked through and golden. Dust with sugar."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Styrian bean salad",
+    "date": "-137 days",
+    "steps": [
+      {
+        "ability": "cook-app/save-recipe",
+        "input": {
+          "title": "Styrian bean salad",
+          "servings": 4,
+          "description": "The jar travels better than the salad bowl.",
+          "categories": [
+            "Picnic"
+          ],
+          "ingredients": [
+            {
+              "amount": "400",
+              "unit": "g",
+              "name": "cooked runner beans"
+            },
+            {
+              "amount": "1",
+              "name": "red onion"
+            },
+            {
+              "amount": "2",
+              "unit": "tbsp",
+              "name": "cider vinegar"
+            },
+            {
+              "amount": "3",
+              "unit": "tbsp",
+              "name": "pumpkin seed oil"
+            },
+            {
+              "amount": "1",
+              "unit": "pinch",
+              "name": "salt"
+            }
+          ],
+          "instructions": [
+            "Slice onion into thin rings and let it soften in the vinegar with salt for ten minutes.",
+            "Fold through drained beans and dress with the oil. Rest for half an hour."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Courtyard focaccia",
+    "date": "-105 days",
+    "steps": [
+      {
+        "ability": "cook-app/save-recipe",
+        "input": {
+          "title": "Courtyard focaccia",
+          "servings": 8,
+          "description": "Fits the big blue enamel tray.",
+          "categories": [
+            "Bread"
+          ],
+          "ingredients": [
+            {
+              "amount": "500",
+              "unit": "g",
+              "name": "flour"
+            },
+            {
+              "amount": "380",
+              "unit": "ml",
+              "name": "water"
+            },
+            {
+              "amount": "7",
+              "unit": "g",
+              "name": "instant yeast"
+            },
+            {
+              "amount": "10",
+              "unit": "g",
+              "name": "salt"
+            },
+            {
+              "amount": "4",
+              "unit": "tbsp",
+              "name": "olive oil"
+            },
+            {
+              "amount": "2",
+              "unit": "sprigs",
+              "name": "rosemary"
+            }
+          ],
+          "instructions": [
+            "Mix flour, water, yeast, salt and half the oil. Cover and let double, about 90 minutes.",
+            "Spread in an oiled tray. Rest 30 minutes. Press dimples into the dough, drizzle over remaining oil and scatter rosemary.",
+            "Bake at 220°C for 22–26 minutes until golden underneath."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Apple and oat jars",
+    "date": "-81 days",
+    "steps": [
+      {
+        "ability": "cook-app/save-recipe",
+        "input": {
+          "title": "Apple and oat jars",
+          "servings": 2,
+          "description": "Make these the night before an early train.",
+          "categories": [
+            "Breakfast"
+          ],
+          "ingredients": [
+            {
+              "amount": "90",
+              "unit": "g",
+              "name": "rolled oats"
+            },
+            {
+              "amount": "200",
+              "unit": "ml",
+              "name": "milk"
+            },
+            {
+              "amount": "100",
+              "unit": "g",
+              "name": "plain yoghurt"
+            },
+            {
+              "amount": "1",
+              "name": "apple"
+            },
+            {
+              "amount": "1",
+              "unit": "pinch",
+              "name": "cinnamon"
+            }
+          ],
+          "instructions": [
+            "Grate the apple and stir with everything else.",
+            "Divide between two jars, close and refrigerate overnight."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Emma’s chocolate birthday cake",
+    "date": "-50 days",
+    "steps": [
+      {
+        "ability": "cook-app/save-recipe",
+        "input": {
+          "title": "Emma’s chocolate birthday cake",
+          "servings": 10,
+          "description": "She wants the candles in a spiral this year.",
+          "categories": [
+            "Baking"
+          ],
+          "ingredients": [
+            {
+              "amount": "180",
+              "unit": "g",
+              "name": "flour"
+            },
+            {
+              "amount": "35",
+              "unit": "g",
+              "name": "cocoa"
+            },
+            {
+              "amount": "2",
+              "unit": "tsp",
+              "name": "baking powder"
+            },
+            {
+              "amount": "140",
+              "unit": "g",
+              "name": "sugar"
+            },
+            {
+              "amount": "2",
+              "name": "eggs"
+            },
+            {
+              "amount": "180",
+              "unit": "ml",
+              "name": "milk"
+            },
+            {
+              "amount": "90",
+              "unit": "ml",
+              "name": "sunflower oil"
+            },
+            {
+              "amount": "100",
+              "unit": "g",
+              "name": "dark chocolate"
+            }
+          ],
+          "instructions": [
+            "Line a 20 cm tin and heat the oven to 175°C.",
+            "Combine dry ingredients. Whisk eggs, milk and oil, then fold into the flour mixture.",
+            "Bake for 30–38 minutes until a skewer comes out clean. Cool before spreading melted chocolate on top."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Mustard potatoes from the tray",
+    "date": "-32 days",
+    "steps": [
+      {
+        "ability": "cook-app/save-recipe",
+        "input": {
+          "title": "Mustard potatoes from the tray",
+          "servings": 4,
+          "description": "The small ones crisp best.",
+          "categories": [
+            "Weeknights"
+          ],
+          "ingredients": [
+            {
+              "amount": "800",
+              "unit": "g",
+              "name": "baby potatoes"
+            },
+            {
+              "amount": "2",
+              "unit": "tbsp",
+              "name": "mustard"
+            },
+            {
+              "amount": "3",
+              "unit": "tbsp",
+              "name": "oil"
+            },
+            {
+              "amount": "1",
+              "unit": "tsp",
+              "name": "salt"
+            }
+          ],
+          "instructions": [
+            "Heat the oven to 210°C. Halve the potatoes and toss with mustard, oil and salt.",
+            "Spread cut side down. Roast for 35–40 minutes, until tender with crisp edges."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Pear and walnut loaf",
+    "date": "-12 days",
+    "steps": [
+      {
+        "ability": "cook-app/save-recipe",
+        "input": {
+          "title": "Pear and walnut loaf",
+          "servings": 8,
+          "description": "For Thursday when it’s my turn to host.",
+          "categories": [
+            "Baking"
+          ],
+          "ingredients": [
+            {
+              "amount": "2",
+              "name": "pears"
+            },
+            {
+              "amount": "70",
+              "unit": "g",
+              "name": "walnuts"
+            },
+            {
+              "amount": "200",
+              "unit": "g",
+              "name": "flour"
+            },
+            {
+              "amount": "2",
+              "unit": "tsp",
+              "name": "baking powder"
+            },
+            {
+              "amount": "100",
+              "unit": "g",
+              "name": "sugar"
+            },
+            {
+              "amount": "2",
+              "name": "eggs"
+            },
+            {
+              "amount": "100",
+              "unit": "g",
+              "name": "butter"
+            }
+          ],
+          "instructions": [
+            "Heat the oven to 175°C. Line a loaf tin. Dice pears and chop walnuts.",
+            "Whisk melted butter, eggs and sugar. Fold in flour and baking powder, then the fruit and nuts.",
+            "Bake for 45–55 minutes until a skewer comes out clean. Cool on a rack."
+          ]
+        }
+      }
+    ]
+  }
+]

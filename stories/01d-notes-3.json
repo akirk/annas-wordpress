@@ -1,0 +1,85 @@
+[
+  {
+    "title": "Books to take on a train",
+    "date": "-212 days",
+    "steps": [
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "Books to take on a train",
+          "tags": [
+            "books"
+          ],
+          "content": "- [x] The Summer Book — Tove Jansson\n- [ ] A Month in the Country — J. L. Carr\n- [ ] The Door — Magda Szabó\n\nShort chapters work best when travelling with the children."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Borrowed and lent",
+    "date": "-153 days",
+    "steps": [
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "Borrowed and lent",
+          "tags": [
+            "books",
+            "home"
+          ],
+          "content": "Lea has The Summer Book. I have Jonas’s folding table and Pia’s bone folder. The big green umbrella in the hall belongs to Dora."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Nina’s opening",
+    "date": "-144 days",
+    "steps": [
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "Nina’s opening",
+          "tags": [
+            "design",
+            "friends"
+          ],
+          "content": "The smallest drawing in the room was a pencil sketch of a supermarket receipt. Sold before I got there. Nina saved the exhibition poster for Emma."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Thursday book club · The Summer Book",
+    "date": "-121 days",
+    "steps": [
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "Thursday book club · The Summer Book",
+          "tags": [
+            "books"
+          ],
+          "content": "Aylin hosted. Everyone remembered a different island. Lea wants us to bring an object from a summer holiday next Thursday. I’ll take the orange chair sketch.\n\n[[Rovinj in five colours]]"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Courtyard supper",
+    "date": "-106 days",
+    "steps": [
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "Courtyard supper",
+          "tags": [
+            "friends",
+            "food"
+          ],
+          "content": "Jonas is bringing two benches. Lea has the long white tablecloth. Need something good at room temperature. Maybe the chard and potatoes, with the bean salad."
+        }
+      }
+    ]
+  }
+]

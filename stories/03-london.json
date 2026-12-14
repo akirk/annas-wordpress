@@ -18,11 +18,7 @@
       "reply": "London is in your trips for four nights. Do you have any fixed appointments yet?"
     },
     {
-      "prompt": "Studio Nord design review the morning after I arrive. Starts at ten.",
-      "reply": "When should I block it out until?"
-    },
-    {
-      "prompt": "One, London time. We always run over.",
+      "prompt": "The morning after I arrive, block ten to one for the Studio Nord design review. London time. We always run over.",
       "steps": [
         {
           "ability": "travel-app/add-itinerary-item",

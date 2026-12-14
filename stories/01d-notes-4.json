@@ -1,0 +1,85 @@
+[
+  {
+    "title": "The cupboard door",
+    "date": "-85 days",
+    "steps": [
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "The cupboard door",
+          "tags": [
+            "home"
+          ],
+          "content": "Samples 3 and 7 look identical at noon. At breakfast 7 looks green. Leave them up for a week before ordering anything."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Scanner settings",
+    "date": "-63 days",
+    "steps": [
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "Scanner settings",
+          "tags": [
+            "archive"
+          ],
+          "content": "600 dpi for small prints. Keep an uncropped master with the edges. Scan the back too, even if it looks blank. Label envelopes before taking anything out."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Rosa identified the girl",
+    "date": "-61 days",
+    "steps": [
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "Rosa identified the girl",
+          "tags": [
+            "family",
+            "archive"
+          ],
+          "content": "It IS Rosa next to Helga in the 1958 picture. The bicycle belonged to their father Leopold. Rosa says she had just cut her own fringe and was hiding it under a scarf.\n\n[[The back of the photo]]"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Green bowls",
+    "date": "-58 days",
+    "steps": [
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "Green bowls",
+          "tags": [
+            "family",
+            "food"
+          ],
+          "content": "Clara made six. One has a small thumbprint under the rim. Emma has claimed that one."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Paper test for the album",
+    "date": "-38 days",
+    "steps": [
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "Paper test for the album",
+          "tags": [
+            "design",
+            "archive"
+          ],
+          "content": "Toni suggests uncoated stock, 140 gsm. Try one spread with the pencil captions printed in blue. Ask Pia whether the spine will still open flat."
+        }
+      }
+    ]
+  }
+]

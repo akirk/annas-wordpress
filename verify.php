@@ -31,19 +31,27 @@ foreach (['Family', 'Studio Nord'] as $name) {
 }
 verify_read('personal-crm/search-people',['name'=>'Julia Steiner'],'Julia Steiner');
 verify_read('memex/get-note',['slug'=>'julias-london-recommendations'],'Padella');
+$expected = [];
+foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_THROW_ON_ERROR) as $story) {
+    $prompts = array_column($story['turns'] ?? [$story], 'prompt');
+    if ($prompts) {
+        $expected[$story['title']] = $prompts;
+    }
+}
 $chats = get_posts(['post_type'=>'ai_conversation','numberposts'=>-1]);
-if (count($chats) < 3 || get_bloginfo('name') !== 'Anna’s WordPress') {
+if (count($chats) !== count($expected) || get_bloginfo('name') !== 'Anna’s WordPress') {
     throw new Exception('Missing conversations or site title');
 }
 foreach ($chats as $chat) {
     $body = base64_decode($chat->post_content);
 
     $messages = json_decode($body, true, 512, JSON_THROW_ON_ERROR);
-    $prompts = $replies = 0;
+    $prompts = [];
+    $replies = 0;
     $calls = $results = [];
     foreach ($messages as $message) {
         if (is_string($message['content'])) {
-            $prompts++;
+            $prompts[] = $message['content'];
             continue;
         }
         foreach ($message['content'] as $block) {
@@ -54,7 +62,7 @@ foreach ($chats as $chat) {
             }
         }
     }
-    if ($prompts < 2 || $prompts !== $replies || $calls !== $results || $calls !== array_unique($calls)) {
+    if (($expected[$chat->post_title] ?? null) !== $prompts || count($prompts) !== $replies || $calls !== $results || $calls !== array_unique($calls)) {
         throw new RuntimeException("Incomplete conversation: $chat->post_title");
     }
     if (!str_contains($body, site_url()) || !str_contains($body, 'tool_result')) {

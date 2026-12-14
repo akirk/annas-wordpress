@@ -44,7 +44,7 @@ const steps = Object.entries(apps).map(([app, name]) => installPlugin(app, name,
 const stories = readdirSync('stories')
     .filter(file => file.endsWith('.json'))
     .sort()
-    .map(file => JSON.parse(readFileSync('stories/' + file, 'utf8')));
+    .flatMap(file => JSON.parse(readFileSync('stories/' + file, 'utf8')));
 writeFileSync('cache/stories.json', JSON.stringify(stories));
 steps.push(runScript('runner.php'), locateDatabase(), {
     step: 'runPHP',

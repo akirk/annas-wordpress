@@ -1,0 +1,19 @@
+{
+  "title": "Will the little cabinet fit?",
+  "date": "-83 days",
+  "turns": [
+    {
+      "prompt": "Quick, what’s the gap under the kitchen window? I’m in the shop.",
+      "steps": [
+        {
+          "ability": "memex/get-note",
+          "input": {
+            "title": "Kitchen measurements"
+          },
+          "expect": "117 cm"
+        }
+      ],
+      "reply": "117 cm from the window to the pipe. You wanted 4 cm clear for the radiator knob, so look for a cabinet no wider than 113 cm. The sill is 91 cm high."
+    }
+  ]
+}

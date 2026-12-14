@@ -1,0 +1,39 @@
+{
+  "title": "A box of photographs in Krems",
+  "date": "-92 days",
+  "steps": [
+    {
+      "ability": "travel-app/create-travel-plan",
+      "input": {
+        "title": "A box of photographs in Krems",
+        "starts_at": "{{date -62 days}}",
+        "ends_at": "{{date -62 days}}"
+      },
+      "as": "krems"
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{krems.trip.id}}",
+        "segment": {
+          "type": "activity",
+          "title": "Scan pictures at Rosa’s kitchen table",
+          "date": "{{date -62 days}}",
+          "time": "10:30"
+        }
+      }
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{krems.trip.id}}",
+        "segment": {
+          "type": "activity",
+          "title": "Pick up bowls from Clara",
+          "date": "{{date -62 days}}",
+          "time": "15:00"
+        }
+      }
+    }
+  ]
+}

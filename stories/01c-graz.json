@@ -1,0 +1,51 @@
+{
+  "title": "A night in Graz",
+  "date": "-175 days",
+  "steps": [
+    {
+      "ability": "travel-app/create-travel-plan",
+      "input": {
+        "title": "A night in Graz",
+        "starts_at": "{{date -145 days}}",
+        "ends_at": "{{date -144 days}}"
+      },
+      "as": "graz"
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{graz.trip.id}}",
+        "segment": {
+          "type": "train",
+          "title": "Vienna to Graz",
+          "date": "{{date -145 days}}",
+          "time": "16:00"
+        }
+      }
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{graz.trip.id}}",
+        "segment": {
+          "type": "activity",
+          "title": "Nina’s exhibition opening",
+          "date": "{{date -145 days}}",
+          "time": "19:00"
+        }
+      }
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{graz.trip.id}}",
+        "segment": {
+          "type": "activity",
+          "title": "Breakfast with Matthias’s parents",
+          "date": "{{date -144 days}}",
+          "time": "10:30"
+        }
+      }
+    }
+  ]
+}

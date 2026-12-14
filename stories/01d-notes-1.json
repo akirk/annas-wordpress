@@ -1,0 +1,87 @@
+[
+  {
+    "title": "Helga’s kitchen on Albertgasse",
+    "date": "-654 days",
+    "steps": [
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "Helga’s kitchen on Albertgasse",
+          "tags": [
+            "family",
+            "Vienna"
+          ],
+          "content": "The table lived against the wall until Sunday. Paul would drag it into the middle of the room and put a folded beer mat under the short leg. Helga always sat nearest the stove.\n\nEmma asked whether the blue tin actually had biscuits in it. Once, I think."
+        }
+      }
+    ]
+  },
+  {
+    "title": "The back of the photo",
+    "date": "-601 days",
+    "steps": [
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "The back of the photo",
+          "tags": [
+            "family",
+            "archive"
+          ],
+          "content": "In pencil: “Stein, nach dem Regen, 1958”. You can see the edge of a bicycle wheel and the white collar of the second girl.\n\nSee [[Things I wish I'd asked Oma]]."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Packing list for the little flat",
+    "date": "-510 days",
+    "steps": [
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "Packing list for the little flat",
+          "tags": [
+            "travel",
+            "family"
+          ],
+          "content": "- [x] Two flat sheets\n- [x] Watercolour tin\n- [ ] The tiny coffee pot\n- [ ] A sharp bread knife\n\nDora says there are plenty of towels this time."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Rovinj in five colours",
+    "date": "-478 days",
+    "steps": [
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "Rovinj in five colours",
+          "tags": [
+            "travel",
+            "sketchbook"
+          ],
+          "content": "Bottle green shutters, chalk white steps, bruised plum figs, a pink wall after rain. Felix says the fifth one is the orange of the plastic chair. He’s right."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Dora’s trick with chard",
+    "date": "-475 days",
+    "steps": [
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "Dora’s trick with chard",
+          "tags": [
+            "food",
+            "travel"
+          ],
+          "content": "Start the potatoes first. Put the stems in before the leaves and dress everything while it’s still warm. Dora crushed the garlic with a little salt on the chopping board."
+        }
+      }
+    ]
+  }
+]

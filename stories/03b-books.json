@@ -1,0 +1,64 @@
+{
+  "title": "Thursday at ours",
+  "date": "-3 days",
+  "turns": [
+    {
+      "prompt": "What did we settle on for book club?",
+      "steps": [
+        {
+          "ability": "memex/get-note",
+          "input": {
+            "title": "Thursday book club · next pick"
+          },
+          "expect": "Dora"
+        },
+        {
+          "ability": "memex/get-note",
+          "input": {
+            "title": "Books to take on a train"
+          },
+          "expect": "Szab"
+        }
+      ],
+      "reply": "The Door by Magda Szabó. Pia suggested it, and Dora’s bringing her translation notes. You’re hosting."
+    },
+    {
+      "prompt": "I want to bake the pear loaf. Anything else I said I’d do?",
+      "steps": [
+        {
+          "ability": "cook-app/search-recipes",
+          "input": {
+            "search": "Pear and walnut loaf"
+          },
+          "expect": "Pear"
+        },
+        {
+          "ability": "memex/get-note",
+          "input": {
+            "title": "Thursday book club · next pick"
+          },
+          "expect": "chairs"
+        }
+      ],
+      "reply": "Borrow two chairs and have tea for Aylin. Your pear and walnut loaf serves eight. Allow about an hour for baking, plus cooling time."
+    },
+    {
+      "prompt": "Add that to my list. And return Pia’s bone folder!",
+      "steps": [
+        {
+          "ability": "memex/save-note",
+          "input": {
+            "title": "Before everyone arrives on Thursday",
+            "tags": [
+              "books",
+              "home"
+            ],
+            "content": "- [ ] Borrow two chairs\n- [ ] Bake the pear and walnut loaf early enough to cool\n- [ ] Put out tea for Aylin\n- [ ] Leave Pia’s bone folder by the door\n\n[[Thursday book club · next pick]]"
+          },
+          "expect": "Thursday"
+        }
+      ],
+      "reply": "I made a Thursday checklist in Memex. The bone folder is on it too."
+    }
+  ]
+}
