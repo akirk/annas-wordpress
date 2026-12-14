@@ -1,11 +1,11 @@
 {
-  "title": "Linz",
+  "title": "Weekend in Linz",
   "date": "-9 days",
   "steps": [
     {
       "ability": "travel-app/create-travel-plan",
       "input": {
-        "title": "Linz",
+        "title": "Weekend in Linz",
         "starts_at": "{{date +54 days}}",
         "ends_at": "{{date +56 days}}"
       },

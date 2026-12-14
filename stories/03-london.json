@@ -3,20 +3,20 @@
   "date": "-21 days",
   "turns": [
     {
-      "prompt": "The London dates are finally confirmed. Five weeks from today, four nights. Can you put that in Travel App?",
+      "prompt": "The London dates for the Studio Nord design review are finally confirmed. Five weeks from today, four nights. Can you put that in Travel App?",
       "intro": "I’ll add the four nights to Travel App.",
       "steps": [
         {
           "ability": "travel-app/create-travel-plan",
           "as": "london",
           "input": {
-            "title": "London",
+            "title": "Studio Nord design review in London",
             "starts_at": "{{date +14 days}}",
             "ends_at": "{{date +18 days}}"
           }
         }
       ],
-      "reply": "London is on your itinerary for four nights. Any appointments to add?",
+      "reply": "I added the four-night trip. When’s the review?",
       "navigate": {
         "url": "{{london.trip.url}}",
         "link_text": "London itinerary"
@@ -35,7 +35,8 @@
               "title": "Studio Nord design review",
               "date": "{{date +15 days}}",
               "time": "10:00",
-              "end_time": "13:00"
+              "end_time": "13:00",
+              "timezone": "Europe/London"
             }
           },
           "as": "review"
@@ -45,6 +46,51 @@
       "navigate": {
         "url": "{{review.item.app_url}}",
         "link_text": "Studio Nord design review"
+      }
+    },
+    {
+      "prompt": "Flights are booked too. OS 451 from Vienna at 07:40, lands at Heathrow at 09:10. Back on OS 456 on the last day, 15:05 from Heathrow, 18:20 in Vienna. Add those?",
+      "intro": "I’ll add the flights on the first and last days, using local airport times.",
+      "steps": [
+        {
+          "ability": "travel-app/add-itinerary-item",
+          "input": {
+            "trip_id": "{{london.trip.id}}",
+            "segment": {
+              "type": "flight",
+              "title": "OS 451",
+              "date": "{{london.trip.starts_at}}",
+              "time": "07:40",
+              "end_time": "09:10",
+              "location": "VIE",
+              "end_location": "LHR",
+              "timezone": "Europe/Vienna"
+            }
+          },
+          "expect": "OS 451"
+        },
+        {
+          "ability": "travel-app/add-itinerary-item",
+          "input": {
+            "trip_id": "{{london.trip.id}}",
+            "segment": {
+              "type": "flight",
+              "title": "OS 456",
+              "date": "{{london.trip.ends_at}}",
+              "time": "15:05",
+              "end_time": "18:20",
+              "location": "LHR",
+              "end_location": "VIE",
+              "timezone": "Europe/London"
+            }
+          },
+          "expect": "OS 456"
+        }
+      ],
+      "reply": "Added both flights. You land at Heathrow at 9:10 am the day before the review and fly home at 3:05 pm on the last day.",
+      "navigate": {
+        "url": "{{london.trip.url}}",
+        "link_text": "London itinerary"
       }
     },
     {

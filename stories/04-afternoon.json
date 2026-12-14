@@ -22,7 +22,7 @@
           "as": "itinerary"
         }
       ],
-      "reply": "The [Studio Nord design review]({{itinerary.segments.0.app_url}}) runs from 10 am to 1 pm. The rest of the day is clear on your [itinerary]({{itinerary.url}})."
+      "reply": "The [Studio Nord design review]({{review.item.app_url}}) runs from 10 am to 1 pm. The rest of the day is clear on your [itinerary]({{itinerary.url}})."
     },
     {
       "prompt": "Wasn’t I going to meet someone afterwards?",

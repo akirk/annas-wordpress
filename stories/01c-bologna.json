@@ -1,11 +1,11 @@
 {
-  "title": "Bologna",
+  "title": "Bologna print workshop",
   "date": "-388 days",
   "steps": [
     {
       "ability": "travel-app/create-travel-plan",
       "input": {
-        "title": "Bologna",
+        "title": "Bologna print workshop",
         "starts_at": "{{date -358 days}}",
         "ends_at": "{{date -355 days}}"
       },

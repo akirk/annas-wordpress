@@ -25,7 +25,17 @@ if (empty($launcher['personal-crm']['hide']) || !empty($launcher['collectibles']
 verify_read('collectibles/search-items', ['collection'=>$refs['figures']['id']], 'Football fan');
 verify_read('cook-app/get-recipe',['id'=>$refs['strudel']['id']],'Helga');
 verify_read('familypedia/get-person',['person_id'=>$refs['anna']['person']['id']],'Eva Berger');
-verify_read('travel-app/get-trip',['id'=>$refs['london']['trip']['id']],'Studio Nord design review');
+$plan = $refs['london']['trip'];
+$london = verify_read('travel-app/get-trip', ['id'=>$plan['id']], 'Studio Nord design review in London');
+$segments = $london['segments'];
+if (array_column($segments, 'type') !== ['flight', 'activity', 'flight'] ||
+    $london['starts_at'] !== $plan['starts_at'] || $london['ends_at'] !== $plan['ends_at'] ||
+    $segments[0]['date'] !== $plan['starts_at'] || $segments[2]['date'] !== $plan['ends_at'] ||
+    $segments[0]['location'] !== 'VIE' || $segments[0]['end_location'] !== 'LHR' ||
+    $segments[2]['location'] !== 'LHR' || $segments[2]['end_location'] !== 'VIE' ||
+    $segments[1]['id'] !== $refs['review']['item']['id']) {
+    throw new RuntimeException('Unexpected London flights or design review');
+}
 $groups = verify_read('personal-crm/list-groups', null, 'Studio Nord');
 $members = array_column($groups, 'member_count', 'name');
 foreach (['Family', 'Studio Nord'] as $name) {

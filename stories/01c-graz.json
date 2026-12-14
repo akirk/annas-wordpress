@@ -1,11 +1,11 @@
 {
-  "title": "Graz",
+  "title": "Nina’s opening in Graz",
   "date": "-175 days",
   "steps": [
     {
       "ability": "travel-app/create-travel-plan",
       "input": {
-        "title": "Graz",
+        "title": "Nina’s opening in Graz",
         "starts_at": "{{date -145 days}}",
         "ends_at": "{{date -144 days}}"
       },
