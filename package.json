@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py"
+  },
+  "dependencies": {
+    "@wp-playground/cli": "3.1.50"
+  }
+}

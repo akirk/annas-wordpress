@@ -1,0 +1,41 @@
+{
+  "title": "A few days in London",
+  "date": "-21 days",
+  "prompt": "Add my London trip and block out the morning for the Studio Nord design review. Save Julia's lunch suggestion too.",
+  "reply": "I added London to Travel App, blocked 10 to 1 for the design review and saved Julia’s suggestion in Memex. That leaves the afternoon free.",
+  "steps": [
+    {
+      "ability": "travel-app/create-travel-plan",
+      "as": "london",
+      "input": {
+        "title": "London",
+        "starts_at": "{{date +14 days}}",
+        "ends_at": "{{date +18 days}}"
+      }
+    },
+    {
+      "ability": "travel-app/add-itinerary-item",
+      "input": {
+        "trip_id": "{{london.trip.id}}",
+        "segment": {
+          "type": "activity",
+          "title": "Studio Nord design review",
+          "date": "{{date +15 days}}",
+          "time": "10:00",
+          "end_time": "13:00"
+        }
+      }
+    },
+    {
+      "ability": "memex/save-note",
+      "input": {
+        "title": "Julia’s London recommendations",
+        "tags": [
+          "London",
+          "food"
+        ],
+        "content": "Julia Steiner suggests Padella near Borough Market after the Studio Nord review. She can meet me there at half past one. Walk along the river to Tate Modern afterwards."
+      }
+    }
+  ]
+}

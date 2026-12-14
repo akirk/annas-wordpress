@@ -1,0 +1,76 @@
+{
+  "title": "Baking with Emma",
+  "date": "-180 days",
+  "steps": [
+    {
+      "ability": "cook-app/save-recipe",
+      "as": "strudel",
+      "input": {
+        "title": "Oma Helga’s Apfelstrudel",
+        "servings": 6,
+        "description": "Emma and I finally weighed everything. Oma always said you should be able to read a newspaper through the dough.",
+        "ingredients": [
+          {
+            "amount": "250",
+            "unit": "g",
+            "name": "flour"
+          },
+          {
+            "amount": "125",
+            "unit": "ml",
+            "name": "warm water"
+          },
+          {
+            "amount": "2",
+            "unit": "tbsp",
+            "name": "oil"
+          },
+          {
+            "amount": "1",
+            "unit": "kg",
+            "name": "tart apples"
+          },
+          {
+            "amount": "80",
+            "unit": "g",
+            "name": "butter"
+          },
+          {
+            "amount": "80",
+            "unit": "g",
+            "name": "breadcrumbs"
+          },
+          {
+            "amount": "60",
+            "unit": "g",
+            "name": "cinnamon sugar"
+          }
+        ],
+        "instructions": [
+          "Knead flour, water and oil until smooth. Cover and rest for 30 minutes.",
+          "Brown breadcrumbs in half the butter. Slice apples and toss with cinnamon sugar.",
+          "Stretch the dough over a floured cloth. Scatter over crumbs and apples, roll up and brush with the remaining melted butter.",
+          "Bake at 190°C for 35–40 minutes."
+        ]
+      }
+    },
+    {
+      "ability": "personal-crm/add-people",
+      "input": {
+        "people": [
+          {
+            "name": "Julia Steiner",
+            "location": "London",
+            "role": "Art director",
+            "note": "We shared a desk at Studio Nord in Vienna. Moved to London in 2022. Always knows where to eat."
+          },
+          {
+            "name": "Eva Berger",
+            "location": "Vienna",
+            "note": "Mum. Ask about the photos from Krems."
+          }
+        ]
+      }
+    }
+  ]
+}

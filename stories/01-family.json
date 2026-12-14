@@ -1,0 +1,72 @@
+{
+  "title": "The blue biscuit tin",
+  "date": "-730 days",
+  "steps": [
+    {
+      "ability": "familypedia/create-person",
+      "as": "helga",
+      "input": {
+        "title": "Helga Berger",
+        "sex": "Female",
+        "birth_date": "1937-04-12",
+        "birth_place": "Krems",
+        "alive": false,
+        "death_date": "2021-11-03",
+        "death_place": "Vienna"
+      }
+    },
+    {
+      "ability": "familypedia/create-person",
+      "as": "eva",
+      "input": {
+        "title": "Eva Berger",
+        "sex": "Female",
+        "birth_date": "1961-06-11",
+        "mother": "Helga Berger",
+        "alive": true
+      }
+    },
+    {
+      "ability": "familypedia/create-person",
+      "as": "anna",
+      "input": {
+        "title": "Anna Berger",
+        "sex": "Female",
+        "birth_date": "1984-05-04",
+        "birth_place": "Vienna",
+        "mother": "Eva Berger",
+        "alive": true
+      }
+    },
+    {
+      "ability": "familypedia/create-person",
+      "input": {
+        "title": "Felix Berger",
+        "sex": "Male",
+        "birth_date": "2013-01-21",
+        "mother": "Anna Berger",
+        "alive": true
+      }
+    },
+    {
+      "ability": "familypedia/create-person",
+      "input": {
+        "title": "Emma Berger",
+        "sex": "Female",
+        "birth_date": "2017-09-10",
+        "mother": "Anna Berger",
+        "alive": true
+      }
+    },
+    {
+      "ability": "memex/save-note",
+      "input": {
+        "title": "Things I wish I'd asked Oma",
+        "tags": [
+          "family"
+        ],
+        "content": "Who is next to Helga in the 1958 photo? Was it her sister or a friend from Krems?\n\nMum found another envelope in the blue biscuit tin. Coins, two tram tickets and the missing half of the strudel recipe."
+      }
+    }
+  ]
+}

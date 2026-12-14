@@ -1,0 +1,44 @@
+{
+  "title": "A free afternoon by the Thames",
+  "date": "-1 day",
+  "prompt": "What could I do after my meeting in London? I think someone suggested a place nearby.",
+  "reply": "Your Studio Nord review ends at 1 pm. Julia Steiner, your old colleague who lives in London, suggested Padella near Borough Market at 1:30. You saved a walking idea too. Follow the river west to Tate Modern after lunch.",
+  "steps": [
+    {
+      "ability": "travel-app/list-trips",
+      "input": {
+        "status": "upcoming"
+      },
+      "expect": "London"
+    },
+    {
+      "ability": "travel-app/get-trip",
+      "input": {
+        "id": "{{london.trip.id}}"
+      },
+      "expect": "Studio Nord design review"
+    },
+    {
+      "ability": "memex/search-notes",
+      "as": "matches",
+      "input": {
+        "query": "London"
+      },
+      "expect": "Julia"
+    },
+    {
+      "ability": "memex/get-note",
+      "input": {
+        "id": "{{matches.notes.0.id}}"
+      },
+      "expect": "Padella"
+    },
+    {
+      "ability": "personal-crm/search-people",
+      "input": {
+        "name": "Julia Steiner"
+      },
+      "expect": "Julia Steiner"
+    }
+  ]
+}

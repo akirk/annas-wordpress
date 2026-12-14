@@ -1,0 +1,86 @@
+{
+  "title": "Recipes for the week",
+  "date": "-92 days",
+  "prompt": "Find Oma’s strudel and save my two quick weeknight recipes alongside it.",
+  "reply": "Oma Helga’s Apfelstrudel is in the cookbook. I added the lemon spaghetti and the pumpkin soup.",
+  "steps": [
+    {
+      "ability": "cook-app/search-recipes",
+      "input": {
+        "search": "Apfelstrudel"
+      },
+      "expect": "Helga"
+    },
+    {
+      "ability": "cook-app/save-recipe",
+      "input": {
+        "title": "Lemon spaghetti with peas",
+        "servings": 4,
+        "description": "Felix can make this on his own now.",
+        "ingredients": [
+          {
+            "amount": "400",
+            "unit": "g",
+            "name": "spaghetti"
+          },
+          {
+            "amount": "200",
+            "unit": "g",
+            "name": "frozen peas"
+          },
+          {
+            "amount": "1",
+            "name": "lemon"
+          },
+          {
+            "amount": "3",
+            "unit": "tbsp",
+            "name": "olive oil"
+          },
+          {
+            "amount": "60",
+            "unit": "g",
+            "name": "Parmesan"
+          }
+        ],
+        "instructions": [
+          "Boil spaghetti in salted water. Add peas for the last two minutes.",
+          "Save a mug of pasta water and drain. Toss with lemon zest, juice, olive oil and grated Parmesan. Loosen with pasta water."
+        ]
+      }
+    },
+    {
+      "ability": "cook-app/save-recipe",
+      "input": {
+        "title": "Pumpkin soup with seed oil",
+        "servings": 4,
+        "description": "Use the dark green oil Eva brought back from Styria.",
+        "ingredients": [
+          {
+            "amount": "800",
+            "unit": "g",
+            "name": "Hokkaido squash"
+          },
+          {
+            "amount": "1",
+            "name": "onion"
+          },
+          {
+            "amount": "750",
+            "unit": "ml",
+            "name": "vegetable stock"
+          },
+          {
+            "amount": "4",
+            "unit": "tsp",
+            "name": "pumpkin seed oil"
+          }
+        ],
+        "instructions": [
+          "Dice the squash and onion and simmer in the stock until soft, about 20 minutes.",
+          "Blend until smooth, season and swirl a spoonful of seed oil into each bowl."
+        ]
+      }
+    }
+  ]
+}
