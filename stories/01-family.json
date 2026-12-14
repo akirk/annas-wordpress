@@ -38,7 +38,12 @@
         "mother": "Grete Leitner",
         "father": "Leopold Leitner",
         "born_as": "Helga Leitner"
-      }
+      },
+      "biography": [
+        "Helga grew up in Krems with her younger sister Rosa. At sixteen she went to Vienna to train as a dressmaker. For years she did alterations at home on Albertgasse. Mum remembers coming in from school and having to wait in the hall because a customer was trying on a dress in front of the long mirror.",
+        "By the time Simon and I were old enough to stay with her, the sewing machine had moved into the bedroom. She kept her dressmaking scissors in the kitchen drawer, though. We were under strict orders never to cut paper with them.",
+        "We found her recipe in two pieces. Mum had one half in a cookbook and the other turned up in the blue biscuit tin."
+      ]
     },
     {
       "ability": "familypedia/create-person",
@@ -51,7 +56,11 @@
         "mother": "Grete Leitner",
         "father": "Leopold Leitner"
       },
-      "as": "rosa"
+      "as": "rosa",
+      "biography": [
+        "Rosa worked at a stationer’s in Krems, first behind the counter and later doing the orders for the schools. She could tell you in August which teacher would insist on the expensive exercise books in September.",
+        "She still has her first camera. I’d always assumed she took the picture of Helga with the bicycle in Stein in 1958. When we went through the prints together she pointed to the girl in the scarf and said, “Well, how could I have taken it? That’s me.”"
+      ]
     },
     {
       "ability": "familypedia/create-person",
@@ -126,7 +135,12 @@
             "relationship_type": "partnership"
           }
         ]
-      }
+      },
+      "biography": [
+        "I grew up in Vienna with my younger brother Simon. I studied graphic design and spent my first few years at Studio Nord sharing a desk with Julia Steiner. These days I mostly design books and exhibition catalogues.",
+        "I met Matthias on a cycling weekend in the Wachau. I’d bent a wheel and he offered to take the train back to Vienna with me. We’ve been going back most summers, lately with Felix and Emma on their own bikes.",
+        "I started putting this family history together when Mum brought round a box of loose photographs. We’d both been waiting for the other one to do it."
+      ]
     },
     {
       "ability": "familypedia/create-person",

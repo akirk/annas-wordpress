@@ -117,6 +117,9 @@ function run_steps($steps, $title, &$refs, &$log, $time, ?AnnaChat $chat = null)
         } catch (Throwable $e) {
             throw new Exception($title." / $name: ".$e->getMessage(), 0, $e);
         }
+        if ($name === 'familypedia/create-person') {
+            write_family_page($result['person']['id'], $step['biography'] ?? []);
+        }
         if (isset($step['photo'])) {
             attach_photo($result['id'], $step['photo'], $name === 'collectibles/add-item');
         }
@@ -215,6 +218,21 @@ function record_conversation($story, $messages, $time) {
         'post_content'=>base64_encode(wp_json_encode($messages, JSON_UNESCAPED_SLASHES))],true));
     update_post_meta($id,'_ai_message_count',count($messages));
     update_post_meta($id,'_ai_title_status','generated');
+}
+
+// Familypedia’s creation ability handles facts and relationships only.
+function write_family_page($id, $paragraphs) {
+    if ($paragraphs) {
+        $blocks = array_map(static fn($text) =>
+            "<!-- wp:paragraph -->\n<p>".esc_html($text)."</p>\n<!-- /wp:paragraph -->",
+            $paragraphs
+        );
+        anna_checked(wp_update_post(wp_slash([
+            'ID' => $id,
+            'post_content' => implode("\n\n", $blocks),
+        ]), true));
+    }
+    \Family_Wiki\Person::update('is_stub', !$paragraphs, $id);
 }
 
 function configure_group($slug, $default, $time) {

@@ -94,6 +94,9 @@ Only run trusted stories and plugins. The runner allows write operations.
   WordPress posts and recorded messages.
   Personal CRM groups use the story date. Mark the preferred group with
   `defaultGroup: true` on its creation step.
+- A `familypedia/create-person` step can include a `biography` array alongside
+  `input`. Each paragraph becomes an editable WordPress block. Without a
+  biography, the person appears in Familypedia’s Stubs list.
 - `memex/capture` appends to the daily note for the story date.
   Its `daily_date` can be reused by `memex/get-note`.
 - On a bulk `personal-crm/add-people` step, `contactDetails` maps each name to

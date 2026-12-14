@@ -62,10 +62,22 @@ if (!in_array('daily', $daily['tags'], true) ||
     throw new RuntimeException('Unexpected daily note tags, timestamp or edit date');
 }
 verify_read('memex/get-note',['slug'=>'julias-london-recommendations'],'Padella');
+$people = array_column(\Family_Wiki\Person::get_all(), null, 'post_title');
+$stubs = wp_list_pluck(\Family_Wiki\Stubs::people(), 'ID');
 $expected = [];
 foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_THROW_ON_ERROR) as $story) {
     foreach ($story['turns'] ?? [$story] as $turn) {
         foreach ($turn['steps'] ?? [] as $step) {
+            if ($step['ability'] === 'familypedia/create-person') {
+                $title = $step['input']['title'];
+                $person = $people[$title] ?? throw new RuntimeException("Missing person: $title");
+                $bio = $step['biography'] ?? [];
+                $text = \Family_Wiki\Stubs::detail($person)['biography'];
+                if (in_array($person->ID, $stubs, true) !== !$bio ||
+                    trim(preg_replace('/\s+/', ' ', $text)) !== implode(' ', $bio)) {
+                    throw new RuntimeException("Wrong biography or stub status: $title");
+                }
+            }
             if (!isset($step['photo'])) continue;
             $title = $step['input']['title'];
             $figure = $step['ability'] === 'collectibles/add-item';
