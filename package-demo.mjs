@@ -15,26 +15,17 @@ export function installPlugin(app, name, activate) {
     };
 }
 
-export function locateDatabase() {
-    return { step: 'runPHP', code: readFileSync('locate-database.php', 'utf8') };
-}
-
 export const wp = '7.1.3';
 
-export async function packageDemo(apps, landingPage, { beforeInstall = false, site } = {}) {
-    const database = 'wp-content/database/.ht.sqlite';
-    const files = {};
-    if (!site) {
-        files[database] = readFileSync('cache/site.sqlite');
-        for (const key of Object.keys(photos)) {
-            files[`wp-content/uploads/recipes/${key}.jpg`] = readFileSync(`photos/${key}.jpg`);
-        }
-        for (const key of Object.keys(figures)) {
-            files[`wp-content/uploads/figures/${key}.jpg`] = readFileSync(`cache/figure-thumbs/${key}.jpg`);
-        }
-        if (!beforeInstall) site = { bytes: await zipFiles(files) };
+export async function packageDemo(apps, landingPage) {
+    const files = { 'wp-content/database/.ht.sqlite': readFileSync('cache/site.sqlite') };
+    for (const key of Object.keys(photos)) {
+        files[`wp-content/uploads/recipes/${key}.jpg`] = readFileSync(`photos/${key}.jpg`);
     }
-    const origin = site?.origin ?? readFileSync('cache/origin', 'utf8');
+    for (const key of Object.keys(figures)) {
+        files[`wp-content/uploads/figures/${key}.jpg`] = readFileSync(`cache/figure-thumbs/${key}.jpg`);
+    }
+    const origin = readFileSync('cache/origin', 'utf8');
     const blueprint = {
         $schema: 'https://playground.wordpress.net/blueprint-schema.json',
         meta: {
@@ -47,11 +38,10 @@ export async function packageDemo(apps, landingPage, { beforeInstall = false, si
         landingPage,
         steps: [
             // The importer replaces wp-content, so install any external plugins afterwards.
-            ...(site ? [{
+            {
                 step: 'importWordPressFiles',
                 wordPressFilesZip: { resource: 'bundled', path: '/site.zip' },
-                ...(site.pathInZip ? { pathInZip: site.pathInZip } : {}),
-            }] : []),
+            },
             // The restored database already has these plugins active.
             ...Object.entries(apps).map(([app, name]) => installPlugin(app, name, false)),
             {
@@ -63,11 +53,9 @@ export async function packageDemo(apps, landingPage, { beforeInstall = false, si
         ],
     };
 
-    if (beforeInstall) blueprint.filesBeforeInstall = Object.keys(files);
-
     return zipFiles({
         'blueprint.json': Buffer.from(JSON.stringify(blueprint, null, 2)),
-        ...(site ? { 'site.zip': site.bytes } : files),
+        'site.zip': await zipFiles(files),
         'restore.php': Buffer.from(readFileSync('restore.php', 'utf8').replace('OLD_ORIGIN', JSON.stringify(origin))),
     });
 }

@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { verifyBundle } from './verify-bundle.mjs';
 import apps from './apps.json' with { type: 'json' };
-import { installPlugin, locateDatabase, packageDemo, wp } from './package-demo.mjs';
+import { installPlugin, packageDemo, wp } from './package-demo.mjs';
 
 const { values: { entry } } = parseArgs({
     options: { entry: { type: 'string', default: 'workspace' } },
@@ -47,9 +47,14 @@ const stories = readdirSync('stories')
     .sort()
     .flatMap(file => JSON.parse(readFileSync('stories/' + file, 'utf8')));
 writeFileSync('cache/stories.json', JSON.stringify(stories));
-steps.push(runScript('runner.php'), locateDatabase(), {
+steps.push(runScript('runner.php'), {
     step: 'runPHP',
-    code: "<?php if (!copy(file_get_contents('/tmp/anna-db-path'), '/build/site.sqlite')) throw new RuntimeException('Database export failed');",
+    // Snapshot the active database after the story request finishes, wherever SQLite stores it.
+    code: `<?php
+require '/wordpress/wp-load.php';
+if ($GLOBALS['@pdo']->exec("VACUUM INTO '/build/site.sqlite'") === false) {
+    throw new RuntimeException('Database export failed');
+}`,
 });
 writeFileSync('cache/setup.json', JSON.stringify({ steps }));
 runPlayground('cache/setup.json');
