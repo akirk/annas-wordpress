@@ -42,6 +42,9 @@ The build produces a native Playground Blueprint Bundle at `dist/anna.zip`.
 It contains a readable `blueprint.json`, Anna’s fictional `database.sqlite`
 and `restore.php` to update URLs for the new Playground. Use it only with
 a fresh Playground because it replaces the WordPress database.
+Both export and restore query SQLite for the active database path. The browser
+can put it in a different randomized subdirectory for each installation.
+The copy runs in a separate request after WordPress closes its connection.
 
 Both the build and each fresh launch download the public `dist/main` ZIPs
 for the plugins listed in `apps.json`. Launching requires network access.

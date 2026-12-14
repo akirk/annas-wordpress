@@ -3,7 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import apps from './apps.json' with { type: 'json' };
-import { installPlugin, packageDemo } from './package-demo.mjs';
+import { installPlugin, locateDatabase, packageDemo } from './package-demo.mjs';
 
 const wp = '7.1.3';
 const { values: { entry } } = parseArgs({
@@ -46,9 +46,9 @@ const stories = readdirSync('stories')
     .sort()
     .map(file => JSON.parse(readFileSync('stories/' + file, 'utf8')));
 writeFileSync('cache/stories.json', JSON.stringify(stories));
-steps.push(runScript('runner.php'), {
+steps.push(runScript('runner.php'), locateDatabase(), {
     step: 'runPHP',
-    code: "<?php copy('/wordpress/wp-content/database/.ht.sqlite', '/build/site.sqlite');",
+    code: "<?php if (!copy(file_get_contents('/tmp/anna-db-path'), '/build/site.sqlite')) throw new RuntimeException('Database export failed');",
 });
 writeFileSync('cache/setup.json', JSON.stringify({ steps }));
 runPlayground('cache/setup.json');

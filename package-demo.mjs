@@ -12,6 +12,10 @@ export function installPlugin(app, activate) {
     };
 }
 
+export function locateDatabase() {
+    return { step: 'runPHP', code: readFileSync('locate-database.php', 'utf8') };
+}
+
 export async function packageDemo(apps, wp, landingPage, checks = []) {
     const origin = readFileSync('cache/origin', 'utf8');
     const blueprint = {
@@ -29,8 +33,19 @@ export async function packageDemo(apps, wp, landingPage, checks = []) {
             ...apps.map(app => installPlugin(app, false)),
             {
                 step: 'writeFile',
-                path: '/wordpress/wp-content/database/.ht.sqlite',
+                path: '/tmp/anna.sqlite',
                 data: { resource: 'bundled', path: '/database.sqlite' },
+            },
+            locateDatabase(),
+            {
+                step: 'runPHP',
+                code: `<?php
+$path = file_get_contents('/tmp/anna-db-path');
+if (!copy('/tmp/anna.sqlite', $path)) {
+    throw new RuntimeException('Could not restore Anna’s database.');
+}
+unlink('/tmp/anna.sqlite');
+unlink('/tmp/anna-db-path');`,
             },
             {
                 step: 'writeFile',

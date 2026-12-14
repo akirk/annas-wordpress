@@ -1,5 +1,8 @@
 <?php
 require '/wordpress/wp-load.php';
+if (get_option('blogname') !== 'Anna’s WordPress' || !class_exists('My_Apps\My_Apps') || !wp_count_posts('cb-recipes')->publish) {
+    throw new RuntimeException('Anna’s WordPress did not load from the restored database.');
+}
 $old = OLD_ORIGIN;
 $new = untrailingslashit(site_url());
 global $wpdb;
