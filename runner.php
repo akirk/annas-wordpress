@@ -43,8 +43,6 @@ foreach (get_posts(['post_type'=>['post','page'],'post_status'=>'any','numberpos
 global $wp_rewrite;
 $wp_rewrite->set_permalink_structure('/%postname%/');
 flush_rewrite_rules();
-// The launcher visibility ability currently rejects its own icon_background output.
-update_user_option(get_current_user_id(), \My_Apps\My_Apps::HIDDEN_APPS_OPTION, ["personal-crm"]);
 
 $refs = [];
 $log = [];
@@ -91,7 +89,7 @@ file_put_contents('/build/refs.json', json_encode($refs));
 file_put_contents('/build/origin', untrailingslashit(site_url()));
 
 function run_steps($steps, $title, &$refs, &$log, $time, ?AnnaChat $chat = null) {
-    foreach ($steps as $index => $step) {
+    foreach ($steps as $step) {
         $name = $step['ability'];
         $input = resolve_input($step['input'] ?? [], $refs);
         $ability = wp_get_ability($name) ?? throw new Exception("Missing $name");
@@ -127,21 +125,6 @@ function run_steps($steps, $title, &$refs, &$log, $time, ?AnnaChat $chat = null)
             $refs[$step['as']] = $result;
         }
         $log[] = compact('name','input','result');
-        if ($name === 'personal-crm/create-group' && $result['created']) {
-            configure_group($result['slug'], $step['defaultGroup'] ?? false, $time->modify("+$index minutes"));
-        }
-        if ($name === 'personal-crm/add-people' && isset($step['contactDetails'])) {
-            foreach ($result as $person) {
-                if (!$person['created']) continue;
-                $details = $step['contactDetails'][$person['name']] ?? throw new Exception('Missing details for '.$person['name']);
-                $update = [
-                    'ability' => 'personal-crm/update-person',
-                    'input' => ['username'=>$person['username'], 'birthday'=>$details['birthday']],
-                ];
-                run_steps([$update], $title, $refs, $log, $time);
-                backdate_contact($person['username'], current_datetime()->modify($details['added']));
-            }
-        }
         file_put_contents('/build/log.json', json_encode($log, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
     }
 }
@@ -233,32 +216,6 @@ function write_family_page($id, $paragraphs) {
         ]), true));
     }
     \Family_Wiki\Person::update('is_stub', !$paragraphs, $id);
-}
-
-function configure_group($slug, $default, $time) {
-    global $wpdb;
-    $storage = \PersonalCRM\PersonalCrm::get_instance()->storage;
-    if ($default) {
-        $storage->set_default_group($slug);
-    }
-    $date = $time->format('Y-m-d H:i:s');
-    $fields = ['created_at'=>$date, 'updated_at'=>$date];
-    // The creation ability stores "social", but the Personal filter expects "group".
-    if ($storage->get_group_type($slug) === 'social') {
-        $fields['type'] = 'group';
-    }
-    $wpdb->update($wpdb->prefix.'personal_crm_groups', $fields, ['slug'=>$slug]);
-}
-
-function backdate_contact($username, $time) {
-    global $wpdb;
-    $id = \PersonalCRM\PersonalCrm::get_instance()->storage->get_person_id($username);
-    $date = $time->format('Y-m-d H:i:s');
-    $timestamps = ['created_at'=>$date, 'updated_at'=>$date];
-    // Only the initial note and memberships exist immediately after the bulk call.
-    $wpdb->update($wpdb->prefix.'personal_crm_people', $timestamps, ['id'=>$id]);
-    $wpdb->update($wpdb->prefix.'personal_crm_notes', $timestamps, ['person_id'=>$id]);
-    $wpdb->update($wpdb->prefix.'personal_crm_people_groups', ['created_at'=>$date], ['person_id'=>$id]);
 }
 
 function attach_photo($post_id, $key, $figure) {

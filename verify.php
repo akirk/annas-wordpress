@@ -14,12 +14,15 @@ if (\My_Apps\My_Apps::current_background_state_payload()["slug"] !== "gradient-c
 }
 $launcher = \My_Apps\My_Apps::get_apps();
 file_put_contents('/build/launcher.json',wp_json_encode($launcher, JSON_PRETTY_PRINT));
-foreach (['cook-app','memex','familypedia','ai-assistant','travel-app','personal-crm','collectibles'] as $slug) {
+foreach (['cook-app','memex','familypedia','ai-assistant','travel-app','collectibles'] as $slug) {
     if (!str_starts_with($launcher[$slug]['url'] ?? '', home_url('/'))) {
         throw new RuntimeException("Missing launcher entry or wrong URL for $slug");
     }
 }
-if (empty($launcher['personal-crm']['hide']) || !empty($launcher['collectibles']['hide'])) {
+if (is_dir(WP_PLUGIN_DIR.'/personal-crm') || isset($launcher['personal-crm'])) {
+    throw new RuntimeException('Unexpected Personal CRM installation');
+}
+if (!empty($launcher['collectibles']['hide'])) {
     throw new RuntimeException('Unexpected launcher visibility');
 }
 verify_read('collectibles/search-items', ['collection'=>$refs['figures']['id']], 'Football fan');
@@ -35,35 +38,6 @@ if (array_column($segments, 'type') !== ['flight', 'activity', 'flight'] ||
     $segments[2]['location'] !== 'LHR' || $segments[2]['end_location'] !== 'VIE' ||
     $segments[1]['id'] !== $refs['review']['item']['id']) {
     throw new RuntimeException('Unexpected London flights or design review');
-}
-$groups = verify_read('personal-crm/list-groups', null, 'Studio Nord');
-$members = array_column($groups, 'member_count', 'name');
-foreach (['Family', 'Studio Nord'] as $name) {
-    if (empty($members[$name])) {
-        throw new RuntimeException("Missing or empty CRM group: $name");
-    }
-}
-verify_read('personal-crm/search-people',['name'=>'Julia Steiner'],'Julia Steiner');
-$crm = \PersonalCRM\PersonalCrm::get_instance();
-if ($crm->get_default_group() !== $refs['family']['slug']) {
-    throw new RuntimeException('Family must be the default CRM group');
-}
-foreach (['family'=>'group','books'=>'group','friends'=>'group','studio'=>'team','print'=>'team'] as $key=>$type) {
-    if ($crm->storage->get_group_type($refs[$key]['slug']) !== $type) {
-        throw new RuntimeException("Wrong CRM context for $key");
-    }
-}
-global $wpdb;
-$contacts = $wpdb->get_results("SELECT name, birthday, created_at FROM {$wpdb->prefix}personal_crm_people");
-$birthdays = array_column($contacts, 'birthday', 'name');
-if (!$contacts || in_array('', $birthdays, true) || count(array_unique(array_column($contacts, 'created_at'))) < 2) {
-    throw new RuntimeException('Missing CRM birthdays or contact history');
-}
-foreach ($refs as $ref) {
-    $relative = $ref['person'] ?? null;
-    if (isset($relative['birth_date']) && isset($birthdays[$relative['title']]) && $birthdays[$relative['title']] !== $relative['birth_date']) {
-        throw new RuntimeException('CRM birthday differs from Familypedia for '.$relative['title']);
-    }
 }
 $daily = verify_read('memex/get-note', ['daily_date'=>$refs['kitchenDay']['daily_date']], '117 cm');
 if (!in_array('daily', $daily['tags'], true) ||
@@ -159,6 +133,11 @@ foreach ($chats as $chat) {
                     $results[] = $block['tool_use_id'];
                     $payload = json_decode($block['content'], true, 512, JSON_THROW_ON_ERROR);
                     if (isset($payload['ability'], $payload['result'])) {
+                        // Collectibles returns the URL on add-item but only IDs on get-item.
+                        if ($payload['ability'] === 'collectibles/get-item') {
+                            $item = $payload['result'];
+                            $sources[\Collectibles\App::get_url($item['collection_id'].'/item/'.$item['id'])] = true;
+                        }
                         array_walk_recursive($payload['result'], static function ($value) use (&$sources) {
                             if (is_string($value) && str_starts_with($value, home_url('/'))) $sources[$value] = true;
                         });

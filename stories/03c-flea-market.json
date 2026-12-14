@@ -1,0 +1,51 @@
+{
+  "title": "The dinosaur with the hard hat",
+  "date": "-6 days",
+  "turns": [
+    {
+      "prompt": "At the flea market with Emma. Do we already have the Ü-Ei dinosaur with the orange hard hat?",
+      "intro": "I’ll check your figures and see what you wrote about it.",
+      "steps": [
+        {
+          "ability": "collectibles/search-items",
+          "input": {
+            "search": "orange hard hat",
+            "status": "owned"
+          },
+          "as": "hardHatMatches",
+          "expect": "Dinosaur in an orange hard hat"
+        },
+        {
+          "ability": "collectibles/get-item",
+          "input": {
+            "id": "{{hardHatMatches.items.0.id}}"
+          },
+          "expect": "silver pipe"
+        }
+      ],
+      "reply": "Yes, you have [the one with the silver pipe]({{hardHat.url}}). You paid 50 cents at the Naschmarkt."
+    },
+    {
+      "prompt": "Emma says we swapped him for the nurse. Is she right?",
+      "intro": "I’ll look at the note on the nurse.",
+      "steps": [
+        {
+          "ability": "collectibles/search-items",
+          "input": {
+            "search": "first aid kit"
+          },
+          "as": "nurseMatches",
+          "expect": "Dinosaur with a first aid kit"
+        },
+        {
+          "ability": "collectibles/get-item",
+          "input": {
+            "id": "{{nurseMatches.items.0.id}}"
+          },
+          "expect": "second hard hat"
+        }
+      ],
+      "reply": "She’s right about the swap. You traded a **second** hard hat for [the nurse with the first aid kit]({{nurse.url}}) at the school flea market. You still have one of each."
+    }
+  ]
+}

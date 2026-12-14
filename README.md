@@ -92,17 +92,11 @@ Only run trusted stories and plugins. The runner allows write operations.
 - `{{date +14 days}}` resolves relative to the build date in Vienna.
   Rebuild regularly to keep London upcoming. The story date backdates new
   WordPress posts and recorded messages.
-  Personal CRM groups use the story date. Mark the preferred group with
-  `defaultGroup: true` on its creation step.
 - A `familypedia/create-person` step can include a `biography` array alongside
   `input`. Each paragraph becomes an editable WordPress block. Without a
   biography, the person appears in Familypedia’s Stubs list.
 - `memex/capture` appends to the daily note for the story date.
   Its `daily_date` can be reused by `memex/get-note`.
-- On a bulk `personal-crm/add-people` step, `contactDetails` maps each name to
-  an `added` date relative to Vienna time and a `birthday` (YYYY-MM-DD or MM-DD).
-  The runner updates birthdays by username after the bulk call and backdates
-  each new contact, initial note, and memberships together.
 - `expect` checks for a substring in the JSON result. A failed operation
   or assertion stops the build.
 
@@ -116,8 +110,9 @@ saved conversation without a provider. They need one to ask new questions.
 
 Link to records returned during the conversation. For example, a step
 saved as `loans` makes `[Borrowed and lent]({{loans.view_url}})` available
-in the reply. The restore check verifies that each link points to a URL
-returned by an earlier call on the restored site.
+in the reply. Collectibles returns item URLs at creation time. Reuse those
+links in replies and look up the items with `collectibles/get-item`. The
+restore check matches each link against the records read in that conversation.
 
 After a write, add `navigate` to the turn with `url` and `link_text`.
 The runner calls the navigation tool after saving and records the clickable
@@ -138,8 +133,7 @@ The first story in `stories/02e-figures.json` creates the Ü-Ei collection.
 Each `collectibles/add-item` step references a photo in
 [the figure credits](photos/figures/credits.json). WordPress crops the
 originals using the recorded pixel coordinates. Only the small square JPEGs
-go into the ZIP under `wp-content/uploads/figures/`. Personal CRM stays
-installed for the London stories but is hidden on Anna’s launcher.
+go into the ZIP under `wp-content/uploads/figures/`.
 
 ## Launcher verification
 

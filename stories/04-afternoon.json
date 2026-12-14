@@ -48,31 +48,8 @@
       "reply": "Julia Steiner can meet you at **Padella at 1:30 pm**, near Borough Market. You saved it in [Julia’s London recommendations]({{lunchNote.view_url}}) and left it off the itinerary."
     },
     {
-      "prompt": "Julia from the studio? When did she move over there?",
-      "intro": "I’ll check your contact note for Julia.",
-      "steps": [
-        {
-          "ability": "personal-crm/search-people",
-          "input": {
-            "name": "Julia Steiner"
-          },
-          "expect": "Julia Steiner",
-          "as": "colleague"
-        },
-        {
-          "ability": "personal-crm/get-person",
-          "input": {
-            "username": "{{colleague.Julia Steiner.0.username}}"
-          },
-          "expect": "2022",
-          "as": "juliaContact"
-        }
-      ],
-      "reply": "Yes, [Julia Steiner]({{juliaContact.url}}) shared a desk with you at Studio Nord in Vienna. She moved to London in **2022**."
-    },
-    {
-      "prompt": "Oh, that long already! What was the walk she suggested?",
-      "reply": "[Your note]({{lunchNote.view_url}}) says to walk along the river from Borough Market to Tate Modern. It doesn’t say whose idea it was."
+      "prompt": "What was the walk we talked about for afterwards?",
+      "reply": "[Your note]({{lunchNote.view_url}}) says to walk along the river from Borough Market to Tate Modern."
     },
     {
       "prompt": "Can you draft a quick text? I don’t want to promise half one if we run late.",
