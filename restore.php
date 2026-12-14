@@ -4,7 +4,7 @@ if (get_option('blogname') !== 'Anna’s WordPress' || !class_exists('My_Apps\My
     throw new RuntimeException('Anna’s WordPress did not load from the restored database.');
 }
 $old = OLD_ORIGIN;
-$new = untrailingslashit(site_url());
+$new = untrailingslashit(home_url());
 global $wpdb;
 foreach (['siteurl','home'] as $key) {
     $wpdb->update($wpdb->options, ['option_value'=>$new], ['option_name'=>$key]);

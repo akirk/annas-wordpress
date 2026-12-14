@@ -15,7 +15,7 @@ if (\My_Apps\My_Apps::current_background_state_payload()["slug"] !== "gradient-c
 $launcher = \My_Apps\My_Apps::get_apps();
 file_put_contents('/build/launcher.json',wp_json_encode($launcher, JSON_PRETTY_PRINT));
 foreach (['cook-app','memex','familypedia','ai-assistant','travel-app','personal-crm'] as $slug) {
-    if (!str_starts_with($launcher[$slug]['url'] ?? '', site_url('/'))) {
+    if (!str_starts_with($launcher[$slug]['url'] ?? '', home_url('/'))) {
         throw new RuntimeException("Missing launcher entry or wrong URL for $slug");
     }
 }
@@ -65,8 +65,8 @@ foreach ($chats as $chat) {
     if (($expected[$chat->post_title] ?? null) !== $prompts || count($prompts) !== $replies || $calls !== $results || $calls !== array_unique($calls)) {
         throw new RuntimeException("Incomplete conversation: $chat->post_title");
     }
-    if (!str_contains($body, site_url()) || !str_contains($body, 'tool_result')) {
+    if (!str_contains($body, home_url()) || !str_contains($body, 'tool_result')) {
         throw new Exception("Missing restored links or results in $chat->post_title");
     }
 }
-file_put_contents('/build/verified',site_url());
+file_put_contents('/build/verified',home_url());

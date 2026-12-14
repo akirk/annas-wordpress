@@ -17,31 +17,13 @@ export function locateDatabase() {
     return { step: 'runPHP', code: readFileSync('locate-database.php', 'utf8') };
 }
 
-function restoreDatabaseSteps() {
-    return [
-        {
-            step: 'writeFile',
-            path: '/tmp/anna.sqlite',
-            data: { resource: 'bundled', path: '/database.sqlite' },
-        },
-        locateDatabase(),
-        {
-            step: 'runPHP',
-            code: `<?php
-$path = file_get_contents('/tmp/anna-db-path');
-if (!copy('/tmp/anna.sqlite', $path)) {
-    throw new RuntimeException('Could not restore Anna’s database.');
-}
-unlink('/tmp/anna.sqlite');
-unlink('/tmp/anna-db-path');`,
-        },
-    ];
-}
-
 export const wp = '7.1.3';
 
-export async function packageDemo(apps, landingPage, { checks = [], beforeInstall = false, site } = {}) {
-    const database = beforeInstall ? 'wp-content/database/.ht.sqlite' : 'database.sqlite';
+export async function packageDemo(apps, landingPage, { beforeInstall = false, site } = {}) {
+    const database = 'wp-content/database/.ht.sqlite';
+    if (!beforeInstall && !site) {
+        site = { bytes: await zipFiles({ [database]: readFileSync('cache/site.sqlite') }) };
+    }
     const origin = site?.origin ?? readFileSync('cache/origin', 'utf8');
     const blueprint = {
         $schema: 'https://playground.wordpress.net/blueprint-schema.json',
@@ -62,14 +44,12 @@ export async function packageDemo(apps, landingPage, { checks = [], beforeInstal
             }] : []),
             // The restored database already has these plugins active.
             ...Object.entries(apps).map(([app, name]) => installPlugin(app, name, false)),
-            ...(beforeInstall || site ? [] : restoreDatabaseSteps()),
             {
                 step: 'writeFile',
                 path: '/tmp/restore.php',
                 data: { resource: 'bundled', path: '/restore.php' },
             },
             { step: 'runPHP', code: "<?php require '/tmp/restore.php'; unlink('/tmp/restore.php');" },
-            ...checks,
         ],
     };
 
@@ -82,7 +62,7 @@ export async function packageDemo(apps, landingPage, { checks = [], beforeInstal
     });
 }
 
-export async function zipFiles(files) {
+async function zipFiles(files) {
     const zip = new ZipWriter(new Uint8ArrayWriter());
     for (const [name, data] of Object.entries(files)) {
         await zip.add(name, new Uint8ArrayReader(data), name.endsWith('.zip') ? { level: 0 } : {});

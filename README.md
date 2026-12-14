@@ -13,9 +13,11 @@ npm ci
 npm run build
 ```
 
-The CLI runs twice. The first instance creates the site and the
-second restores and checks it before replacing the output. See `cache/error`
-for PHP failures. The CLI needs a few GB of free memory.
+The CLI creates the site and exports SQLite. A fresh in-memory Playground
+then runs the exact compact bundle and checks the restored content before
+replacing the output. This avoids a CLI file-copy error when the importer
+moves wp-content between separate mounts. The verifier reuses the WordPress
+release cached by the CLI in ~/.wordpress-playground. Allow a few GB of RAM.
 
 ## Write a story
 
@@ -41,12 +43,10 @@ Only run trusted stories and plugins. The runner allows write operations.
 ## Bundle and deployment
 
 The build produces a native Playground Blueprint Bundle at `dist/anna.zip`.
-It contains a readable `blueprint.json`, Anna’s fictional `database.sqlite`
-and `restore.php` to update URLs for the new Playground. Use it only with
-a fresh Playground because it replaces the WordPress database.
-Both export and restore query SQLite for the active database path. The browser
-can put it in a different randomized subdirectory for each installation.
-The copy runs in a separate request after WordPress closes its connection.
+Its first step, `importWordPressFiles`, restores a bundled `site.zip` containing
+only `wp-content/database/.ht.sqlite`. The importer replaces wp-content,
+so use a fresh Playground. Plugins are downloaded after import. The remaining
+PHP script updates links, including those in encoded conversations.
 
 Both the build and each fresh launch download the public `dist/main` ZIPs
 for the plugins listed in `apps.json`. Launching requires network access.
@@ -78,25 +78,13 @@ site as `dist/anna-before-install.zip`. Use a Playground build that supports
 The remaining PHP step updates site URLs. The normal deploy command continues
 to publish only `dist/anna.zip`.
 
-## Restoring a site export with importWordPressFiles
+## Additional local exports
 
-After `npm run build`, choose one of these local builds for a fresh browser Playground.
+After a successful build, `npm run bundle:import` repackages the cached
+database with the My Apps landing page at `dist/anna-import.zip`.
 
-- `npm run bundle:import` writes `dist/anna-import.zip`. Its bundled `site.zip`
-  contains only `wp-content/database/.ht.sqlite`. Playground imports that directory
-  first, then downloads the seven plugins from their public branches.
-- `npm run bundle:import -- --full` runs the CLI's `build-snapshot` command
-  against the regular demo. It writes the standalone export to
-  `cache/anna-full-site.zip` and wraps it in `dist/anna-import-full.zip`.
-  This includes WordPress core, themes, and plugins. The CLI snapshot has a
-  `wordpress/` wrapper, so the import specifies `pathInZip`.
-
-Both bundles open My Apps and use `restore.php` to update links, including
-the ones in encoded conversations. Neither needs `filesBeforeInstall`.
-Import replaces existing WordPress directories. Only use these bundles in
-a fresh Playground. Treat the full snapshot as private until reviewed, since
-it includes the generated WordPress configuration and all installed files.
-
-The browser and the CLI use different filesystems. In local testing the CLI
-failed to copy the staged database directory into `wp-content` during import.
-The normal build and deployment still use the separate database restore path.
+`npm run bundle:import -- --full` replays the cached setup in a separate CLI
+instance and uses `build-snapshot` to produce `cache/anna-full-site.zip` and
+`dist/anna-import-full.zip`. These include WordPress core, plugins, themes,
+and the generated WordPress configuration. Review before sharing. Neither
+command deploys anything.
