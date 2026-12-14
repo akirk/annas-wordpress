@@ -36,7 +36,7 @@ function resolve_input($value, $refs) {
 
 update_option('blogname', 'Anna’s WordPress');
 update_option('timezone_string', 'Europe/Vienna');
-anna_checked(wp_update_user(['ID'=>get_current_user_id(),'display_name'=>'Anna Berger','first_name'=>'Anna','last_name'=>'Berger']));
+anna_checked(wp_update_user(['ID'=>get_current_user_id(),'display_name'=>'Anna','first_name'=>'Anna','last_name'=>'Berger']));
 foreach (get_posts(['post_type'=>['post','page'],'post_status'=>'any','numberposts'=>-1]) as $post) {
     wp_delete_post($post->ID, true);
 }
