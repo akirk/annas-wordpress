@@ -129,8 +129,8 @@ files, so no AI key is needed. A recording-only plugin supplies photo credits, n
 and Anna’s avatar. Dates reflect the recording session, family links appear
 as plain text, and Travel App derives trip dates from the itinerary.
 
-For recipes with a photo, Anna pastes the story’s `source_url` into Cook App’s
-search box. The recorder serves local Recipe JSON-LD and a JPEG for those
+Anna enters Oma’s Apfelstrudel by hand and uploads her photo. For recipes
+with a `source_url`, she pastes the link into Cook App’s search box. The recorder serves local Recipe JSON-LD and a JPEG for those
 exact `.example` URLs. Cook App imports them and opens the filled editor.
 Anna adds the category and saves. The Playground build saves the same recipe
 fields, photo and source URL directly. The fictional sites are only available

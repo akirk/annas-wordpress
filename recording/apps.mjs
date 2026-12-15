@@ -25,7 +25,7 @@ export async function workspace({ page, click, pause }, steps) {
     return steps.filter((step) => !ready.includes(step));
 }
 
-export async function recipe({ page, click, field, submit }, { input }) {
+export async function recipe({ page, click, field, submit, upload }, { input, photo }) {
     if (page.url().includes('/recipe/')) await click('.cookbook-brand');
     if (input.source_url) {
         await click('#cookbook-search');
@@ -44,6 +44,7 @@ export async function recipe({ page, click, field, submit }, { input }) {
     } else {
         await click('a[href*="/cook-app/new"]:visible');
         await field('#title', input.title);
+        if (photo) await upload('#image', 'photos/' + photo + '.jpg');
         await field('#description', input.description);
         await field('#servings', input.servings);
         for (const [i, row] of input.ingredients.entries()) {
