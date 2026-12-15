@@ -2,7 +2,8 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "deploy": "node deploy.mjs"
+    "deploy": "node deploy.mjs",
+    "record": "node recording/record.mjs"
   },
   "dependencies": {
     "@php-wasm/node": "3.1.50",
@@ -11,5 +12,8 @@
     "@wp-playground/storage": "3.1.50",
     "@wp-playground/wordpress": "3.1.50",
     "@zip.js/zip.js": "2.7.57"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.1"
   }
 }

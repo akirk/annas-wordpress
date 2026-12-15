@@ -32,7 +32,8 @@ anna.zip
 │       ├── database/
 │       │   └── .ht.sqlite      Content, settings and active plugin list
 │       ├── mu-plugins/
-│       │   └── anna-avatar.php Uses Anna’s Familypedia portrait as her WordPress avatar
+│       │   ├── anna-avatar.php Uses Anna’s Familypedia portrait as her WordPress avatar
+│       │   └── anna-demo.php   Replaces Feedback with a “Start your own” dialog
 │       └── uploads/
 │           ├── family/         Portraits and the Stein photograph
 │           ├── recipes/        Recipe photos
@@ -81,6 +82,56 @@ Ordinary `npm run build` keeps the result local.
 
 Both commands support `-- --entry cook` or `-- --entry assistant`.
 The default is My Apps. All entry points use the same output filename.
+
+## Record Anna setting up WordPress
+
+Run from the repository root with Node 24, PHP 8.4 with GD, SQLite3 and
+PDO SQLite, unzip, FFmpeg with libx264 and ffprobe. Install the browser
+once.
+
+```sh
+npm ci
+npx playwright install chromium
+npm run record
+```
+
+This writes one continuous, silent recording at two playback speeds.
+`dist/anna.mp4` plays at the captured pace and `dist/anna-slower.mp4` plays
+at 75% of that speed. Both have a named MP4 chapter for each story, including
+each entry in a JSON array. Use the chapter menu in a player such as VLC
+to jump between stories.
+
+Use `npm run record -- --speed 8` for a time-lapse or `--speed 4` for a
+slower walkthrough. The default is 1. Speed changes typing, pointer movement
+and pauses. The recorder waits for smooth scrolling to finish at every
+speed. Page loads and saves take their usual time, so doubling the speed
+doesn't halve the duration. You can also slow playback in a video player.
+
+The recorder starts one temporary WordPress 7.2 site on localhost. Anna is
+signed in with only My Apps installed from the app list. She customizes the
+launcher and works through the stories in filename order in one Chromium tab.
+When she first needs an app, she clicks **+ Add**, searches for it, installs
+it and opens it. The family and recipe widgets wait for their apps. The last
+shot returns to the populated launcher.
+
+My Apps normally sends installation requests to a parent Playground window.
+Here the local recorder handles those requests, using only the app packages
+in `apps.json`. The catalog, icons and plugin ZIPs are cached outside the
+temporary site. The recorder unpacks and activates each plugin when Anna
+clicks Install. It checks the saved titles before export and discards the
+temporary site. The regular demo build and deployment are independent.
+
+The browser uses the apps’ forms and the block editor. During conversations,
+Anna types the authored prompts and the local runner executes their tools
+against the same database. AI Assistant shows the completed calls in expanded
+groups, with raw inputs and results folded. The replies come from the story
+files, so no AI key is needed. A recording-only plugin supplies photo credits, note tags
+and Anna’s avatar. Dates reflect the recording session, family links appear
+as plain text, and Travel App derives trip dates from the itinerary.
+
+Plugin downloads, raw MP4 captures and chapter frame numbers stay in
+`cache/record/`. Remove the cached plugin ZIPs to pick up newer app builds.
+A failed browser action leaves `cache/record/error.png` for diagnosis.
 
 ## Write a story
 

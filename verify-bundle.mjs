@@ -5,15 +5,15 @@ import { loadNodeRuntime } from '@php-wasm/node';
 import { compileBlueprintV1, runBlueprintV1Steps } from '@wp-playground/blueprints';
 import { ZipFilesystem } from '@wp-playground/storage';
 import { bootWordPressAndRequestHandler } from '@wp-playground/wordpress';
-import { wp } from './package-demo.mjs';
 
 // The CLI mounts /tmp and /wordpress separately. Run the exact public ZIP
 // in memory so importWordPressFiles can move wp-content as it does in a browser.
 export async function verifyBundle(bundle) {
     const sqlite = new URL('./sqlite-database-integration.zip', import.meta.resolve('@wp-playground/cli'));
+    const { wp, phpVersion } = JSON.parse(readFileSync('cache/versions.json', 'utf8'));
     const release = join(homedir(), '.wordpress-playground', wp + '.zip');
     await using handler = await bootWordPressAndRequestHandler({
-        createPhpRuntime: () => loadNodeRuntime('8.3', { emscriptenOptions: { processId: process.pid } }),
+        createPhpRuntime: () => loadNodeRuntime(phpVersion, { emscriptenOptions: { processId: process.pid } }),
         siteUrl: 'https://playground.test/scope:anna',
         wordPressZip: new File([readFileSync(release)], 'wordpress.zip'),
         sqliteIntegrationPluginZip: new File([readFileSync(sqlite)], 'sqlite.zip'),

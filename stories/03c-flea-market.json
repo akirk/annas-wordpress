@@ -3,8 +3,8 @@
   "date": "-6 days",
   "turns": [
     {
-      "prompt": "At the flea market with Emma. Do we already have the Ü-Ei dinosaur with the orange hard hat?",
-      "intro": "I’ll check your figures and see what you wrote about it.",
+      "prompt": "Do we have the Ü-Ei dinosaur with the orange hard hat?",
+      "intro": "I’ll check your collection.",
       "steps": [
         {
           "ability": "collectibles/search-items",
@@ -23,10 +23,10 @@
           "expect": "silver pipe"
         }
       ],
-      "reply": "Yes, you have [the one with the silver pipe]({{hardHat.url}}). You paid 50 cents at the Naschmarkt."
+      "reply": "Yes, [the one with the silver pipe]({{hardHat.url}}) is marked as owned."
     },
     {
-      "prompt": "Emma says we swapped him for the nurse. Is she right?",
+      "prompt": "Didn’t we swap it for the nurse?",
       "intro": "I’ll look at the note on the nurse.",
       "steps": [
         {
@@ -45,7 +45,7 @@
           "expect": "second hard hat"
         }
       ],
-      "reply": "She’s right about the swap. You traded a **second** hard hat for [the nurse with the first aid kit]({{nurse.url}}) at the school flea market. You still have one of each."
+      "reply": "You traded a **duplicate** for [the nurse]({{nurse.url}}). You still have one of each."
     }
   ]
 }

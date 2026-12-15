@@ -1,4 +1,6 @@
 <?php
+// The local recorder loads the same tools one turn at a time after booting WordPress.
+if (defined('ANNA_RECORDING')) return;
 require '/wordpress/wp-load.php';
 wp_set_current_user( get_user_by( 'login', 'admin' )->ID );
 $schemas = [];
@@ -37,6 +39,7 @@ function resolve_input($value, $refs) {
 update_option('blogname', 'Anna’s WordPress');
 update_option('timezone_string', 'Europe/Vienna');
 anna_checked(wp_update_user(['ID'=>get_current_user_id(),'display_name'=>'Anna','first_name'=>'Anna','last_name'=>'Berger']));
+update_user_meta(get_current_user_id(), 'ai_assistant_theme', 'sidebar');
 foreach (get_posts(['post_type'=>['post','page'],'post_status'=>'any','numberposts'=>-1]) as $post) {
     wp_delete_post($post->ID, true);
 }
@@ -126,7 +129,7 @@ function run_steps($steps, $title, &$refs, &$log, $time, ?AnnaChat $chat = null)
             $refs[$step['as']] = $result;
         }
         $log[] = compact('name','input','result');
-        file_put_contents('/build/log.json', json_encode($log, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        if (!defined('ANNA_RECORDING')) file_put_contents('/build/log.json', json_encode($log, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
     }
 }
 
@@ -241,7 +244,7 @@ function write_family_page($id, $step) {
 }
 
 function attach_photo($post_id, $key, $folder, $featured = true) {
-    $source = $folder === 'recipes' ? '/build/photos' : "/build/photos/$folder";
+    $source = __DIR__ . '/photos' . ($folder === 'recipes' ? '' : "/$folder");
     $credits = json_decode(file_get_contents("$source/credits.json"), true, 512, JSON_THROW_ON_ERROR);
     $photo = $credits[$key] ?? throw new Exception("Missing photo credit: $key");
     $directory = wp_upload_dir()['basedir']."/$folder";

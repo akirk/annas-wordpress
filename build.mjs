@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { verifyBundle } from './verify-bundle.mjs';
 import apps from './apps.json' with { type: 'json' };
-import { installPlugin, packageDemo, wp } from './package-demo.mjs';
+import { installPlugin, packageDemo } from './package-demo.mjs';
 
 const { values: { entry } } = parseArgs({
     options: { entry: { type: 'string', default: 'workspace' } },
@@ -16,7 +16,7 @@ if (!['workspace', 'cook', 'assistant'].includes(entry)) {
 function runPlayground(path) {
     console.log('Running Playground', path);
     execFileSync('node_modules/.bin/wp-playground-cli', [
-        'run-blueprint', '--wp', wp, '--blueprint', path, '--mount', `${resolve('cache')}:/build`,
+        'run-blueprint', '--blueprint', path, '--mount', `${resolve('cache')}:/build`,
     ], { stdio: 'inherit' });
 }
 
@@ -52,6 +52,10 @@ steps.push(runScript('runner.php'), {
     // Snapshot the active database after the story request finishes, wherever SQLite stores it.
     code: `<?php
 require '/wordpress/wp-load.php';
+file_put_contents('/build/versions.json', json_encode([
+    'wp' => get_bloginfo('version'),
+    'phpVersion' => PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION,
+]));
 if ($GLOBALS['@pdo']->exec("VACUUM INTO '/build/site.sqlite'") === false) {
     throw new RuntimeException('Database export failed');
 }`,

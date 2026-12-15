@@ -3,6 +3,9 @@ require '/wordpress/wp-load.php';
 wp_set_current_user(get_user_by('login', 'admin')->ID);
 $refs = json_decode(file_get_contents('/build/refs.json'), true);
 $anna = wp_get_current_user();
+if ((new \AI_Assistant\Assistant_Themes())->get_current_theme_id() !== 'sidebar') {
+    throw new RuntimeException('AI Assistant did not restore Anna’s sidebar theme');
+}
 $portraitUrl = get_the_post_thumbnail_url($refs['anna']['person']['id'], 'full');
 if (!$portraitUrl || get_avatar_url($anna->ID) !== $portraitUrl ||
     get_avatar_url($anna->user_email) !== $portraitUrl ||
@@ -22,6 +25,9 @@ if (\My_Apps\My_Apps::current_background_state_payload()["slug"] !== "gradient-c
 }
 $widgets = verify_read('my-apps/get-widgets', null, 'my-apps-upcoming');
 $byId = array_column($widgets['widgets'], null, 'id');
+if (empty($byId['familypedia-history']['enabled'])) {
+    throw new RuntimeException('Family history is missing from Anna’s launcher');
+}
 if (empty($byId['my-apps-upcoming']['enabled'])) {
     throw new RuntimeException('Upcoming is missing from Anna’s launcher');
 }
@@ -31,6 +37,12 @@ if (empty($recipeWidget['enabled']) || ($recipeSettings['source'] ?? '') !== 'la
     throw new RuntimeException('Latest recipe is missing from Anna’s launcher');
 }
 $launcher = \My_Apps\My_Apps::get_apps();
+if (isset($launcher['feedback']) ||
+    ($launcher['try-wordpress']['url'] ?? '') !== '#anna-try-wordpress' ||
+    ($launcher['try-wordpress']['name'] ?? '') !== 'Start your own' ||
+    !empty($launcher['try-wordpress']['hide'])) {
+    throw new RuntimeException('Missing demo invitation or Feedback was not replaced');
+}
 file_put_contents('/build/launcher.json',wp_json_encode($launcher, JSON_PRETTY_PRINT));
 foreach (['cook-app','memex','familypedia','ai-assistant','travel-app','collectibles'] as $slug) {
     if (!str_starts_with($launcher[$slug]['url'] ?? '', home_url('/'))) {
@@ -46,16 +58,27 @@ if (!empty($launcher['collectibles']['hide'])) {
 verify_read('collectibles/search-items', ['collection'=>$refs['figures']['id']], 'Football fan');
 verify_read('cook-app/get-recipe',['id'=>$refs['strudel']['id']],'Helga');
 verify_read('familypedia/get-person',['person_id'=>$refs['anna']['person']['id']],'Eva Berger');
+$variation = verify_read('cook-app/get-recipe', ['id'=>$refs['veganDumplings']['id']], 'potato starch');
+if ($variation['parent_id'] !== $refs['dumplings']['id'] || $variation['servings'] != 4) {
+    throw new RuntimeException('Expected a four-serving variation of Oma’s Marillenknödel');
+}
+verify_read('cook-app/get-recipe', ['id'=>$variation['parent_id']], 'curd cheese');
+$shopping = verify_read('memex/get-note', ['id'=>$refs['dumplingList']['id']], '4 more small apricots');
+if (!str_contains($shopping['content'], '45 g potato starch') || !str_contains($shopping['content'], '120 g vegan breadcrumbs')) {
+    throw new RuntimeException('Missing ingredients for twelve dumplings');
+}
 $plan = $refs['london']['trip'];
 $london = verify_read('travel-app/get-trip', ['id'=>$plan['id']], 'Studio Nord design review in London');
 $segments = $london['segments'];
-if (array_column($segments, 'type') !== ['flight', 'activity', 'flight'] ||
+if (array_column($segments, 'type') !== ['flight', 'activity', 'activity', 'flight'] ||
     $london['starts_at'] !== $plan['starts_at'] || $london['ends_at'] !== $plan['ends_at'] ||
-    $segments[0]['date'] !== $plan['starts_at'] || $segments[2]['date'] !== $plan['ends_at'] ||
+    $segments[0]['date'] !== $plan['starts_at'] || $segments[3]['date'] !== $plan['ends_at'] ||
     $segments[0]['location'] !== 'VIE' || $segments[0]['end_location'] !== 'LHR' ||
-    $segments[2]['location'] !== 'LHR' || $segments[2]['end_location'] !== 'VIE' ||
-    $segments[1]['id'] !== $refs['review']['item']['id']) {
-    throw new RuntimeException('Unexpected London flights or design review');
+    $segments[3]['location'] !== 'LHR' || $segments[3]['end_location'] !== 'VIE' ||
+    $segments[1]['id'] !== $refs['review']['item']['id'] ||
+    $segments[2]['id'] !== $refs['juliaLunch']['item']['id'] || $segments[2]['date'] !== $segments[1]['date'] ||
+    $segments[2]['time'] !== '14:00' || $segments[2]['timezone'] !== 'Europe/London') {
+    throw new RuntimeException('Unexpected London flights, design review or lunch');
 }
 $daily = verify_read('memex/get-note', ['daily_date'=>$refs['kitchenDay']['daily_date']], '117 cm');
 if (!in_array('daily', $daily['tags'], true) ||
@@ -63,7 +86,10 @@ if (!in_array('daily', $daily['tags'], true) ||
     get_post_modified_time('Y-m-d', false, $daily['id']) !== $daily['daily_date']) {
     throw new RuntimeException('Unexpected daily note tags, timestamp or edit date');
 }
-verify_read('memex/get-note',['slug'=>'julias-london-recommendations'],'Padella');
+$lunchNote = verify_read('memex/get-note', ['id'=>$refs['londonNote']['id']], 'Padella near Borough Market at 2 pm');
+if (!str_contains($lunchNote['content'], 'Tate Modern')) {
+    throw new RuntimeException('Lost the optional walk when confirming lunch');
+}
 $people = array_column(\Family_Wiki\Person::get_all(), null, 'post_title');
 $stubs = wp_list_pluck(\Family_Wiki\Stubs::people(), 'ID');
 $expected = [];

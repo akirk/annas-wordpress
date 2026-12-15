@@ -1,0 +1,104 @@
+{
+  "title": "Vegan Marillenknödel",
+  "date": "-95 days",
+  "turns": [
+    {
+      "prompt": "How can I make Oma’s Marillenknödel vegan?",
+      "intro": "I’ll check how Oma makes the dough and the crumb coating.",
+      "steps": [
+        {
+          "ability": "cook-app/search-recipes",
+          "input": {
+            "search": "Marillenknödel"
+          },
+          "expect": "Marillenknödel",
+          "as": "dumplingMatches"
+        },
+        {
+          "ability": "cook-app/get-recipe",
+          "input": {
+            "id": "{{dumplingMatches.recipes.0.id}}"
+          },
+          "expect": "curd cheese",
+          "as": "dumplings"
+        }
+      ],
+      "reply": "Yes. [Oma’s dough]({{dumplings.view_url}}) uses Topfen and an egg. I’d make a potato dough instead. Floury potatoes and a little potato starch will hold it together around the apricots. You can toast the crumbs in sunflower oil instead of butter."
+    },
+    {
+      "prompt": "Save that as a variation. Make a shopping list in Memex for six. I have eight apricots, floury potatoes, flour, oil and sugar.",
+      "intro": "I’ll keep the recipe for four like Oma’s and work out what you’re missing for six.",
+      "steps": [
+        {
+          "ability": "cook-app/create-recipe-variation",
+          "input": {
+            "source_recipe_id": "{{dumplings.id}}",
+            "title": "Vegane Marillenknödel",
+            "description": "Potato dough for eight apricot dumplings. Use floury potatoes and let the steam escape before mixing.",
+            "ingredients": [
+              {
+                "amount": "500",
+                "name": "floury potatoes",
+                "unit": "g"
+              },
+              {
+                "amount": "120",
+                "name": "flour",
+                "unit": "g"
+              },
+              {
+                "amount": "30",
+                "name": "potato starch",
+                "unit": "g"
+              },
+              {
+                "amount": "8",
+                "name": "small apricots"
+              },
+              {
+                "amount": "2",
+                "name": "sunflower oil",
+                "unit": "tbsp"
+              },
+              {
+                "amount": "80",
+                "name": "vegan breadcrumbs",
+                "unit": "g"
+              },
+              {
+                "amount": "2",
+                "name": "sugar",
+                "unit": "tbsp"
+              }
+            ],
+            "instructions": [
+              "Boil the potatoes in their skins until tender. Peel and press through a ricer while hot. Spread out to cool and let the steam escape.",
+              "Mix briefly with the flour and potato starch to make a soft dough. Divide into eight pieces.",
+              "Pit the apricots. Wrap each in dough and pinch the seams shut. Simmer gently in salted water for 12–15 minutes.",
+              "Toast the breadcrumbs in sunflower oil until golden. Stir in the sugar and roll the drained dumplings in the crumbs."
+            ]
+          },
+          "expect": "potato starch",
+          "as": "veganDumplings"
+        },
+        {
+          "ability": "memex/save-note",
+          "input": {
+            "title": "Shopping for Marillenknödel",
+            "tags": [
+              "shopping"
+            ],
+            "content": "For six people · 12 vegan Marillenknödel\n\n- [ ] 4 more small apricots\n- [ ] 45 g potato starch\n- [ ] 120 g vegan breadcrumbs\n\nFrom the cupboard: 750 g floury potatoes, 180 g flour, 3 tbsp sunflower oil and 3 tbsp sugar."
+          },
+          "expect": "45 g",
+          "as": "dumplingList"
+        }
+      ],
+      "reply": "Saved [the vegan version]({{veganDumplings.view_url}}) for four. For six you’ll need twelve dumplings, so I added **four more apricots**, **45 g potato starch** and **120 g vegan breadcrumbs** to the list.",
+      "navigate": {
+        "url": "{{dumplingList.view_url}}",
+        "link_text": "Shopping for Marillenknödel"
+      }
+    }
+  ]
+}

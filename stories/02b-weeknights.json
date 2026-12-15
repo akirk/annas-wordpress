@@ -3,19 +3,18 @@
   "date": "-92 days",
   "turns": [
     {
-      "prompt": "Can you put Felix’s lemon spaghetti in the cookbook? He cooked the whole thing himself yesterday.",
+      "prompt": "Save Felix’s lemon spaghetti to my cookbook.",
       "reply": "What goes into his version?"
     },
     {
-      "prompt": "For four of us it’s 400 g spaghetti, 200 g frozen peas, a lemon, three tablespoons of olive oil and 60 g Parmesan. Peas go in for the last two minutes. He always saves a mug of pasta water.",
-      "intro": "I’ll save Felix’s version for four, including his pasta water trick.",
+      "prompt": "Serves four. 400 g spaghetti, 200 g frozen peas, one lemon, 3 tbsp olive oil, 60 g Parmesan. Add peas for the last two minutes. Save a mug of pasta water before draining.",
+      "intro": "I’ll save the recipe for four.",
       "steps": [
         {
           "ability": "cook-app/save-recipe",
           "input": {
             "title": "Spaghetti al limone con piselli",
             "servings": 4,
-            "description": "Felix can make this on his own now.",
             "ingredients": [
               {
                 "amount": "400",
@@ -50,14 +49,14 @@
           "as": "spaghetti"
         }
       ],
-      "reply": "Saved. The recipe says to set aside a mug of pasta water before draining.",
+      "reply": "Saved Felix’s lemon spaghetti for four.",
       "navigate": {
         "url": "{{spaghetti.view_url}}",
         "link_text": "Spaghetti al limone con piselli"
       }
     },
     {
-      "prompt": "One more while I remember. Pumpkin soup for four. 800 g Hokkaido, one onion, 750 ml veg stock. Simmer 20 minutes and blend. A teaspoon of Mum’s seed oil on each bowl.",
+      "prompt": "Add pumpkin soup for four too. 800 g Hokkaido, one onion, 750 ml veg stock. Simmer 20 minutes, blend and top each bowl with a teaspoon of pumpkin seed oil.",
       "intro": "I’ll add the soup to your cookbook too.",
       "steps": [
         {
@@ -65,7 +64,6 @@
           "input": {
             "title": "Kürbiscremesuppe mit Kernöl",
             "servings": 4,
-            "description": "Use the dark green oil Eva brought back from Styria.",
             "ingredients": [
               {
                 "amount": "800",

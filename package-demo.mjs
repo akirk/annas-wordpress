@@ -16,12 +16,11 @@ export function installPlugin(app, name, activate) {
     };
 }
 
-export const wp = '7.1.3';
-
 export async function packageDemo(apps, landingPage) {
     const files = {
         'wp-content/database/.ht.sqlite': readFileSync('cache/site.sqlite'),
         'wp-content/mu-plugins/anna-avatar.php': readFileSync('anna-avatar.php'),
+        'wp-content/mu-plugins/anna-demo.php': readFileSync('anna-demo.php'),
     };
     for (const key of Object.keys(photos)) {
         files[`wp-content/uploads/recipes/${key}.jpg`] = readFileSync(`photos/${key}.jpg`);
@@ -41,7 +40,6 @@ export async function packageDemo(apps, landingPage) {
             author: 'WP Apps',
             description: 'Explore Anna’s cookbook, family history and upcoming trip to London.',
         },
-        preferredVersions: { wp, php: '8.3' },
         login: true,
         landingPage,
         steps: [

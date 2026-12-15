@@ -3,7 +3,7 @@
   "date": "-37 days",
   "turns": [
     {
-      "prompt": "I’m doing the captions for the family album. Did we ever work out who the other girl on the bicycle was?",
+      "prompt": "Who’s next to Helga in the bicycle photo?",
       "intro": "I’ll look for what Rosa said about the photo.",
       "steps": [
         {
@@ -18,7 +18,7 @@
       "reply": "It was **Rosa**, next to Helga. [Your note from Rosa]({{rosaNote.view_url}}) says the bicycle belonged to their father, Leopold."
     },
     {
-      "prompt": "Right. How old were they?",
+      "prompt": "How old were they?",
       "intro": "I’ll check both birth dates in Familypedia.",
       "steps": [
         {
@@ -41,7 +41,7 @@
       "reply": "In 1958, [Helga]({{helgaEntry.person.url}}) was 20 or 21 and [Rosa]({{rosaSearch.people.0.url}}) was 17 or 18. Do you know the month?"
     },
     {
-      "prompt": "No. What’s actually written on the back?",
+      "prompt": "No. What’s written on the back?",
       "intro": "I’ll check your transcription.",
       "steps": [
         {
@@ -56,22 +56,22 @@
       "reply": "“Stein, nach dem Regen, 1958”. [The pencil inscription]({{photoBack.view_url}}) gives the place and year, but no month."
     },
     {
-      "prompt": "Give me a caption. Keep the German.",
+      "prompt": "Write a caption. Keep the German.",
       "reply": "Stein, nach dem Regen, 1958. Sisters Helga and Rosa with their father Leopold’s bicycle."
     },
     {
-      "prompt": "That’s a bit formal. I liked what she said about her hair.",
+      "prompt": "Less formal. Include the bit about Rosa’s hair.",
       "reply": "Stein, nach dem Regen, 1958. Helga and Rosa with Papa’s bicycle. Rosa had just cut her own fringe. That’s why she’s wearing the scarf."
     },
     {
-      "prompt": "That one! Save it so I can show Rosa before we go to print.",
-      "intro": "I’ll save that version in Memex with a checkbox for reading it to Rosa.",
+      "prompt": "Save it and add a reminder to check with Rosa before printing.",
+      "intro": "I’ll save the caption with a reminder to check it with Rosa.",
       "steps": [
         {
           "ability": "memex/save-note",
           "input": {
             "title": "Album caption · Stein, 1958",
-            "content": "Stein, nach dem Regen, 1958. Helga and Rosa with Papa’s bicycle. Rosa had just cut her own fringe. That’s why she’s wearing the scarf.\n\n- [ ] Read this to Rosa before printing.\n\n[[Rosa identified the girl]]",
+            "content": "Stein, nach dem Regen, 1958. Helga and Rosa with Papa’s bicycle. Rosa had just cut her own fringe. That’s why she’s wearing the scarf.\n\n- [ ] Check with Rosa before printing.\n\n[[Rosa identified the girl]]",
             "tags": [
               "family",
               "archive"

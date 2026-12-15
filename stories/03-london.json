@@ -3,7 +3,7 @@
   "date": "-21 days",
   "turns": [
     {
-      "prompt": "The London dates for the Studio Nord design review are finally confirmed. Five weeks from today, four nights. Can you put that in Travel App?",
+      "prompt": "Add a four-night trip to London for the Studio Nord review, starting five weeks from today.",
       "intro": "I’ll add the four nights to Travel App.",
       "steps": [
         {
@@ -23,7 +23,7 @@
       }
     },
     {
-      "prompt": "The morning after I arrive, block ten to one for the Studio Nord design review. London time. We always run over.",
+      "prompt": "Block 10 am to 1 pm London time the day after I arrive.",
       "intro": "I’ll block out the full three hours on your second day.",
       "steps": [
         {
@@ -49,7 +49,7 @@
       }
     },
     {
-      "prompt": "Flights are booked too. OS 451 from Vienna at 07:40, lands at Heathrow at 09:10. Back on OS 456 on the last day, 15:05 from Heathrow, 18:20 in Vienna. Add those?",
+      "prompt": "Add the flights. OS 451 Vienna 07:40 to Heathrow 09:10. Back on the last day, OS 456 Heathrow 15:05 to Vienna 18:20.",
       "intro": "I’ll add the flights on the first and last days, using local airport times.",
       "steps": [
         {
@@ -94,11 +94,11 @@
       }
     },
     {
-      "prompt": "Julia Steiner just texted. She can meet me at Padella by Borough Market at half one. Maybe walk to Tate Modern along the river after. Keep that somewhere?",
+      "prompt": "Save this for after the review. Lunch with Julia Steiner at Padella by Borough Market at 1:30, then maybe a walk along the river to Tate Modern.",
       "reply": "I can put lunch on the itinerary or save both ideas in Memex. Is lunch confirmed?"
     },
     {
-      "prompt": "Just a note for now. I need to see where the review is first.",
+      "prompt": "Just a note for now.",
       "intro": "I’ll save the lunch and walk together in Memex.",
       "steps": [
         {

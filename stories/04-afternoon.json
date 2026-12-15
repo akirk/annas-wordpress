@@ -3,8 +3,8 @@
   "date": "-1 day",
   "turns": [
     {
-      "prompt": "How much of my second day in London is actually free?",
-      "intro": "I’ll check your London itinerary for day two.",
+      "prompt": "Can I get to lunch with Julia in time after the London review?",
+      "intro": "I’ll compare the review on your itinerary with Julia’s suggestion in your notes.",
       "steps": [
         {
           "ability": "travel-app/list-trips",
@@ -20,14 +20,7 @@
           },
           "expect": "Studio Nord design review",
           "as": "itinerary"
-        }
-      ],
-      "reply": "The [Studio Nord design review]({{review.item.app_url}}) runs from 10 am to 1 pm. The rest of the day is clear on your [itinerary]({{itinerary.url}})."
-    },
-    {
-      "prompt": "Wasn’t I going to meet someone afterwards?",
-      "intro": "I’ll look for lunch plans in your London notes.",
-      "steps": [
+        },
         {
           "ability": "memex/search-notes",
           "as": "matches",
@@ -45,15 +38,48 @@
           "as": "lunchNote"
         }
       ],
-      "reply": "Julia Steiner can meet you at **Padella at 1:30 pm**, near Borough Market. You saved it in [Julia’s London recommendations]({{lunchNote.view_url}}) and left it off the itinerary."
+      "reply": "[Julia suggested Padella at 1:30 pm]({{lunchNote.view_url}}). The [review]({{review.item.app_url}}) ends at 1 pm, so you have **30 minutes** to get to Borough Market. There’s no venue on the itinerary yet. I’d ask for 2 pm to give you some breathing room."
     },
     {
-      "prompt": "What was the walk we talked about for afterwards?",
-      "reply": "[Your note]({{lunchNote.view_url}}) says to walk along the river from Borough Market to Tate Modern."
+      "prompt": "Draft a text suggesting two instead. Mention the walk too.",
+      "reply": "“Hi Julia, could we meet at Padella at two instead? My review might run over. Still up for a walk to Tate Modern afterwards?”"
     },
     {
-      "prompt": "Can you draft a quick text? I don’t want to promise half one if we run late.",
-      "reply": "“Julia! Would love to catch up over pasta. I’m meant to finish at one, but you know how those reviews go. Can I text you as I’m leaving? Maybe a walk along the river afterwards if you’ve got time?”"
+      "prompt": "Lunch is confirmed for 2 pm. Add it to the trip and update the note. Leave the walk open.",
+      "intro": "I’ll add lunch on the day of the review and keep the walk as an idea in your note.",
+      "steps": [
+        {
+          "ability": "travel-app/add-itinerary-item",
+          "input": {
+            "trip_id": "{{itinerary.id}}",
+            "segment": {
+              "type": "activity",
+              "title": "Lunch with Julia Steiner",
+              "date": "{{itinerary.segments.1.date}}",
+              "time": "14:00",
+              "timezone": "Europe/London",
+              "location": "Padella, Borough Market"
+            }
+          },
+          "expect": "Padella",
+          "as": "juliaLunch"
+        },
+        {
+          "ability": "memex/save-note",
+          "input": {
+            "id": "{{lunchNote.id}}",
+            "title": "Julia’s London recommendations",
+            "content": "Confirmed: lunch with Julia Steiner at Padella near Borough Market at 2 pm after the Studio Nord review.\n\nIf we have time, walk along the river to Tate Modern afterwards."
+          },
+          "expect": "Tate Modern",
+          "as": "confirmedLunch"
+        }
+      ],
+      "reply": "Lunch with Julia is on your itinerary for **2 pm London time**. I updated [your note]({{confirmedLunch.view_url}}) and left the walk off the schedule.",
+      "navigate": {
+        "url": "{{juliaLunch.item.app_url}}",
+        "link_text": "Lunch with Julia at Padella"
+      }
     }
   ]
 }
