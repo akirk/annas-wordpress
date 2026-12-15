@@ -32,6 +32,7 @@ anna.zip
 │       ├── database/
 │       │   └── .ht.sqlite      Content, settings and active plugin list
 │       └── uploads/
+│           ├── family/         Portraits and the Stein photograph
 │           ├── recipes/        Recipe photos
 │           └── figures/        Cropped Ü-Ei photos
 └── restore.php                 Updates links to the new site URL
@@ -129,6 +130,11 @@ Recipe images default to [Unsplash](https://unsplash.com/license). The
 Marillenknödel photo by fotogoocom comes from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marillenkn%C3%B6del_-_panoramio.jpg)
 under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The runner sets
 the featured image and includes the credit and any license link in the Media Library caption.
+
+Familypedia uses `portrait` for the infobox and `albumPhoto` for a photograph
+in the biography. Both reference [the family album](photos/family/credits.json).
+Anna’s portrait and the 1958 scene are AI-generated illustrations of fictional
+people. WordPress crops Helga and Rosa’s portraits from the same scene.
 
 The first story in `stories/02e-figures.json` creates the Ü-Ei collection.
 Each `collectibles/add-item` step references a photo in

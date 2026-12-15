@@ -55,6 +55,28 @@ foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_T
             if ($step['ability'] === 'familypedia/create-person') {
                 $title = $step['input']['title'];
                 $person = $people[$title] ?? throw new RuntimeException("Missing person: $title");
+                if (isset($step['portrait'])) {
+                    $portrait = get_post_thumbnail_id($person);
+                    if (!$portrait || !is_file(get_attached_file($portrait)) ||
+                        basename(get_attached_file($portrait)) !== $step['portrait'].'.jpg' ||
+                        !get_post_meta($portrait, '_wp_attachment_image_alt', true) ||
+                        !get_the_post_thumbnail($person, 'medium')) {
+                        throw new RuntimeException("Missing family portrait: $title");
+                    }
+                }
+                $caption = '';
+                if (isset($step['albumPhoto'])) {
+                    $photo = $step['albumPhoto'].'.jpg';
+                    $url = wp_upload_dir()['baseurl'].'/family/'.$photo;
+                    $album = get_attached_media('image', $person);
+                    foreach ($album as $attachment) {
+                        if (wp_get_attachment_url($attachment->ID) === $url) $caption = wp_get_attachment_caption($attachment->ID);
+                    }
+                    if (!$caption || !is_file(wp_upload_dir()['basedir'].'/family/'.$photo) ||
+                        !str_contains($person->post_content, 'src="'.$url.'"')) {
+                        throw new RuntimeException("Missing family album photo: $title");
+                    }
+                }
                 $bio = $step['biography'] ?? [];
                 $text = \Family_Wiki\Stubs::detail($person)['biography'];
                 $rendered = \Family_Wiki\Links::filter_content($person->post_content);
@@ -66,7 +88,7 @@ foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_T
                     return $match[1];
                 }, implode(' ', $bio));
                 if (in_array($person->ID, $stubs, true) !== !$bio ||
-                    trim(preg_replace('/\s+/', ' ', $text)) !== $plain) {
+                    trim(preg_replace('/\s+/', ' ', $text)) !== trim($plain.' '.$caption)) {
                     throw new RuntimeException("Wrong biography or stub status: $title");
                 }
             }

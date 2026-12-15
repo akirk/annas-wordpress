@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import photos from './photos/credits.json' with { type: 'json' };
+import family from './photos/family/credits.json' with { type: 'json' };
 import figures from './photos/figures/credits.json' with { type: 'json' };
 import { ZipWriter, Uint8ArrayReader, Uint8ArrayWriter } from '@zip.js/zip.js';
 
@@ -24,6 +25,10 @@ export async function packageDemo(apps, landingPage) {
     }
     for (const key of Object.keys(figures)) {
         files[`wp-content/uploads/figures/${key}.jpg`] = readFileSync(`cache/figure-thumbs/${key}.jpg`);
+    }
+    for (const [key, photo] of Object.entries(family)) {
+        const source = photo.crop ? 'cache/family-thumbs' : 'photos/family';
+        files[`wp-content/uploads/family/${key}.jpg`] = readFileSync(`${source}/${key}.jpg`);
     }
     const origin = readFileSync('cache/origin', 'utf8');
     const blueprint = {

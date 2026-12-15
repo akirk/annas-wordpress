@@ -116,10 +116,10 @@ function run_steps($steps, $title, &$refs, &$log, $time, ?AnnaChat $chat = null)
             throw new Exception($title." / $name: ".$e->getMessage(), 0, $e);
         }
         if ($name === 'familypedia/create-person') {
-            write_family_page($result['person']['id'], $step['biography'] ?? []);
+            write_family_page($result['person']['id'], $step);
         }
         if (isset($step['photo'])) {
-            attach_photo($result['id'], $step['photo'], $name === 'collectibles/add-item');
+            attach_photo($result['id'], $step['photo'], $name === 'collectibles/add-item' ? 'figures' : 'recipes');
         }
         if (isset($step['as'])) {
             $refs[$step['as']] = $result;
@@ -204,13 +204,33 @@ function record_conversation($story, $messages, $time) {
 }
 
 // Familypedia’s creation ability handles facts and relationships only.
-function write_family_page($id, $paragraphs) {
+function write_family_page($id, $step) {
+    $paragraphs = $step['biography'] ?? [];
+    if (isset($step['portrait'])) {
+        attach_photo($id, $step['portrait'], 'family');
+    }
     if ($paragraphs) {
         $blocks = array_map(static function ($text) {
             // Familypedia resolves these paths against the current site at render time.
             $html = preg_replace('/\[([^\]]+)\]\(([a-z0-9-]+)\)/', '<a href="/familypedia/$2/">$1</a>', esc_html($text));
             return "<!-- wp:paragraph -->\n<p>$html</p>\n<!-- /wp:paragraph -->";
         }, $paragraphs);
+        if (isset($step['albumPhoto'])) {
+            $image = attach_photo($id, $step['albumPhoto'], 'family', false);
+            $url = esc_url(wp_get_attachment_url($image));
+            $alt = esc_attr(get_post_meta($image, '_wp_attachment_image_alt', true));
+            $caption = esc_html(wp_get_attachment_caption($image));
+            $blocks[] = serialize_block([
+                'blockName' => 'core/image',
+                'attrs' => ['id'=>$image, 'sizeSlug'=>'full', 'linkDestination'=>'media'],
+                'innerBlocks' => [],
+                'innerContent' => [
+                    '<figure class="wp-block-image size-full"><a href="'.$url.'">'.
+                    '<img src="'.$url.'" alt="'.$alt.'" class="wp-image-'.$image.'" style="max-width:100%;height:auto"/></a>'.
+                    '<figcaption class="wp-element-caption">'.$caption.'</figcaption></figure>',
+                ],
+            ]);
+        }
         anna_checked(wp_update_post(wp_slash([
             'ID' => $id,
             'post_content' => implode("\n\n", $blocks),
@@ -219,34 +239,41 @@ function write_family_page($id, $paragraphs) {
     \Family_Wiki\Person::update('is_stub', !$paragraphs, $id);
 }
 
-function attach_photo($post_id, $key, $figure) {
-    $source = $figure ? '/build/photos/figures' : '/build/photos';
+function attach_photo($post_id, $key, $folder, $featured = true) {
+    $source = $folder === 'recipes' ? '/build/photos' : "/build/photos/$folder";
     $credits = json_decode(file_get_contents("$source/credits.json"), true, 512, JSON_THROW_ON_ERROR);
     $photo = $credits[$key] ?? throw new Exception("Missing photo credit: $key");
-    $directory = wp_upload_dir()['basedir'].($figure ? '/figures' : '/recipes');
+    $directory = wp_upload_dir()['basedir']."/$folder";
     $file = "$directory/$key.jpg";
     if (!wp_mkdir_p($directory)) {
         throw new RuntimeException("Cannot create $directory");
     }
-    if ($figure) {
+    if (isset($photo['crop'])) {
         $crop = $photo['crop'];
-        $editor = anna_checked(wp_get_image_editor("$source/$key.jpg"));
+        $original = $photo['original'] ?? $key;
+        $editor = anna_checked(wp_get_image_editor("$source/$original.jpg"));
         anna_checked($editor->crop($crop['x'], $crop['y'], $crop['width'], $crop['height']));
         $editor->set_quality(75);
         anna_checked($editor->save($file, 'image/jpeg'));
-        if (!wp_mkdir_p('/build/figure-thumbs') || !copy($file, "/build/figure-thumbs/$key.jpg")) {
-            throw new RuntimeException("Cannot export figure photo: $key");
+        $output = $folder === 'family' ? '/build/family-thumbs' : '/build/figure-thumbs';
+        if (!wp_mkdir_p($output) || !copy($file, "$output/$key.jpg")) {
+            throw new RuntimeException("Cannot export photo: $key");
         }
     } elseif (!copy("$source/$key.jpg", $file)) {
-        throw new RuntimeException("Cannot install recipe photo: $key");
+        throw new RuntimeException("Cannot install photo: $key");
     }
-    $sourceName = $photo['source'] ?? ($figure ? 'Pixabay' : 'Unsplash');
-    $caption = sprintf('Photo by <a href="%s">%s on %s</a>', esc_url($photo['url']), esc_html($photo['by']), esc_html($sourceName));
+    if ($folder === 'family') {
+        $caption = $photo['caption'];
+    } else {
+        $sourceName = $photo['source'] ?? ($folder === 'figures' ? 'Pixabay' : 'Unsplash');
+        $caption = sprintf('Photo by <a href="%s">%s on %s</a>', esc_url($photo['url']), esc_html($photo['by']), esc_html($sourceName));
+    }
     if (isset($photo['licenseUrl'])) {
         $caption .= sprintf(' (<a href="%s">%s</a>)', esc_url($photo['licenseUrl']), esc_html($photo['license']));
     }
     $attachment = anna_checked(wp_insert_attachment([
-        'post_title' => get_the_title($post_id),
+        'post_title' => $photo['caption'] ?? get_the_title($post_id),
+        'post_content' => $folder === 'family' ? 'AI-generated image for Anna’s fictional family album.' : '',
         'post_mime_type' => 'image/jpeg',
         'post_excerpt' => $caption,
     ], $file, $post_id, true));
@@ -256,7 +283,8 @@ function attach_photo($post_id, $key, $figure) {
     wp_update_attachment_metadata($attachment, wp_generate_attachment_metadata($attachment, $file));
     remove_filter('intermediate_image_sizes_advanced', '__return_empty_array');
     update_post_meta($attachment, '_wp_attachment_image_alt', $photo['alt']);
-    if (!set_post_thumbnail($post_id, $attachment)) {
+    if ($featured && !set_post_thumbnail($post_id, $attachment)) {
         throw new RuntimeException("Cannot set photo: $key");
     }
+    return $attachment;
 }

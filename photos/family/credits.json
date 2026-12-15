@@ -1,0 +1,22 @@
+{
+  "anna": {
+    "alt": "Anna smiling at a pavement café in Vienna",
+    "caption": "Anna Berger, Vienna"
+  },
+  "stein-1958": {
+    "alt": "Helga on the left and Rosa in a spotted headscarf beside their father’s bicycle on a wet street",
+    "caption": "Stein, nach dem Regen, 1958. Helga and Rosa with Papa’s bicycle."
+  },
+  "helga": {
+    "original": "stein-1958",
+    "crop": { "x": 246, "y": 2, "width": 318, "height": 318 },
+    "alt": "Helga smiling at her sister",
+    "caption": "Helga Leitner, Stein, 1958"
+  },
+  "rosa": {
+    "original": "stein-1958",
+    "crop": { "x": 558, "y": 12, "width": 318, "height": 318 },
+    "alt": "Rosa wearing a spotted headscarf",
+    "caption": "Rosa Leitner, Stein, 1958"
+  }
+}
