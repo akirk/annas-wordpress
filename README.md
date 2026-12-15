@@ -127,7 +127,9 @@ suggestion. See [Thursday at ours](stories/03b-books.json) for both patterns.
 Recipe photos are stored locally under `photos/` and included
 in the bundle under `wp-content/uploads/recipes/`. Set `photo` on a recipe step
 to a key in [the credits file](photos/credits.json). Each key names a JPEG
-and records its photographer, source page, image URL, and alternative text.
+and records its alternative text. For sourced photos, include the photographer,
+source page and image URL. The AI-generated Birnen-Walnuss-Kuchen image
+uses a caption identifying its origin.
 Recipe images default to [Unsplash](https://unsplash.com/license). The
 Marillenknödel photo by fotogoocom comes from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marillenkn%C3%B6del_-_panoramio.jpg)
 under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The runner sets

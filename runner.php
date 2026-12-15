@@ -263,7 +263,7 @@ function attach_photo($post_id, $key, $folder, $featured = true) {
     } elseif (!copy("$source/$key.jpg", $file)) {
         throw new RuntimeException("Cannot install photo: $key");
     }
-    if ($folder === 'family') {
+    if (isset($photo['caption'])) {
         $caption = $photo['caption'];
     } else {
         $sourceName = $photo['source'] ?? ($folder === 'figures' ? 'Pixabay' : 'Unsplash');

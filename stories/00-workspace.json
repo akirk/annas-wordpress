@@ -22,7 +22,7 @@
         "id": "cook-recipe",
         "enabled": true,
         "settings": {
-          "source": "random"
+          "source": "latest"
         }
       }
     }

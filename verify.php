@@ -27,8 +27,8 @@ if (empty($byId['my-apps-upcoming']['enabled'])) {
 }
 $recipeWidget = $byId['cook-recipe'] ?? [];
 $recipeSettings = (array) ($recipeWidget['settings'] ?? []);
-if (empty($recipeWidget['enabled']) || ($recipeSettings['source'] ?? '') !== 'random') {
-    throw new RuntimeException('Random recipe is missing from Anna’s launcher');
+if (empty($recipeWidget['enabled']) || ($recipeSettings['source'] ?? '') !== 'latest') {
+    throw new RuntimeException('Latest recipe is missing from Anna’s launcher');
 }
 $launcher = \My_Apps\My_Apps::get_apps();
 file_put_contents('/build/launcher.json',wp_json_encode($launcher, JSON_PRETTY_PRINT));
@@ -117,6 +117,7 @@ foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_T
             $image = $posts ? get_post_thumbnail_id($posts[0]) : 0;
             $caption = $image ? wp_get_attachment_caption($image) : '';
             $credit = $figure ? 'pixabay.com' : 'unsplash.com';
+            if ($step['photo'] === 'birnen-walnuss-kuchen') $credit = 'AI-generated';
             if ($step['photo'] === 'marillenknoedel') {
                 $credit = 'commons.wikimedia.org';
                 if (!str_contains($caption, 'fotogoocom') || !str_contains($caption, 'https://creativecommons.org/licenses/by/3.0/')) {
