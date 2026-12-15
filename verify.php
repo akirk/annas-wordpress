@@ -25,6 +25,11 @@ $byId = array_column($widgets['widgets'], null, 'id');
 if (empty($byId['my-apps-upcoming']['enabled'])) {
     throw new RuntimeException('Upcoming is missing from Anna’s launcher');
 }
+$recipeWidget = $byId['cook-recipe'] ?? [];
+$recipeSettings = (array) ($recipeWidget['settings'] ?? []);
+if (empty($recipeWidget['enabled']) || ($recipeSettings['source'] ?? '') !== 'random') {
+    throw new RuntimeException('Random recipe is missing from Anna’s launcher');
+}
 $launcher = \My_Apps\My_Apps::get_apps();
 file_put_contents('/build/launcher.json',wp_json_encode($launcher, JSON_PRETTY_PRINT));
 foreach (['cook-app','memex','familypedia','ai-assistant','travel-app','collectibles'] as $slug) {

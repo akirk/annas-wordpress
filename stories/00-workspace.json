@@ -15,6 +15,16 @@
         "id": "my-apps-upcoming",
         "enabled": true
       }
+    },
+    {
+      "ability": "my-apps/set-widget",
+      "input": {
+        "id": "cook-recipe",
+        "enabled": true,
+        "settings": {
+          "source": "random"
+        }
+      }
     }
   ]
 }
