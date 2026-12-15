@@ -20,6 +20,11 @@ function verify_read($name, $input, $needle) {
 if (\My_Apps\My_Apps::current_background_state_payload()["slug"] !== "gradient-coral") {
     throw new RuntimeException("My Apps did not restore Anna’s Coral background");
 }
+$widgets = verify_read('my-apps/get-widgets', null, 'my-apps-upcoming');
+$byId = array_column($widgets['widgets'], null, 'id');
+if (empty($byId['my-apps-upcoming']['enabled'])) {
+    throw new RuntimeException('Upcoming is missing from Anna’s launcher');
+}
 $launcher = \My_Apps\My_Apps::get_apps();
 file_put_contents('/build/launcher.json',wp_json_encode($launcher, JSON_PRETTY_PRINT));
 foreach (['cook-app','memex','familypedia','ai-assistant','travel-app','collectibles'] as $slug) {

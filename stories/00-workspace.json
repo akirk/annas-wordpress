@@ -1,5 +1,5 @@
 {
-  "title": "Choosing a background for My Apps",
+  "title": "Setting up My Apps",
   "date": "-731 days",
   "steps": [
     {
@@ -8,6 +8,13 @@
         "background": "gradient-coral"
       },
       "expect": "gradient-coral"
+    },
+    {
+      "ability": "my-apps/set-widget",
+      "input": {
+        "id": "my-apps-upcoming",
+        "enabled": true
+      }
     }
   ]
 }
