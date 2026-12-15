@@ -85,6 +85,7 @@ foreach ($stories as $story) {
     }
     remove_filter('wp_insert_post_data', $backdate, 10);
 }
+update_user_meta(get_current_user_id(), 'anna_avatar_id', get_post_thumbnail_id($refs['anna']['person']['id']));
 file_put_contents('/build/refs.json', json_encode($refs));
 file_put_contents('/build/origin', untrailingslashit(site_url()));
 

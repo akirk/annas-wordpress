@@ -2,6 +2,14 @@
 require '/wordpress/wp-load.php';
 wp_set_current_user(get_user_by('login', 'admin')->ID);
 $refs = json_decode(file_get_contents('/build/refs.json'), true);
+$anna = wp_get_current_user();
+$portraitUrl = get_the_post_thumbnail_url($refs['anna']['person']['id'], 'full');
+if (!$portraitUrl || get_avatar_url($anna->ID) !== $portraitUrl ||
+    get_avatar_url($anna->user_email) !== $portraitUrl ||
+    !str_contains(get_avatar($anna, 26), $portraitUrl) ||
+    get_avatar_url('someone@example.invalid') === $portraitUrl) {
+    throw new RuntimeException('Unexpected WordPress user avatar');
+}
 function verify_read($name, $input, $needle) {
     $result = wp_get_ability($name)->execute($input);
     if (is_wp_error($result) || !str_contains(wp_json_encode($result, JSON_UNESCAPED_UNICODE), $needle)) {

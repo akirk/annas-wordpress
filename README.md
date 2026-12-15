@@ -31,6 +31,8 @@ anna.zip
 │   └── wp-content/
 │       ├── database/
 │       │   └── .ht.sqlite      Content, settings and active plugin list
+│       ├── mu-plugins/
+│       │   └── anna-avatar.php Uses Anna’s Familypedia portrait as her WordPress avatar
 │       └── uploads/
 │           ├── family/         Portraits and the Stein photograph
 │           ├── recipes/        Recipe photos

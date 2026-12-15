@@ -19,7 +19,10 @@ export function installPlugin(app, name, activate) {
 export const wp = '7.1.3';
 
 export async function packageDemo(apps, landingPage) {
-    const files = { 'wp-content/database/.ht.sqlite': readFileSync('cache/site.sqlite') };
+    const files = {
+        'wp-content/database/.ht.sqlite': readFileSync('cache/site.sqlite'),
+        'wp-content/mu-plugins/anna-avatar.php': readFileSync('anna-avatar.php'),
+    };
     for (const key of Object.keys(photos)) {
         files[`wp-content/uploads/recipes/${key}.jpg`] = readFileSync(`photos/${key}.jpg`);
     }
