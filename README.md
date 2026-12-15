@@ -1,6 +1,6 @@
 # Anna’s WordPress
 
-[Open Anna’s WordPress in Playground](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fwpapps.kirk.at%2Fwp-content%2Fuploads%2Fdemos%2Fanna.zip) · [Download anna.zip](https://wpapps.kirk.at/wp-content/uploads/demos/anna.zip)
+[Open Anna’s WordPress in Playground](https://playground.wordpress.net/?dock=minimized&blueprint-url=https%3A%2F%2Fwpapps.kirk.at%2Fwp-content%2Fuploads%2Fdemos%2Fanna.zip) · [Download anna.zip](https://wpapps.kirk.at/wp-content/uploads/demos/anna.zip)
 
 Anna’s recipes, trips, notes and conversations come from one fictional
 WordPress site. We play through her [stories](stories/) once during the build.

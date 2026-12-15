@@ -10,6 +10,7 @@ writeFileSync(staging, bundle, { flag: 'wx', mode: 0o644 });
 renameSync(staging, `${directory}/anna.zip`);
 
 const playground = new URL('https://playground.wordpress.net/');
+playground.searchParams.set('dock', 'minimized');
 async function verifyDownload(source) {
     const response = await fetch(source, {
         cache: 'no-store',
