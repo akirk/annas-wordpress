@@ -133,6 +133,12 @@ time in Memex’s startup response. Other edits use the recording session’s
 clock. Family links appear as plain text, and Travel App derives trip dates
 from the itinerary.
 
+In Familypedia, Anna starts with her own page. She enters her parents,
+children and partner in the same form. Familypedia creates linked stubs
+when she saves. Later visits fill in selected pages and extend the tree.
+The Playground build includes every person’s recorded facts, even when
+the video leaves their page as a stub.
+
 Anna enters Oma’s Apfelstrudel by hand and uploads her photo. For recipes
 with a `source_url`, she pastes the link into Cook App’s search box. The recorder serves local Recipe JSON-LD and a JPEG for those
 exact `.example` URLs. Cook App imports them and opens the filled editor.
@@ -166,6 +172,12 @@ Only run trusted stories and plugins. The runner allows write operations.
   `input`. Each paragraph becomes an editable WordPress block. Link to a
   relative by slug, for example `[Rosa](rosa-leitner)`. Without a
   biography, the person appears in Familypedia’s Stubs list.
+  In [the family stories](stories/01-family.json), `recordPeople` lists the
+  `as` names of people whose forms Anna opens during that chapter. The
+  recorder derives children and partners from the full set of family steps.
+  Only the first person uses Add Person. Each later visit needs a relative
+  created by an earlier form. Keep the build steps in dependency order
+  because the creation ability resolves names against existing pages.
 - For a dated Travel App activity with a location and time, set `entry` on
   the step to `trip` to type into the trip’s import form or `home` to use
   the front page. The recorder checks the parsed fields and, for `home`,

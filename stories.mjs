@@ -20,6 +20,7 @@ const order = [
     'Mangold mit Erdäpfeln',
 
     // The family album
+    'Helga’s children',
     'Rosa’s photograph',
     'Scanner settings',
     'Rosa identified the girl',
@@ -27,7 +28,6 @@ const order = [
     'A caption for the blue album',
 
     // Childhood treasures
-    'Helga’s children',
     'Hippo with a pocket computer',
     'Dinosaur in an orange hard hat',
     'Measuring up in the kitchen',

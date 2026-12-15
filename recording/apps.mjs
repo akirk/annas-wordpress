@@ -181,9 +181,17 @@ export async function figure({ page, field, click, submit, upload }, { input, ph
 
 export async function person({ page, field, click, submit, upload, type, pause }, step) {
     const { input, portrait, biography, albumPhoto } = step;
-    await click(page.getByRole('link', { name: 'Add Person', exact: true }).last());
+    if (step.newPerson) {
+        await click('.familypedia-footer a[href$="/new/"]');
+        await field('[name=post_title]', input.title);
+    } else {
+        const link = page.getByRole('link', { name: input.title, exact: true }).first();
+        if (!(await link.isVisible())) await click('.familypedia-footer a[href$="/all/"]');
+        await click(link);
+        await click('.familypedia-infobox__edit');
+        if ((await page.inputValue('[name=post_title]')) !== input.title) throw Error('Wrong relative: ' + input.title);
+    }
     await field('[name=is_stub]', !biography);
-    await field('[name=post_title]', input.title);
     if (portrait) {
         await click('[data-photo-choose]');
         const tab = page.getByRole('tab', { name: 'Upload files' });
@@ -206,10 +214,21 @@ export async function person({ page, field, click, submit, upload, type, pause }
         'father',
         'mother',
     ]) {
-        await field('[name=' + key + ']', input[key]);
+        const selector = '[name=' + key + ']';
+        if (input[key] != null && (await page.inputValue(selector)) !== input[key]) await field(selector, input[key]);
+    }
+    const children = page.locator('[data-familypedia-repeat="children"] input[type=text]');
+    const names = await children.evaluateAll((fields) => fields.map((el) => el.value));
+    for (const child of input.children) {
+        if (names.includes(child)) continue;
+        if (await children.last().inputValue()) await click('[data-familypedia-repeat="children"] [data-familypedia-add]');
+        await field(children.last(), child);
     }
     for (const [i, row] of (input.marriages || []).entries()) {
-        for (const [key, value] of Object.entries(row)) await field(`[name="marriages[${i}][${key}]"]`, value);
+        for (const [key, value] of Object.entries(row)) {
+            const selector = `[name="marriages[${i}][${key}]"]`;
+            if ((await page.inputValue(selector)) !== value) await field(selector, value);
+        }
     }
     await submit('.familypedia-form button[type=submit]');
     const link = page.locator('a[href*="wp-admin/post.php?post="]:visible').first();

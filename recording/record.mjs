@@ -4,6 +4,7 @@ import { loadStories } from '../stories.mjs';
 import { parseArgs } from 'node:util';
 import { check } from './check.mjs';
 import { site } from './site.mjs';
+import { familyVisits } from './family.mjs';
 import { controls } from './browser.mjs';
 import { workspace, person, recipe, note, travel, figure, masterbar, captureToday } from './apps.mjs';
 import { connectStore, addApp } from './store.mjs';
@@ -76,7 +77,7 @@ try {
     await go('/my-apps/');
     video = await capture(page);
     await page.waitForTimeout(1600);
-    for (const [index, story] of stories.entries()) {
+    for (const [index, story] of familyVisits(stories).entries()) {
         video.chapter(story.title);
         console.log(index + 1, story.title, page.url());
         if (story.turns) {

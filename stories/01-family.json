@@ -2,6 +2,9 @@
   {
     "title": "The blue biscuit tin",
     "date": "-730 days",
+    "recordPeople": [
+      "anna"
+    ],
     "steps": [
       {
         "ability": "familypedia/create-person",
@@ -29,7 +32,8 @@
               "relationship_type": "marriage"
             }
           ]
-        }
+        },
+        "as": "leopold"
       },
       {
         "ability": "familypedia/create-person",
@@ -54,6 +58,23 @@
         "portrait": "helga"
       },
       {
+        "ability": "familypedia/create-person",
+        "input": {
+          "title": "Paul Auer",
+          "sex": "Male",
+          "birth_date": "1934-01-30",
+          "birth_place": "Melk",
+          "alive": false,
+          "death_date": "2007-09-11",
+          "marriages": [
+            {
+              "spouse": "Helga Auer",
+              "relationship_type": "marriage"
+            }
+          ]
+        }
+      },
+      {
         "ability": "memex/save-note",
         "input": {
           "title": "Things I wish I'd asked Oma",
@@ -68,6 +89,10 @@
   {
     "title": "Rosa’s photograph",
     "date": "-730 days",
+    "recordPeople": [
+      "leopold",
+      "rosa"
+    ],
     "steps": [
       {
         "ability": "familypedia/create-person",
@@ -87,29 +112,16 @@
         ],
         "portrait": "rosa",
         "albumPhoto": "stein-1958"
-      },
-      {
-        "ability": "familypedia/create-person",
-        "input": {
-          "title": "Paul Auer",
-          "sex": "Male",
-          "birth_date": "1934-01-30",
-          "birth_place": "Melk",
-          "alive": false,
-          "death_date": "2007-09-11",
-          "marriages": [
-            {
-              "spouse": "Helga Auer",
-              "relationship_type": "marriage"
-            }
-          ]
-        }
       }
     ]
   },
   {
     "title": "Helga’s children",
     "date": "-730 days",
+    "recordPeople": [
+      "eva",
+      "helga"
+    ],
     "steps": [
       {
         "ability": "familypedia/create-person",
@@ -134,7 +146,8 @@
           "alive": true,
           "mother": "Helga Auer",
           "father": "Paul Auer"
-        }
+        },
+        "as": "georg"
       },
       {
         "ability": "familypedia/create-person",
@@ -157,6 +170,9 @@
   {
     "title": "Anna and Matthias",
     "date": "-730 days",
+    "recordPeople": [
+      "matthias"
+    ],
     "steps": [
       {
         "ability": "familypedia/create-person",
@@ -199,6 +215,10 @@
   {
     "title": "Simon and the cousins",
     "date": "-730 days",
+    "recordPeople": [
+      "simon",
+      "georg"
+    ],
     "steps": [
       {
         "ability": "familypedia/create-person",
@@ -241,6 +261,10 @@
   {
     "title": "Felix and Emma",
     "date": "-730 days",
+    "recordPeople": [
+      "felix",
+      "emma"
+    ],
     "steps": [
       {
         "ability": "familypedia/create-person",
