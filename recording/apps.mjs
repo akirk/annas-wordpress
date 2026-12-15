@@ -63,18 +63,64 @@ export async function recipe({ page, click, field, submit, upload }, { input, ph
     await page.waitForURL(/\/recipe\/\d+/);
 }
 
-export async function note({ page, field, click, pause }, { input, ability }) {
-    if (ability === 'memex/capture') {
-        await field('[name=content]:visible', input.content);
-        await click(page.getByRole('button', { name: 'Capture', exact: true }));
-        await page.waitForFunction(() => !document.querySelector('[name=content]').value);
-    } else {
-        await field('[data-shell-create] input[name=title]', input.title);
-        await click('[data-shell-create] button');
-        await field('.overtype-input', input.content);
-        await click('button[name=publish]');
-        await page.locator('#selected-note-content').waitFor();
+export async function masterbar({ page, move, click }, app, item) {
+    const menu = '#wp-admin-bar-wp-app-link-' + app;
+    await move(menu + ' > a');
+    await page.waitForTimeout(600);
+    const link = page.locator(menu + '-' + item + ' > a');
+    const url = await link.getAttribute('href');
+    await click(link);
+    await page.waitForURL((current) => current.href === url || current.href === url + '/');
+}
+
+// Memex uses its bootstrap timestamp for the calendar and capture clock.
+export async function captureToday(ui, day, time, content) {
+    const { page, field, click } = ui;
+    const bootstrap = '**/admin-ajax.php?action=memex_shell_bootstrap*';
+    await page.route(bootstrap, async (route) => {
+        const response = await route.fetch();
+        const json = await response.json();
+        json.serverTime = Date.parse(day + 'T' + time) / 1000;
+        await route.fulfill({ response, json });
+    }, { times: 1 });
+    await masterbar(ui, 'memex', 'daily');
+    await page.locator('[data-calendar-date="' + day + '"].is-today').waitFor();
+    await page.waitForTimeout(1000);
+    const form = page.locator(
+        content.includes('\n') ? '[data-shell-quick-capture] form' : 'form[aria-label="Add daily entry"]',
+    );
+    await field(form.locator('[name=content]'), content);
+    await click(form.locator('button[type=submit]'));
+    await page.waitForURL('**/memex/note/*');
+    await page.locator('[data-calendar-date="' + day + '"].is-today').waitFor();
+    await page.getByText(content.split('\n')[0], { exact: false }).first().waitFor();
+    await page.waitForTimeout(1000);
+}
+
+export async function note({ page, field, click, type, pause }, { input }) {
+    await field('[data-shell-create] input[name=title]', input.title);
+    await click('[data-shell-create] button');
+    const editor = page.locator('.overtype-input');
+    await click(editor);
+    for (const [index, line] of input.content.split('\n').entries()) {
+        if (index) await page.keyboard.press('Enter');
+        // OverType continues lists on Enter, always starting with an unchecked box.
+        const prefix = (await editor.inputValue()).split('\n').at(-1);
+        if (line.startsWith(prefix)) {
+            await type(line.slice(prefix.length));
+        } else if (prefix === '- [ ] ' && line.startsWith('- [x] ')) {
+            await page.keyboard.press('Shift+Home');
+            await page.keyboard.insertText('- [x] ');
+            await type(line.slice(prefix.length));
+        } else {
+            // Enter on the empty list item exits the list.
+            await page.keyboard.press('Enter');
+            await type(line);
+        }
     }
+    if ((await editor.inputValue()) !== input.content) throw Error('Unexpected note text: ' + input.title);
+    await click('button[name=publish]');
+    await page.locator('#selected-note-content').waitFor();
     await pause(650);
 }
 
@@ -82,14 +128,34 @@ export async function travel({ page, field, click, submit }, steps) {
     await field('#itinerary_text', steps[0].input.title);
     await submit('form:has(#itinerary_text) button[type=submit]');
     await click(page.getByRole('link', { name: steps[0].input.title, exact: true }).first());
-    for (const {
-        input: { segment },
-    } of steps.slice(1)) {
-        await click('[data-add-item-toggle]');
-        for (const [key, value] of Object.entries(segment)) {
-            await field('#add-item-form [name=segment_' + key + ']', value);
+    for (const { input: { segment }, entry } of steps.slice(1)) {
+        const home = entry === 'home';
+        if (home) await click(page.getByText('Back to Travel App', { exact: true }));
+        else await click('[data-add-item-toggle]');
+        if (entry) {
+            if (!home) await click('details:has(#trip_import_text) > summary');
+            const box = home ? '#itinerary_text' : '#trip_import_text';
+            const day = new Date(segment.date).toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+            await field(box, `${segment.title} in ${segment.location} on ${day} at ${segment.time}`);
+            await submit(`form:has(${box}) button[type=submit]`);
+            const form = page.locator(home ? 'form:has([name=quick_plan_target])' : 'form.add-item-form');
+            for (const key of ['title', 'date', 'time', 'location']) {
+                const value = await form.locator('[name=segment_' + key + ']').inputValue();
+                if (value !== segment[key]) throw Error('Unexpected ' + key + ' for ' + segment.title + ': ' + value);
+            }
+            if (home) {
+                const match = form.locator('.quick-plan-choice:has(input:checked) strong');
+                if ((await match.innerText()) !== steps[0].input.title) throw Error('Wrong suggested trip');
+                await match.scrollIntoViewIfNeeded();
+            }
+            await page.waitForTimeout(1200);
+            await submit(form.locator('button[type=submit]'));
+        } else {
+            for (const [key, value] of Object.entries(segment)) {
+                await field('#add-item-form [name=segment_' + key + ']', value);
+            }
+            await submit('form.add-item-form button[type=submit]');
         }
-        await submit('form.add-item-form button[type=submit]');
         await page.getByText(segment.title, { exact: true }).first().waitFor({ state: 'attached' });
     }
 }

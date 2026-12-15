@@ -80,12 +80,6 @@ if (array_column($segments, 'type') !== ['flight', 'activity', 'activity', 'flig
     $segments[2]['time'] !== '14:00' || $segments[2]['timezone'] !== 'Europe/London') {
     throw new RuntimeException('Unexpected London flights, design review or lunch');
 }
-$daily = verify_read('memex/get-note', ['daily_date'=>$refs['kitchenDay']['daily_date']], '117 cm');
-if (!in_array('daily', $daily['tags'], true) ||
-    !str_contains(get_post_field('post_content', $daily['id']), '<strong>12:00</strong>') ||
-    get_post_modified_time('Y-m-d', false, $daily['id']) !== $daily['daily_date']) {
-    throw new RuntimeException('Unexpected daily note tags, timestamp or edit date');
-}
 $lunchNote = verify_read('memex/get-note', ['id'=>$refs['londonNote']['id']], 'Padella near Borough Market at 2 pm');
 if (!str_contains($lunchNote['content'], 'Tate Modern')) {
     throw new RuntimeException('Lost the optional walk when confirming lunch');
@@ -96,6 +90,16 @@ $expected = [];
 foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_THROW_ON_ERROR) as $story) {
     foreach ($story['turns'] ?? [$story] as $turn) {
         foreach ($turn['steps'] ?? [] as $step) {
+            if ($step['ability'] === 'memex/capture') {
+                $day = current_datetime()->modify($story['date'])->format('Y-m-d');
+                $clock = $story['time'] ?? '12:00';
+                $daily = verify_read('memex/get-note', ['daily_date'=>$day], strtok($step['input']['content'], "\n"));
+                if (!in_array('daily', $daily['tags'], true) ||
+                    !str_contains(get_post_field('post_content', $daily['id']), "<strong>$clock</strong>") ||
+                    get_post_modified_time('Y-m-d', false, $daily['id']) !== $day) {
+                    throw new RuntimeException("Unexpected daily note tags, timestamp or edit date for $day");
+                }
+            }
             if ($step['ability'] === 'familypedia/create-person') {
                 $title = $step['input']['title'];
                 $person = $people[$title] ?? throw new RuntimeException("Missing person: $title");

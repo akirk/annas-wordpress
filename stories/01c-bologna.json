@@ -31,9 +31,11 @@
           "type": "activity",
           "title": "Walk with Elena",
           "date": "{{date -357 days}}",
-          "time": "09:30"
+          "time": "09:30",
+          "location": "Bologna"
         }
-      }
+      },
+      "entry": "trip"
     },
     {
       "ability": "travel-app/add-itinerary-item",
@@ -55,9 +57,11 @@
           "type": "activity",
           "title": "Flea market",
           "date": "{{date -356 days}}",
-          "time": "11:00"
+          "time": "11:00",
+          "location": "Bologna"
         }
-      }
+      },
+      "entry": "trip"
     },
     {
       "ability": "travel-app/add-itinerary-item",

@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 
 // Verify persisted records, including Memex's asynchronous browser saves.
-export function check(php, database, stories) {
+export function check(php, database, stories, date) {
     const rows = JSON.parse(
         execFileSync('php', [
             ...php,
@@ -37,6 +37,7 @@ export function check(php, database, stories) {
         if (story.turns) saved('ai_conversation', story.title);
         for (const turn of story.turns || [story]) {
             for (const { ability, input } of turn.steps || []) {
+                if (ability === 'memex/capture') saved('memex_note', date(parseInt(story.date, 10)));
                 if (types[ability]) saved(types[ability], input.segment?.title ?? input.title);
             }
         }

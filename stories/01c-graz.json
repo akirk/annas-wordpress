@@ -31,9 +31,11 @@
           "type": "activity",
           "title": "Nina’s exhibition opening",
           "date": "{{date -145 days}}",
-          "time": "19:00"
+          "time": "19:00",
+          "location": "Graz"
         }
-      }
+      },
+      "entry": "home"
     },
     {
       "ability": "travel-app/add-itinerary-item",

@@ -13,6 +13,7 @@ const order = [
     // Rovinj
     'Packing list for the little flat',
     'Rovinj',
+    'The bakery by the harbour',
     'Rovinj in five colours',
     'Dora’s trick with chard',
     'What to take back next time',
@@ -48,6 +49,7 @@ const order = [
     'Italian words I keep mixing up',
     'Tagliatelle al burro e salvia',
     'Tiramisù',
+    'Paper for the invitation',
     'Elephant with a telephoto lens',
     'Penguin with a red pencil',
 
@@ -82,6 +84,7 @@ const order = [
 
     // The flea market
     'Weekend in Linz',
+    'Bike light',
     'Sunday bike ride',
     'Football fan in an armchair',
     'The dinosaur with the hard hat',

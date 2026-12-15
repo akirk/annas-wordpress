@@ -51,7 +51,7 @@ $refs = [];
 $log = [];
 $stories = json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_THROW_ON_ERROR);
 foreach ($stories as $story) {
-    $time = current_datetime()->modify($story['date'])->setTime(12, 0);
+    $time = current_datetime()->modify($story['date'])->modify($story['time'] ?? '12:00');
     $backdate = function($data, $post, $raw, $update) use ($time) {
         // Memex creates the daily note first, then saves its content in an update.
         $daily = $update && $data['post_type'] === \Memex\CPT::POST_TYPE

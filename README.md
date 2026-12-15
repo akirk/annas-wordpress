@@ -111,7 +111,9 @@ The recorder starts one temporary WordPress 7.2 site on localhost. Anna is
 signed in with only My Apps installed from the app list. She customizes the
 launcher and follows the same [story order](stories.mjs) as the build in one Chromium tab.
 When she first needs an app, she clicks **+ Add**, searches for it, installs
-it and opens it. The family and recipe widgets wait for their apps. The last
+it and opens it. On return visits Anna also uses the masterbar to open
+Recipes, All Notes and Today from another app’s submenu.
+The family and recipe widgets wait for their apps. The last
 shot returns to the populated launcher.
 
 My Apps normally sends installation requests to a parent Playground window.
@@ -126,8 +128,10 @@ Anna types the authored prompts and the local runner executes their tools
 against the same database. AI Assistant shows the completed calls in expanded
 groups, with raw inputs and results folded. The replies come from the story
 files, so no AI key is needed. A recording-only plugin supplies photo credits, note tags
-and Anna’s avatar. Dates reflect the recording session, family links appear
-as plain text, and Travel App derives trip dates from the itinerary.
+and Anna’s avatar. For Today captures, the recorder supplies the fictional
+time in Memex’s startup response. Other edits use the recording session’s
+clock. Family links appear as plain text, and Travel App derives trip dates
+from the itinerary.
 
 Anna enters Oma’s Apfelstrudel by hand and uploads her photo. For recipes
 with a `source_url`, she pastes the link into Cook App’s search box. The recorder serves local Recipe JSON-LD and a JPEG for those
@@ -162,7 +166,13 @@ Only run trusted stories and plugins. The runner allows write operations.
   `input`. Each paragraph becomes an editable WordPress block. Link to a
   relative by slug, for example `[Rosa](rosa-leitner)`. Without a
   biography, the person appears in Familypedia’s Stubs list.
+- For a dated Travel App activity with a location and time, set `entry` on
+  the step to `trip` to type into the trip’s import form or `home` to use
+  the front page. The recorder checks the parsed fields and, for `home`,
+  the automatically selected trip. Omit `entry` for the structured form.
 - `memex/capture` appends to the daily note for the story date.
+  Set the story’s optional `time` in Vienna local time, for example `08:15`.
+  It defaults to noon.
   Its `daily_date` can be reused by `memex/get-note`.
 - `expect` checks for a substring in the JSON result. A failed operation
   or assertion stops the build.

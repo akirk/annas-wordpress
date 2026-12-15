@@ -31,9 +31,11 @@
           "type": "activity",
           "title": "Mira’s puppet show",
           "date": "{{date +55 days}}",
-          "time": "11:00"
+          "time": "11:00",
+          "location": "Linz"
         }
-      }
+      },
+      "entry": "trip"
     }
   ]
 }

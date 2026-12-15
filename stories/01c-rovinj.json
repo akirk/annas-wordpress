@@ -44,9 +44,11 @@
           "type": "activity",
           "title": "Market with Emma",
           "date": "{{date -481 days}}",
-          "time": "08:30"
+          "time": "08:30",
+          "location": "Rovinj"
         }
-      }
+      },
+      "entry": "trip"
     },
     {
       "ability": "travel-app/add-itinerary-item",
@@ -68,9 +70,11 @@
           "type": "activity",
           "title": "Dinner with Dora",
           "date": "{{date -477 days}}",
-          "time": "18:00"
+          "time": "18:00",
+          "location": "Rovinj"
         }
-      }
+      },
+      "entry": "home"
     },
     {
       "ability": "travel-app/add-itinerary-item",

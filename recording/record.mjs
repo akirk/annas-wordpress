@@ -5,13 +5,15 @@ import { parseArgs } from 'node:util';
 import { check } from './check.mjs';
 import { site } from './site.mjs';
 import { controls } from './browser.mjs';
-import { workspace, person, recipe, note, travel, figure } from './apps.mjs';
+import { workspace, person, recipe, note, travel, figure, masterbar, captureToday } from './apps.mjs';
 import { connectStore, addApp } from './store.mjs';
 import { conversation } from './conversation.mjs';
 
 const { values } = parseArgs({ options: { speed: { type: 'string', default: '1' } } });
 const speed = Number(values.speed);
 if (!(speed > 0 && Number.isFinite(speed))) throw Error('Expected a positive speed');
+// Parse each story’s local wall time in the same zone as WordPress.
+process.env.TZ = 'Europe/Vienna';
 const stories = loadStories();
 const today = new Date(new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Vienna' }).format(new Date()));
 function date(days) {
@@ -48,6 +50,8 @@ try {
     const go = (path) => page.goto(local.url + path);
     const installed = new Set();
     async function launch(path) {
+        if (installed.has(path) && path === '/cook-app/') return masterbar(ui, 'cook_app', 'recipes');
+        if (installed.has(path) && path === '/memex/') return masterbar(ui, 'memex', 'notes');
         if (!page.url().startsWith(local.url + '/my-apps/')) {
             const home = page.locator('a[href$="/my-apps/"]:visible').first();
             if (await home.isVisible()) await ui.click(home);
@@ -100,6 +104,12 @@ try {
             continue;
         }
         for (const step of steps) {
+            if (step.ability === 'memex/capture') {
+                const day = date(parseInt(story.date, 10));
+                await captureToday(ui, day, story.time ?? '12:00', step.input.content);
+                if (step.as) refs[step.as] = { daily_date: day };
+                continue;
+            }
             const app = step.ability.split('/')[0];
             if (!page.url().startsWith(local.url + '/' + app + '/')) await launch('/' + app + '/');
             switch (step.ability) {
@@ -109,9 +119,7 @@ try {
                     break;
                 }
                 case 'memex/save-note':
-                case 'memex/capture':
                     await note(ui, step);
-                    if (step.as) refs[step.as] = { daily_date: date(0) };
                     break;
                 case 'cook-app/save-recipe':
                     await recipe(ui, step);
@@ -127,7 +135,7 @@ try {
     await go('/my-apps/');
     if (pending.length) throw Error('Missing widgets ' + pending.map((step) => step.input.id).join(', '));
     await page.waitForTimeout(3500);
-    check(local.php, local.root + '/wp-content/database/.ht.sqlite', stories);
+    check(local.php, local.root + '/wp-content/database/.ht.sqlite', stories, date);
     console.log('Finished in', Math.round((Date.now() - start) / 1000), 'seconds');
 } catch (error) {
     if (page && !page.isClosed()) {

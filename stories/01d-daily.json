@@ -1,0 +1,41 @@
+[
+  {
+    "title": "The bakery by the harbour",
+    "date": "-481 days",
+    "time": "08:15",
+    "steps": [
+      {
+        "ability": "memex/capture",
+        "input": {
+          "content": "Bakery by the harbour closes at eleven. Bring cash."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Paper for the invitation",
+    "date": "-346 days",
+    "time": "16:40",
+    "steps": [
+      {
+        "ability": "memex/capture",
+        "input": {
+          "content": "Try the invitation on the offcuts of cream paper first."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Bike light",
+    "date": "-8 days",
+    "time": "18:25",
+    "steps": [
+      {
+        "ability": "memex/capture",
+        "input": {
+          "content": "Felix needs a new battery for the back light. CR2032."
+        }
+      }
+    ]
+  }
+]

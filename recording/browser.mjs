@@ -138,5 +138,5 @@ export async function controls(page, speed) {
         if (await page.locator('body.error-page').count()) throw Error(await page.locator('body').innerText());
         await pause(700);
     }
-    return { page, field, click, submit, upload, pause, type };
+    return { page, field, click, move, submit, upload, pause, type };
 }
