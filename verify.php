@@ -57,7 +57,6 @@ if (!empty($launcher['collectibles']['hide'])) {
 }
 verify_read('collectibles/search-items', ['collection'=>$refs['figures']['id']], 'Football fan');
 verify_read('cook-app/get-recipe',['id'=>$refs['strudel']['id']],'Helga');
-verify_read('familypedia/get-person',['person_id'=>$refs['anna']['person']['id']],'Eva Berger');
 $variation = verify_read('cook-app/get-recipe', ['id'=>$refs['veganDumplings']['id']], 'potato starch');
 if ($variation['parent_id'] !== $refs['dumplings']['id'] || $variation['servings'] != 4) {
     throw new RuntimeException('Expected a four-serving variation of Oma’s Marillenknödel');
@@ -103,6 +102,24 @@ foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_T
             if ($step['ability'] === 'familypedia/create-person') {
                 $title = $step['input']['title'];
                 $person = $people[$title] ?? throw new RuntimeException("Missing person: $title");
+                $profile = verify_read('familypedia/get-person', ['person_id'=>$person->ID], $title)['person'];
+                foreach (['mother', 'father'] as $parent) {
+                    if (isset($step['input'][$parent]) && ($profile[$parent]['name'] ?? '') !== $step['input'][$parent]) {
+                        throw new RuntimeException("Unexpected $parent for $title");
+                    }
+                }
+                if (isset($step['input']['born_as']) && $profile['born_as'] !== $step['input']['born_as']) {
+                    throw new RuntimeException("Unexpected birth name for $title");
+                }
+                $partners = [];
+                foreach ($profile['marriages'] as $row) {
+                    $partners[$row['spouse']['name'] ?? $row['spouse_name']] = $row['relationship_type'];
+                }
+                foreach ($step['input']['marriages'] ?? [] as $relationship) {
+                    if (($partners[$relationship['spouse']] ?? null) !== ($relationship['relationship_type'] ?? 'marriage')) {
+                        throw new RuntimeException("Unexpected relationship for $title");
+                    }
+                }
                 if (isset($step['portrait'])) {
                     $portrait = get_post_thumbnail_id($person);
                     if (!$portrait || !is_file(get_attached_file($portrait)) ||

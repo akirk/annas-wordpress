@@ -22,14 +22,20 @@
           "birth_date": "1908-07-26",
           "birth_place": "Krems",
           "alive": false,
-          "death_date": "1982-02-01"
+          "death_date": "1982-02-01",
+          "marriages": [
+            {
+              "spouse": "Grete Leitner",
+              "relationship_type": "marriage"
+            }
+          ]
         }
       },
       {
         "ability": "familypedia/create-person",
         "as": "helga",
         "input": {
-          "title": "Helga Berger",
+          "title": "Helga Auer",
           "sex": "Female",
           "birth_date": "1937-04-12",
           "birth_place": "Krems",
@@ -77,7 +83,7 @@
         "as": "rosa",
         "biography": [
           "Rosa worked at a stationer’s in Krems, first behind the counter and later doing the orders for the schools. She could tell you in August which teacher would insist on the expensive exercise books in September.",
-          "She still has her first camera. I’d always assumed she took the picture of [Helga](helga-berger) with the bicycle in Stein in 1958. When we went through the prints together she pointed to the girl in the scarf and said, “Well, how could I have taken it? That’s me.”"
+          "She still has her first camera. I’d always assumed she took the picture of [Helga](helga-auer) with the bicycle in Stein in 1958. When we went through the prints together she pointed to the girl in the scarf and said, “Well, how could I have taken it? That’s me.”"
         ],
         "portrait": "rosa",
         "albumPhoto": "stein-1958"
@@ -85,12 +91,18 @@
       {
         "ability": "familypedia/create-person",
         "input": {
-          "title": "Paul Berger",
+          "title": "Paul Auer",
           "sex": "Male",
           "birth_date": "1934-01-30",
           "birth_place": "Melk",
           "alive": false,
-          "death_date": "2007-09-11"
+          "death_date": "2007-09-11",
+          "marriages": [
+            {
+              "spouse": "Helga Auer",
+              "relationship_type": "marriage"
+            }
+          ]
         }
       }
     ]
@@ -106,31 +118,38 @@
           "title": "Eva Berger",
           "sex": "Female",
           "birth_date": "1961-06-11",
-          "mother": "Helga Berger",
+          "mother": "Helga Auer",
           "alive": true,
-          "father": "Paul Berger"
+          "father": "Paul Auer",
+          "born_as": "Eva Auer"
         }
       },
       {
         "ability": "familypedia/create-person",
         "input": {
-          "title": "Georg Berger",
+          "title": "Georg Auer",
           "sex": "Male",
           "birth_date": "1964-02-22",
           "birth_place": "Vienna",
           "alive": true,
-          "mother": "Helga Berger",
-          "father": "Paul Berger"
+          "mother": "Helga Auer",
+          "father": "Paul Auer"
         }
       },
       {
         "ability": "familypedia/create-person",
         "input": {
-          "title": "Rudolf Auer",
+          "title": "Rudolf Berger",
           "sex": "Male",
           "birth_date": "1958-12-05",
           "birth_place": "Linz",
-          "alive": true
+          "alive": true,
+          "marriages": [
+            {
+              "spouse": "Eva Berger",
+              "relationship_type": "marriage"
+            }
+          ]
         }
       }
     ]
@@ -160,7 +179,7 @@
           "birth_place": "Vienna",
           "mother": "Eva Berger",
           "alive": true,
-          "father": "Rudolf Auer",
+          "father": "Rudolf Berger",
           "marriages": [
             {
               "spouse": "Matthias Kern",
@@ -171,7 +190,7 @@
         "biography": [
           "I grew up in Vienna with my younger brother [Simon](simon-berger). I studied graphic design and spent my first few years at Studio Nord sharing a desk with Julia Steiner. These days I mostly design books and exhibition catalogues.",
           "I met [Matthias](matthias-kern) on a cycling weekend in the Wachau. I’d bent a wheel and he offered to take the train back to Vienna with me. We’ve been going back most summers, lately with [Felix](felix-berger) and [Emma](emma-berger) on their own bikes.",
-          "I started putting this family history together when [Mum](eva-berger) brought round a box of loose photographs from [Oma Helga](helga-berger). We’d both been waiting for the other one to do it."
+          "I started putting this family history together when [Mum](eva-berger) brought round a box of loose photographs from [Oma Helga](helga-auer). We’d both been waiting for the other one to do it."
         ],
         "portrait": "anna"
       }
@@ -190,7 +209,7 @@
           "birth_place": "Vienna",
           "alive": true,
           "mother": "Eva Berger",
-          "father": "Rudolf Auer"
+          "father": "Rudolf Berger"
         },
         "as": "simon"
       },
@@ -208,12 +227,12 @@
       {
         "ability": "familypedia/create-person",
         "input": {
-          "title": "Clara Berger",
+          "title": "Clara Auer",
           "sex": "Female",
           "birth_date": "1991-04-02",
           "birth_place": "Krems",
           "alive": true,
-          "father": "Georg Berger"
+          "father": "Georg Auer"
         },
         "as": "clara"
       }
