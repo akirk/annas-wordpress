@@ -30,3 +30,30 @@ add_action('add_attachment', static function ($id) use ($anna_data) {
 add_action('wp_app_head', static function () {
     echo '<style>#ai-assistant-messages .ai-welcome-message { display:none }</style>';
 });
+
+// Let Cook App fetch just the fictional pages and images in this recording.
+add_filter('pre_http_request', static function ($response, $args, $url) use ($anna_data) {
+    $recipes = $anna_data['recipes'];
+    if (isset($recipes[$url])) {
+        $type = 'text/html';
+        $body = '<script type="application/ld+json">'.wp_json_encode($recipes[$url], JSON_HEX_TAG).'</script>';
+    } elseif (in_array($url, array_column($recipes, 'image'), true)) {
+        $type = 'image/jpeg';
+        $file = dirname(ABSPATH).'/'.basename($url);
+        // WordPress download_url() streams to a temporary file.
+        if ($args['stream']) {
+            if (!copy($file, $args['filename'])) return new WP_Error('anna_recipe_image', $url);
+            $body = '';
+        } else {
+            $body = file_get_contents($file);
+        }
+    } else {
+        return $response;
+    }
+    return [
+        'headers' => ['content-type' => $type],
+        'body' => $body,
+        'response' => ['code' => 200, 'message' => 'OK'],
+        'cookies' => [],
+    ];
+}, 10, 3);

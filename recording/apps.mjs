@@ -25,22 +25,37 @@ export async function workspace({ page, click, pause }, steps) {
     return steps.filter((step) => !ready.includes(step));
 }
 
-export async function recipe({ page, click, field, submit, upload }, { input, photo }) {
+export async function recipe({ page, click, field, submit }, { input }) {
     if (page.url().includes('/recipe/')) await click('.cookbook-brand');
-    await click('a[href*="/cook-app/new"]:visible');
-    await field('#title', input.title);
-    if (photo) await upload('#image', 'photos/' + photo + '.jpg');
-    await field('#description', input.description);
-    await field('#servings', input.servings);
-    for (const [i, row] of input.ingredients.entries()) {
-        if (i) await click(page.locator('.insert-ingredient-here').last());
-        for (const key of ['amount', 'unit', 'name', 'notes']) {
-            await field(`[name="ingredient_parts[0][ingredients][${i}][${key}]"]`, row[key]);
+    if (input.source_url) {
+        await click('#cookbook-search');
+        await page.keyboard.insertText(input.source_url);
+        await page.waitForTimeout(900);
+        await page.keyboard.press('Enter');
+        await page.waitForURL(/\/recipe\/\d+\/edit/);
+        if (
+            (await page.inputValue('#title')) !== input.title ||
+            (await page.locator('[data-instruction-rows] textarea').count()) < input.instructions.length ||
+            (await page.locator('input[name=remove_image]').count()) !== 1
+        ) {
+            throw Error('Incomplete import from ' + input.source_url);
         }
-    }
-    for (const [i, line] of input.instructions.entries()) {
-        if (i) await click(page.locator('.insert-instruction-here').last());
-        await field(page.locator('[data-instruction-rows] textarea').nth(i), line);
+        await page.waitForTimeout(1100);
+    } else {
+        await click('a[href*="/cook-app/new"]:visible');
+        await field('#title', input.title);
+        await field('#description', input.description);
+        await field('#servings', input.servings);
+        for (const [i, row] of input.ingredients.entries()) {
+            if (i) await click(page.locator('.insert-ingredient-here').last());
+            for (const key of ['amount', 'unit', 'name', 'notes']) {
+                await field(`[name="ingredient_parts[0][ingredients][${i}][${key}]"]`, row[key]);
+            }
+        }
+        for (const [i, line] of input.instructions.entries()) {
+            if (i) await click(page.locator('.insert-instruction-here').last());
+            await field(page.locator('[data-instruction-rows] textarea').nth(i), line);
+        }
     }
     await field('input[name="categories[]"]', input.categories?.join(', '));
     await submit('form:has(#title) button[type=submit]');
@@ -84,6 +99,8 @@ export async function figure({ page, field, click, submit, upload }, { input, ph
         await field('#coll_name', collection.title);
         await click('label:has([value=other])');
         await submit('form:has(#coll_name) button[type=submit]');
+    } else if (new URL(page.url()).pathname === '/collectibles/') {
+        await click('.collection-card h2 a');
     }
     await click('a[href*="/item/new"]:visible');
     await field('#coll_name', input.title);

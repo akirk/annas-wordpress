@@ -1,220 +1,252 @@
-{
-  "title": "The blue biscuit tin",
-  "date": "-730 days",
-  "steps": [
-    {
-      "ability": "familypedia/create-person",
-      "input": {
-        "title": "Grete Leitner",
-        "sex": "Female",
-        "birth_date": "1911-03-19",
-        "birth_place": "Stein an der Donau",
-        "alive": false,
-        "death_date": "1994-08-03"
-      }
-    },
-    {
-      "ability": "familypedia/create-person",
-      "input": {
-        "title": "Leopold Leitner",
-        "sex": "Male",
-        "birth_date": "1908-07-26",
-        "birth_place": "Krems",
-        "alive": false,
-        "death_date": "1982-02-01"
-      }
-    },
-    {
-      "ability": "familypedia/create-person",
-      "as": "helga",
-      "input": {
-        "title": "Helga Berger",
-        "sex": "Female",
-        "birth_date": "1937-04-12",
-        "birth_place": "Krems",
-        "alive": false,
-        "death_date": "2021-11-03",
-        "death_place": "Vienna",
-        "mother": "Grete Leitner",
-        "father": "Leopold Leitner",
-        "born_as": "Helga Leitner"
+[
+  {
+    "title": "The blue biscuit tin",
+    "date": "-730 days",
+    "steps": [
+      {
+        "ability": "familypedia/create-person",
+        "input": {
+          "title": "Grete Leitner",
+          "sex": "Female",
+          "birth_date": "1911-03-19",
+          "birth_place": "Stein an der Donau",
+          "alive": false,
+          "death_date": "1994-08-03"
+        }
       },
-      "biography": [
-        "Helga grew up in Krems with her younger sister [Rosa](rosa-leitner). At sixteen she went to Vienna to train as a dressmaker. For years she did alterations at home on Albertgasse. [Mum](eva-berger) remembers coming in from school and having to wait in the hall because a customer was trying on a dress in front of the long mirror.",
-        "By the time [Simon](simon-berger) and I were old enough to stay with her, the sewing machine had moved into the bedroom. She kept her dressmaking scissors in the kitchen drawer, though. We were under strict orders never to cut paper with them.",
-        "We found her strudel recipe in two pieces. Mum had one half in a cookbook and the other turned up in the blue biscuit tin."
-      ],
-      "portrait": "helga"
-    },
-    {
-      "ability": "familypedia/create-person",
-      "input": {
-        "title": "Rosa Leitner",
-        "sex": "Female",
-        "birth_date": "1940-11-29",
-        "birth_place": "Krems",
-        "alive": true,
-        "mother": "Grete Leitner",
-        "father": "Leopold Leitner"
+      {
+        "ability": "familypedia/create-person",
+        "input": {
+          "title": "Leopold Leitner",
+          "sex": "Male",
+          "birth_date": "1908-07-26",
+          "birth_place": "Krems",
+          "alive": false,
+          "death_date": "1982-02-01"
+        }
       },
-      "as": "rosa",
-      "biography": [
-        "Rosa worked at a stationer’s in Krems, first behind the counter and later doing the orders for the schools. She could tell you in August which teacher would insist on the expensive exercise books in September.",
-        "She still has her first camera. I’d always assumed she took the picture of [Helga](helga-berger) with the bicycle in Stein in 1958. When we went through the prints together she pointed to the girl in the scarf and said, “Well, how could I have taken it? That’s me.”"
-      ],
-      "portrait": "rosa",
-      "albumPhoto": "stein-1958"
-    },
-    {
-      "ability": "familypedia/create-person",
-      "input": {
-        "title": "Paul Berger",
-        "sex": "Male",
-        "birth_date": "1934-01-30",
-        "birth_place": "Melk",
-        "alive": false,
-        "death_date": "2007-09-11"
-      }
-    },
-    {
-      "ability": "familypedia/create-person",
-      "as": "eva",
-      "input": {
-        "title": "Eva Berger",
-        "sex": "Female",
-        "birth_date": "1961-06-11",
-        "mother": "Helga Berger",
-        "alive": true,
-        "father": "Paul Berger"
-      }
-    },
-    {
-      "ability": "familypedia/create-person",
-      "input": {
-        "title": "Georg Berger",
-        "sex": "Male",
-        "birth_date": "1964-02-22",
-        "birth_place": "Vienna",
-        "alive": true,
-        "mother": "Helga Berger",
-        "father": "Paul Berger"
-      }
-    },
-    {
-      "ability": "familypedia/create-person",
-      "input": {
-        "title": "Rudolf Auer",
-        "sex": "Male",
-        "birth_date": "1958-12-05",
-        "birth_place": "Linz",
-        "alive": true
-      }
-    },
-    {
-      "ability": "familypedia/create-person",
-      "input": {
-        "title": "Matthias Kern",
-        "sex": "Male",
-        "birth_date": "1982-08-16",
-        "birth_place": "Graz",
-        "alive": true
-      },
-      "as": "matthias"
-    },
-    {
-      "ability": "familypedia/create-person",
-      "as": "anna",
-      "input": {
-        "title": "Anna Berger",
-        "sex": "Female",
-        "birth_date": "1984-05-04",
-        "birth_place": "Vienna",
-        "mother": "Eva Berger",
-        "alive": true,
-        "father": "Rudolf Auer",
-        "marriages": [
-          {
-            "spouse": "Matthias Kern",
-            "relationship_type": "partnership"
-          }
-        ]
-      },
-      "biography": [
-        "I grew up in Vienna with my younger brother [Simon](simon-berger). I studied graphic design and spent my first few years at Studio Nord sharing a desk with Julia Steiner. These days I mostly design books and exhibition catalogues.",
-        "I met [Matthias](matthias-kern) on a cycling weekend in the Wachau. I’d bent a wheel and he offered to take the train back to Vienna with me. We’ve been going back most summers, lately with [Felix](felix-berger) and [Emma](emma-berger) on their own bikes.",
-        "I started putting this family history together when [Mum](eva-berger) brought round a box of loose photographs from [Oma Helga](helga-berger). We’d both been waiting for the other one to do it."
-      ],
-      "portrait": "anna"
-    },
-    {
-      "ability": "familypedia/create-person",
-      "input": {
-        "title": "Simon Berger",
-        "sex": "Male",
-        "birth_date": "1987-10-03",
-        "birth_place": "Vienna",
-        "alive": true,
-        "mother": "Eva Berger",
-        "father": "Rudolf Auer"
-      },
-      "as": "simon"
-    },
-    {
-      "ability": "familypedia/create-person",
-      "input": {
-        "title": "Mira Berger",
-        "sex": "Female",
-        "birth_date": "2019-06-27",
-        "birth_place": "Linz",
-        "alive": true,
-        "father": "Simon Berger"
-      }
-    },
-    {
-      "ability": "familypedia/create-person",
-      "input": {
-        "title": "Clara Berger",
-        "sex": "Female",
-        "birth_date": "1991-04-02",
-        "birth_place": "Krems",
-        "alive": true,
-        "father": "Georg Berger"
-      },
-      "as": "clara"
-    },
-    {
-      "ability": "familypedia/create-person",
-      "input": {
-        "title": "Felix Berger",
-        "sex": "Male",
-        "birth_date": "2013-01-21",
-        "mother": "Anna Berger",
-        "alive": true,
-        "father": "Matthias Kern"
-      },
-      "as": "felix"
-    },
-    {
-      "ability": "familypedia/create-person",
-      "input": {
-        "title": "Emma Berger",
-        "sex": "Female",
-        "birth_date": "2017-09-10",
-        "mother": "Anna Berger",
-        "alive": true,
-        "father": "Matthias Kern"
-      },
-      "as": "emma"
-    },
-    {
-      "ability": "memex/save-note",
-      "input": {
-        "title": "Things I wish I'd asked Oma",
-        "tags": [
-          "family"
+      {
+        "ability": "familypedia/create-person",
+        "as": "helga",
+        "input": {
+          "title": "Helga Berger",
+          "sex": "Female",
+          "birth_date": "1937-04-12",
+          "birth_place": "Krems",
+          "alive": false,
+          "death_date": "2021-11-03",
+          "death_place": "Vienna",
+          "mother": "Grete Leitner",
+          "father": "Leopold Leitner",
+          "born_as": "Helga Leitner"
+        },
+        "biography": [
+          "Helga grew up in Krems with her younger sister [Rosa](rosa-leitner). At sixteen she went to Vienna to train as a dressmaker. For years she did alterations at home on Albertgasse. [Mum](eva-berger) remembers coming in from school and having to wait in the hall because a customer was trying on a dress in front of the long mirror.",
+          "By the time [Simon](simon-berger) and I were old enough to stay with her, the sewing machine had moved into the bedroom. She kept her dressmaking scissors in the kitchen drawer, though. We were under strict orders never to cut paper with them.",
+          "We found her strudel recipe in two pieces. Mum had one half in a cookbook and the other turned up in the blue biscuit tin."
         ],
-        "content": "Who is next to Helga in the 1958 photo? Was it her sister or a friend from Krems?\n\nMum found another envelope in the blue biscuit tin. Coins, two tram tickets and the missing half of the strudel recipe."
+        "portrait": "helga"
+      },
+      {
+        "ability": "memex/save-note",
+        "input": {
+          "title": "Things I wish I'd asked Oma",
+          "tags": [
+            "family"
+          ],
+          "content": "Who is next to Helga in the 1958 photo? Was it her sister or a friend from Krems?\n\nMum found another envelope in the blue biscuit tin. Coins, two tram tickets and the missing half of the strudel recipe."
+        }
       }
-    }
-  ]
-}
+    ]
+  },
+  {
+    "title": "Rosa’s photograph",
+    "date": "-730 days",
+    "steps": [
+      {
+        "ability": "familypedia/create-person",
+        "input": {
+          "title": "Rosa Leitner",
+          "sex": "Female",
+          "birth_date": "1940-11-29",
+          "birth_place": "Krems",
+          "alive": true,
+          "mother": "Grete Leitner",
+          "father": "Leopold Leitner"
+        },
+        "as": "rosa",
+        "biography": [
+          "Rosa worked at a stationer’s in Krems, first behind the counter and later doing the orders for the schools. She could tell you in August which teacher would insist on the expensive exercise books in September.",
+          "She still has her first camera. I’d always assumed she took the picture of [Helga](helga-berger) with the bicycle in Stein in 1958. When we went through the prints together she pointed to the girl in the scarf and said, “Well, how could I have taken it? That’s me.”"
+        ],
+        "portrait": "rosa",
+        "albumPhoto": "stein-1958"
+      },
+      {
+        "ability": "familypedia/create-person",
+        "input": {
+          "title": "Paul Berger",
+          "sex": "Male",
+          "birth_date": "1934-01-30",
+          "birth_place": "Melk",
+          "alive": false,
+          "death_date": "2007-09-11"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Helga’s children",
+    "date": "-730 days",
+    "steps": [
+      {
+        "ability": "familypedia/create-person",
+        "as": "eva",
+        "input": {
+          "title": "Eva Berger",
+          "sex": "Female",
+          "birth_date": "1961-06-11",
+          "mother": "Helga Berger",
+          "alive": true,
+          "father": "Paul Berger"
+        }
+      },
+      {
+        "ability": "familypedia/create-person",
+        "input": {
+          "title": "Georg Berger",
+          "sex": "Male",
+          "birth_date": "1964-02-22",
+          "birth_place": "Vienna",
+          "alive": true,
+          "mother": "Helga Berger",
+          "father": "Paul Berger"
+        }
+      },
+      {
+        "ability": "familypedia/create-person",
+        "input": {
+          "title": "Rudolf Auer",
+          "sex": "Male",
+          "birth_date": "1958-12-05",
+          "birth_place": "Linz",
+          "alive": true
+        }
+      }
+    ]
+  },
+  {
+    "title": "Anna and Matthias",
+    "date": "-730 days",
+    "steps": [
+      {
+        "ability": "familypedia/create-person",
+        "input": {
+          "title": "Matthias Kern",
+          "sex": "Male",
+          "birth_date": "1982-08-16",
+          "birth_place": "Graz",
+          "alive": true
+        },
+        "as": "matthias"
+      },
+      {
+        "ability": "familypedia/create-person",
+        "as": "anna",
+        "input": {
+          "title": "Anna Berger",
+          "sex": "Female",
+          "birth_date": "1984-05-04",
+          "birth_place": "Vienna",
+          "mother": "Eva Berger",
+          "alive": true,
+          "father": "Rudolf Auer",
+          "marriages": [
+            {
+              "spouse": "Matthias Kern",
+              "relationship_type": "partnership"
+            }
+          ]
+        },
+        "biography": [
+          "I grew up in Vienna with my younger brother [Simon](simon-berger). I studied graphic design and spent my first few years at Studio Nord sharing a desk with Julia Steiner. These days I mostly design books and exhibition catalogues.",
+          "I met [Matthias](matthias-kern) on a cycling weekend in the Wachau. I’d bent a wheel and he offered to take the train back to Vienna with me. We’ve been going back most summers, lately with [Felix](felix-berger) and [Emma](emma-berger) on their own bikes.",
+          "I started putting this family history together when [Mum](eva-berger) brought round a box of loose photographs from [Oma Helga](helga-berger). We’d both been waiting for the other one to do it."
+        ],
+        "portrait": "anna"
+      }
+    ]
+  },
+  {
+    "title": "Simon and the cousins",
+    "date": "-730 days",
+    "steps": [
+      {
+        "ability": "familypedia/create-person",
+        "input": {
+          "title": "Simon Berger",
+          "sex": "Male",
+          "birth_date": "1987-10-03",
+          "birth_place": "Vienna",
+          "alive": true,
+          "mother": "Eva Berger",
+          "father": "Rudolf Auer"
+        },
+        "as": "simon"
+      },
+      {
+        "ability": "familypedia/create-person",
+        "input": {
+          "title": "Mira Berger",
+          "sex": "Female",
+          "birth_date": "2019-06-27",
+          "birth_place": "Linz",
+          "alive": true,
+          "father": "Simon Berger"
+        }
+      },
+      {
+        "ability": "familypedia/create-person",
+        "input": {
+          "title": "Clara Berger",
+          "sex": "Female",
+          "birth_date": "1991-04-02",
+          "birth_place": "Krems",
+          "alive": true,
+          "father": "Georg Berger"
+        },
+        "as": "clara"
+      }
+    ]
+  },
+  {
+    "title": "Felix and Emma",
+    "date": "-730 days",
+    "steps": [
+      {
+        "ability": "familypedia/create-person",
+        "input": {
+          "title": "Felix Berger",
+          "sex": "Male",
+          "birth_date": "2013-01-21",
+          "mother": "Anna Berger",
+          "alive": true,
+          "father": "Matthias Kern"
+        },
+        "as": "felix"
+      },
+      {
+        "ability": "familypedia/create-person",
+        "input": {
+          "title": "Emma Berger",
+          "sex": "Female",
+          "birth_date": "2017-09-10",
+          "mother": "Anna Berger",
+          "alive": true,
+          "father": "Matthias Kern"
+        },
+        "as": "emma"
+      }
+    ]
+  }
+]

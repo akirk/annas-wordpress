@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import { capture } from './capture.mjs';
-import { readdirSync, readFileSync } from 'node:fs';
+import { loadStories } from '../stories.mjs';
 import { parseArgs } from 'node:util';
 import { check } from './check.mjs';
 import { site } from './site.mjs';
@@ -12,10 +12,7 @@ import { conversation } from './conversation.mjs';
 const { values } = parseArgs({ options: { speed: { type: 'string', default: '1' } } });
 const speed = Number(values.speed);
 if (!(speed > 0 && Number.isFinite(speed))) throw Error('Expected a positive speed');
-const stories = readdirSync('stories')
-    .filter((f) => f.endsWith('.json'))
-    .sort()
-    .flatMap((file) => JSON.parse(readFileSync('stories/' + file, 'utf8')));
+const stories = loadStories();
 const today = new Date(new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Vienna' }).format(new Date()));
 function date(days) {
     return new Date(+today + Number(days) * 86400000).toISOString().slice(0, 10);

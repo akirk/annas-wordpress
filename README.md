@@ -109,7 +109,7 @@ doesn't halve the duration. You can also slow playback in a video player.
 
 The recorder starts one temporary WordPress 7.2 site on localhost. Anna is
 signed in with only My Apps installed from the app list. She customizes the
-launcher and works through the stories in filename order in one Chromium tab.
+launcher and follows the same [story order](stories.mjs) as the build in one Chromium tab.
 When she first needs an app, she clicks **+ Add**, searches for it, installs
 it and opens it. The family and recipe widgets wait for their apps. The last
 shot returns to the populated launcher.
@@ -129,14 +129,26 @@ files, so no AI key is needed. A recording-only plugin supplies photo credits, n
 and Anna’s avatar. Dates reflect the recording session, family links appear
 as plain text, and Travel App derives trip dates from the itinerary.
 
+For recipes with a photo, Anna pastes the story’s `source_url` into Cook App’s
+search box. The recorder serves local Recipe JSON-LD and a JPEG for those
+exact `.example` URLs. Cook App imports them and opens the filled editor.
+Anna adds the category and saves. The Playground build saves the same recipe
+fields, photo and source URL directly. The fictional sites are only available
+to the recorder, so the source links won’t open public recipe pages.
+
 Plugin downloads, raw MP4 captures and chapter frame numbers stay in
 `cache/record/`. Remove the cached plugin ZIPs to pick up newer app builds.
 A failed browser action leaves `cache/record/error.png` for diagnosis.
 
 ## Write a story
 
-Files in `stories/` run in filename order as Anna, the demo administrator.
-Each file contains one story or an array of stories with individual dates.
+Each JSON file in `stories/` contains one story or an array of stories.
+Give each story a unique title and add it once to [the playback order](stories.mjs).
+The build and recorder both follow that order as Anna, the demo administrator.
+Keep prerequisites ahead of their use, including the first visit to an app
+before a conversation calls its abilities. For example, Anna saves the
+Marillenknödel recipe early and returns to it later for the vegan variation.
+Dates control the history shown in the imported site independently of playback.
 Each step uses a registered ability and its normal input schema. Inspect
 `cache/abilities.json` for schemas and `cache/log.json` for inputs and results.
 Only run trusted stories and plugins. The runner allows write operations.

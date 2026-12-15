@@ -140,6 +140,13 @@ foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_T
             $title = $step['input']['title'];
             $figure = $step['ability'] === 'collectibles/add-item';
             $posts = get_posts(['post_type'=>$figure ? 'coll_item' : 'cb-recipes', 'title'=>$title, 'numberposts'=>1]);
+            if (isset($step['input']['source_url'])) {
+                $url = $step['input']['source_url'];
+                if (!str_ends_with(wp_parse_url($url, PHP_URL_HOST), '.example') ||
+                    !$posts || get_post_meta($posts[0]->ID, '_recipe_source_url', true) !== $url) {
+                    throw new RuntimeException("Unexpected recipe source for $title");
+                }
+            }
             $image = $posts ? get_post_thumbnail_id($posts[0]) : 0;
             $caption = $image ? wp_get_attachment_caption($image) : '';
             $credit = $figure ? 'pixabay.com' : 'unsplash.com';

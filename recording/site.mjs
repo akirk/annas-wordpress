@@ -72,7 +72,26 @@ export async function site(stories) {
             .filter((step) => step.ability === 'collectibles/add-item' && step.as)
             .map((step) => [step.input.title, step.as]),
     );
-    writeFileSync(join(tmp, 'metadata.json'), JSON.stringify({ photos, notes, figures }));
+    const recipes = {};
+    for (const { ability, input, photo } of stories.flatMap((story) => story.steps || [])) {
+        if (ability !== 'cook-app/save-recipe' || !input.source_url) continue;
+        const url = new URL(input.source_url);
+        if (!url.hostname.endsWith('.example')) throw Error('Expected a fictional recipe URL');
+        recipes[url.href] = {
+            '@context': 'https://schema.org',
+            '@type': 'Recipe',
+            name: input.title,
+            description: input.description,
+            recipeYield: String(input.servings),
+            recipeIngredient: input.ingredients.map(({ amount, unit, name }) =>
+                [amount, unit, name].filter(Boolean).join(' '),
+            ),
+            recipeInstructions: input.instructions,
+            image: url.origin + '/photos/' + photo + '.jpg',
+        };
+        copyFileSync('photos/' + photo + '.jpg', join(tmp, photo + '.jpg'));
+    }
+    writeFileSync(join(tmp, 'metadata.json'), JSON.stringify({ photos, notes, figures, recipes }));
     const port = 18000 + Math.floor(Math.random() * 20000);
     const url = 'http://127.0.0.1:' + port;
     const password = randomBytes(20).toString('hex');
