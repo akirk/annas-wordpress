@@ -86,6 +86,36 @@
         "url": "{{captionNote.view_url}}",
         "link_text": "Album caption · Stein, 1958"
       }
+    },
+    {
+      "prompt": "Rosa confirmed the caption, including the fringe and Papa’s bicycle. Update the caption note and mark the reminder done.",
+      "intro": "I’ll read the saved caption and add Rosa’s confirmation to the same note.",
+      "steps": [
+        {
+          "ability": "memex/get-note",
+          "input": {
+            "id": "{{captionNote.id}}"
+          },
+          "as": "captionBefore",
+          "expect": "Check with Rosa"
+        },
+        {
+          "ability": "memex/save-note",
+          "input": {
+            "id": "{{captionBefore.id}}",
+            "content": "Stein, nach dem Regen, 1958. Helga and Rosa with Papa’s bicycle. Rosa had just cut her own fringe. That’s why she’s wearing the scarf.\n\n- [x] Check with Rosa before printing.\n\nRosa checked the caption. The scarf was hiding her fringe after she cut it herself; the bicycle belonged to Papa.\n\n[[Rosa identified the girl]]",
+            "title": "Album caption · Stein, 1958"
+          },
+          "as": "captionUpdated",
+          "expect": "Rosa checked"
+        }
+      ],
+      "reply": "Updated [the caption note]({{captionUpdated.view_url}}) with Rosa’s confirmation and ticked off the printing check.",
+      "navigate": {
+        "url": "{{captionUpdated.view_url}}",
+        "link_text": "Album caption · Stein, 1958"
+      }
     }
-  ]
+  ],
+  "assistantTheme": "floating-button"
 }

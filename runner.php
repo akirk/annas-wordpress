@@ -74,6 +74,11 @@ foreach ($stories as $story) {
             'meta_input' => [\Collectibles\Collection::KIND_META_KEY => \Collectibles\Schema::KIND_OTHER],
         ], true))];
     }
+    if (isset($story['assistantTheme'])) {
+        $themes = new \AI_Assistant\Assistant_Themes();
+        if (!$themes->theme_exists($story['assistantTheme'])) throw new RuntimeException('Unknown assistant theme');
+        update_user_meta(get_current_user_id(), $themes::USER_META, $story['assistantTheme']);
+    }
     $chat = null;
     foreach ($story['turns'] ?? [$story] as $turn) {
         if (isset($turn['prompt'])) {
@@ -88,6 +93,12 @@ foreach ($stories as $story) {
     }
     remove_filter('wp_insert_post_data', $backdate, 10);
 }
+// Keep Helga as the launcher's saved starting person; visitors can still shuffle.
+anna_checked(wp_get_ability('my-apps/set-widget')->execute([
+    'id' => 'familypedia-history',
+    'enabled' => true,
+    'settings' => ['person' => (string) $refs['helga']['person']['id']],
+]));
 update_user_meta(get_current_user_id(), 'anna_avatar_id', get_post_thumbnail_id($refs['anna']['person']['id']));
 file_put_contents('/build/refs.json', json_encode($refs));
 file_put_contents('/build/origin', untrailingslashit(site_url()));
@@ -209,6 +220,10 @@ function record_conversation($story, $messages, $time) {
 
 // Familypedia’s creation ability handles facts and relationships only.
 function write_family_page($id, $step) {
+    if (!empty($step['thisIsMe'])) {
+        if (!\Family_Wiki\My_Person::is_person($id)) throw new RuntimeException('Invalid personal family page');
+        update_user_option(get_current_user_id(), \Family_Wiki\My_Person::OPTION, $id);
+    }
     $paragraphs = $step['biography'] ?? [];
     if (isset($step['portrait'])) {
         attach_photo($id, $step['portrait'], 'family');

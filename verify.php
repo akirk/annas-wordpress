@@ -6,6 +6,9 @@ $anna = wp_get_current_user();
 if ((new \AI_Assistant\Assistant_Themes())->get_current_theme_id() !== 'sidebar') {
     throw new RuntimeException('AI Assistant did not restore Anna’s sidebar theme');
 }
+if (\Family_Wiki\My_Person::get() !== (int) $refs['anna']['person']['id']) {
+    throw new RuntimeException('Anna’s personal family page was not restored');
+}
 $portraitUrl = get_the_post_thumbnail_url($refs['anna']['person']['id'], 'full');
 if (!$portraitUrl || get_avatar_url($anna->ID) !== $portraitUrl ||
     get_avatar_url($anna->user_email) !== $portraitUrl ||
@@ -27,6 +30,26 @@ $widgets = verify_read('my-apps/get-widgets', null, 'my-apps-upcoming');
 $byId = array_column($widgets['widgets'], null, 'id');
 if (empty($byId['familypedia-history']['enabled'])) {
     throw new RuntimeException('Family history is missing from Anna’s launcher');
+}
+$familySettings = (array) $byId['familypedia-history']['settings'];
+if (($familySettings['person'] ?? '') !== (string) $refs['helga']['person']['id']) {
+    throw new RuntimeException('Helga was not restored as the family widget’s starting person');
+}
+$familyCard = \Family_Wiki\Highlights::family_history_widget($familySettings);
+if (($familyCard['title'] ?? '') !== 'Helga Auer' ||
+    !str_contains($familyCard['subtitle'] ?? '', 'grandmother')) {
+    throw new RuntimeException('Family widget did not show Helga as Anna’s grandmother');
+}
+$anotherPerson = \Family_Wiki\Highlights::random_family_history_widget($familySettings, (string) $refs['helga']['person']['id']);
+if (is_wp_error($anotherPerson) ||
+    (string) ($anotherPerson['current'] ?? '') === (string) $refs['helga']['person']['id'] ||
+    empty($anotherPerson['title'])) {
+    throw new RuntimeException('Another person did not change the pinned family widget');
+}
+$savedFamilySettings = (array) get_user_option('my_apps_widget_settings_familypedia-history');
+if (($savedFamilySettings['person'] ?? '') !== (string) $refs['helga']['person']['id'] ||
+    (\Family_Wiki\Highlights::family_history_widget($savedFamilySettings)['title'] ?? '') !== 'Helga Auer') {
+    throw new RuntimeException('Exploring another person changed the widget’s saved starting person');
 }
 if (empty($byId['my-apps-upcoming']['enabled'])) {
     throw new RuntimeException('Upcoming is missing from Anna’s launcher');
@@ -65,6 +88,24 @@ verify_read('cook-app/get-recipe', ['id'=>$variation['parent_id']], 'curd cheese
 $shopping = verify_read('memex/get-note', ['id'=>$refs['dumplingList']['id']], '4 more small apricots');
 if (!str_contains($shopping['content'], '45 g potato starch') || !str_contains($shopping['content'], '120 g vegan breadcrumbs')) {
     throw new RuntimeException('Missing ingredients for twelve dumplings');
+}
+if ($refs['dumplingListUpdated']['id'] !== $shopping['id'] ||
+    !str_contains($shopping['content'], '- [x] 4 more small apricots') ||
+    !str_contains($shopping['content'], '- [x] 45 g potato starch') ||
+    !str_contains($shopping['content'], '- [ ] 120 g vegan breadcrumbs') ||
+    !in_array('shopping', $shopping['tags'], true)) {
+    throw new RuntimeException('Shopping update lost the original note, tags or checklist');
+}
+$caption = verify_read('memex/get-note', ['id'=>$refs['captionNote']['id']], 'Rosa checked the caption');
+if ($caption['id'] !== $refs['captionUpdated']['id'] ||
+    !str_contains($caption['content'], '- [x] Check with Rosa before printing.') ||
+    !str_contains($caption['content'], 'Stein, nach dem Regen, 1958.') ||
+    !in_array('archive', $caption['tags'], true)) {
+    throw new RuntimeException('Caption update lost the original note, caption or tags');
+}
+foreach ([$shopping, $caption] as $note) {
+    $copies = get_posts(['post_type'=>'memex_note', 'post_status'=>'any', 'title'=>$note['title'], 'numberposts'=>-1]);
+    if (count($copies) !== 1) throw new RuntimeException('Duplicate updated note: '.$note['title']);
 }
 $plan = $refs['london']['trip'];
 $london = verify_read('travel-app/get-trip', ['id'=>$plan['id']], 'Studio Nord design review in London');
@@ -153,7 +194,7 @@ foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_T
                     return $match[1];
                 }, implode(' ', $bio));
                 if (in_array($person->ID, $stubs, true) !== !$bio ||
-                    trim(preg_replace('/\s+/', ' ', $text)) !== trim($plain.' '.$caption)) {
+                    trim(preg_replace('/\s+/', ' ', $text)) !== trim($plain)) {
                     throw new RuntimeException("Wrong biography or stub status: $title");
                 }
             }

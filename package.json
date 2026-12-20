@@ -3,7 +3,9 @@
   "scripts": {
     "build": "node build.mjs",
     "deploy": "node deploy.mjs",
-    "record": "node recording/record.mjs"
+    "record": "node recording/record.mjs",
+    "check:family": "node recording/check-family.mjs",
+    "deploy:recording": "node deploy-recording.mjs"
   },
   "dependencies": {
     "@php-wasm/node": "3.1.50",

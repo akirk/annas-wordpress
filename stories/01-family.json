@@ -165,7 +165,8 @@
           ]
         }
       }
-    ]
+    ],
+    "recordFamilyTour": true
   },
   {
     "title": "Anna and Matthias",
@@ -208,7 +209,8 @@
           "I met [Matthias](matthias-kern) on a cycling weekend in the Wachau. I’d bent a wheel and he offered to take the train back to Vienna with me. We’ve been going back most summers, lately with [Felix](felix-berger) and [Emma](emma-berger) on their own bikes.",
           "I started putting this family history together when [Mum](eva-berger) brought round a box of loose photographs from [Oma Helga](helga-auer). We’d both been waiting for the other one to do it."
         ],
-        "portrait": "anna"
+        "portrait": "anna",
+        "thisIsMe": true
       }
     ]
   },

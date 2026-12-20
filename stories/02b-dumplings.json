@@ -99,6 +99,36 @@
         "url": "{{dumplingList.view_url}}",
         "link_text": "Shopping for Marillenknödel"
       }
+    },
+    {
+      "prompt": "I bought the apricots and potato starch. Tick those off on the same shopping list.",
+      "intro": "I’ll read the list and tick off those two items, keeping the breadcrumbs unchecked.",
+      "steps": [
+        {
+          "ability": "memex/get-note",
+          "input": {
+            "id": "{{dumplingList.id}}"
+          },
+          "as": "dumplingListBefore",
+          "expect": "From the cupboard"
+        },
+        {
+          "ability": "memex/save-note",
+          "input": {
+            "id": "{{dumplingListBefore.id}}",
+            "content": "For six people · 12 vegan Marillenknödel\n\n- [x] 4 more small apricots\n- [x] 45 g potato starch\n- [ ] 120 g vegan breadcrumbs\n\nFrom the cupboard: 750 g floury potatoes, 180 g flour, 3 tbsp sunflower oil and 3 tbsp sugar.",
+            "title": "Shopping for Marillenknödel"
+          },
+          "as": "dumplingListUpdated",
+          "expect": "- [x] 45 g"
+        }
+      ],
+      "reply": "Updated [your shopping list]({{dumplingListUpdated.view_url}}). Only the vegan breadcrumbs are left to buy.",
+      "navigate": {
+        "url": "{{dumplingListUpdated.view_url}}",
+        "link_text": "Shopping for Marillenknödel"
+      }
     }
-  ]
+  ],
+  "assistantTheme": "admin-classic"
 }

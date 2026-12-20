@@ -28,3 +28,38 @@ export function familyVisits(stories) {
         ? { ...story, steps: [...story.recordPeople.map(visit), ...story.steps.filter((step) => !isPerson(step))] }
         : story);
 }
+
+// Follow the same personal tree and relationship links a visitor can use.
+export async function familyTour({ page, click }, annaId) {
+    await click('.familypedia-footer a[href$="/all/"]');
+    await click(page.getByRole('link', { name: 'Anna Berger', exact: true }).first());
+    await page.locator('.familypedia-you-badge').waitFor();
+    const profile = page.url();
+    await click('.familypedia-footer a[href$="/interactive-tree/"]');
+    const explorer = page.locator('[data-tree-explorer]');
+    await page.locator('.familypedia-explorer__canvas button').first().waitFor();
+    if (Number(await explorer.getAttribute('data-root')) !== annaId ||
+        Number(await explorer.getAttribute('data-me')) !== annaId) {
+        throw Error('Family tree did not start from Anna');
+    }
+    await page.waitForTimeout(4000);
+    await click('[data-tree-zoom="-1"]');
+    await page.waitForTimeout(2500);
+    await page.goto(profile);
+    await click(page.getByRole('link', { name: 'Eva Berger', exact: true }).first());
+    await click(page.getByRole('link', { name: 'Helga Auer', exact: true }).first());
+    const relationship = page.locator('[data-relationship-summary]');
+    await relationship.waitFor();
+    if (!/grandmother/i.test(await relationship.innerText())) throw Error('Helga is not shown as Anna’s grandmother');
+    await page.waitForTimeout(2500);
+    await click('[data-relationship-tree]');
+    const dialog = page.locator('dialog.familypedia-related[open]');
+    await dialog.waitFor();
+    const names = await dialog.locator('.familypedia-related__card strong').allTextContents();
+    if (!['Anna Berger', 'Eva Berger', 'Helga Auer'].every((name) => names.includes(name))) {
+        throw Error('Grandmother connection is missing a generation');
+    }
+    await page.waitForTimeout(6000);
+    await click(dialog.getByRole('button', { name: 'Close', exact: true }));
+    await page.goto(profile);
+}

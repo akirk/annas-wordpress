@@ -1,10 +1,12 @@
+import { screenshotFinalView, showHelga } from './screenshot.mjs';
+import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { capture } from './capture.mjs';
 import { loadStories } from '../stories.mjs';
 import { parseArgs } from 'node:util';
 import { check } from './check.mjs';
 import { site } from './site.mjs';
-import { familyVisits } from './family.mjs';
+import { familyVisits, familyTour } from './family.mjs';
 import { controls } from './browser.mjs';
 import { workspace, person, recipe, note, travel, figure, masterbar, captureToday } from './apps.mjs';
 import { connectStore, addApp } from './store.mjs';
@@ -22,6 +24,7 @@ function date(days) {
 }
 const local = await site(stories);
 let browser, context, page, video;
+let videoStopped = false;
 try {
     browser = await chromium.launch();
     const viewport = { width: 1366, height: 768 };
@@ -132,11 +135,21 @@ try {
                     throw Error('Unhandled ability ' + step.ability);
             }
         }
+        if (story.recordFamilyTour) {
+            video.chapter('Anna’s family tree and Oma Helga');
+            await familyTour(ui, refs.anna.person.id);
+        }
     }
     await go('/my-apps/');
     if (pending.length) throw Error('Missing widgets ' + pending.map((step) => step.input.id).join(', '));
+    await showHelga(page);
     await page.waitForTimeout(3500);
     check(local.php, local.root + '/wp-content/database/.ht.sqlite', stories, date);
+    mkdirSync('dist', { recursive: true });
+    await video.stop();
+    videoStopped = true;
+    await screenshotFinalView(page);
+    console.log('Saved final view in dist/anna.png');
     console.log('Finished in', Math.round((Date.now() - start) / 1000), 'seconds');
 } catch (error) {
     if (page && !page.isClosed()) {
@@ -146,7 +159,7 @@ try {
     throw error;
 } finally {
     try {
-        await video?.stop();
+        if (!videoStopped) await video?.stop();
     } finally {
         local.close();
         await context?.close();

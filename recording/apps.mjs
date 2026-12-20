@@ -203,6 +203,19 @@ export async function person({ page, field, click, submit, upload, type, pause }
         await click('.media-modal .media-button-select:not([disabled])');
         await page.locator('[data-photo-preview] img').waitFor();
     }
+    // Picker labels include birth years (and more detail for duplicate names).
+    // Compare against the live picker so a linked person keeps their label.
+    const labels = await page.locator('#familypedia-people-list option').evaluateAll((options) =>
+        options.map((option) => option.value),
+    );
+    function matchesRelative(value, name) {
+        if (value === name) return true;
+        const candidates = labels.filter((label) =>
+            label === name || label.startsWith(name + ' (') || label.startsWith(name + ' · '),
+        );
+        if (candidates.length > 1) throw Error('Ambiguous family member: ' + name);
+        return candidates.length === 1 && value === candidates[0];
+    }
     for (const key of [
         'born_as',
         'sex',
@@ -214,19 +227,40 @@ export async function person({ page, field, click, submit, upload, type, pause }
         'father',
         'mother',
     ]) {
+        if (input[key] == null) continue;
         const selector = '[name=' + key + ']';
-        if (input[key] != null && (await page.inputValue(selector)) !== input[key]) await field(selector, input[key]);
+        const current = await page.inputValue(selector);
+        if (key === 'father' || key === 'mother') {
+            if (matchesRelative(current, input[key])) continue;
+            if (current) throw Error('Unexpected existing ' + key + ' for ' + input.title + ': ' + current);
+        }
+        if (current !== input[key]) await field(selector, input[key]);
     }
     const children = page.locator('[data-familypedia-repeat="children"] input[type=text]');
     const names = await children.evaluateAll((fields) => fields.map((el) => el.value));
     for (const child of input.children) {
-        if (names.includes(child)) continue;
+        if (names.some((name) => matchesRelative(name, child))) continue;
         if (await children.last().inputValue()) await click('[data-familypedia-repeat="children"] [data-familypedia-add]');
         await field(children.last(), child);
+        names.push(child);
     }
-    for (const [i, row] of (input.marriages || []).entries()) {
+    const marriages = page.locator('[data-familypedia-repeat="marriages"] [data-familypedia-row]');
+    for (const row of input.marriages || []) {
+        const spouses = await marriages.locator('input[name$="[spouse]"]').evaluateAll((fields) =>
+            fields.map((el) => el.value),
+        );
+        let index = spouses.findIndex((name) => matchesRelative(name, row.spouse));
+        if (index < 0) {
+            index = spouses.indexOf('');
+            if (index < 0) {
+                await click('[data-familypedia-repeat="marriages"] [data-familypedia-add]');
+                index = await marriages.count() - 1;
+            }
+            await field(marriages.nth(index).locator('input[name$="[spouse]"]'), row.spouse);
+        }
         for (const [key, value] of Object.entries(row)) {
-            const selector = `[name="marriages[${i}][${key}]"]`;
+            if (key === 'spouse') continue;
+            const selector = `[name="marriages[${index}][${key}]"]`;
             if ((await page.inputValue(selector)) !== value) await field(selector, value);
         }
     }
@@ -266,6 +300,10 @@ export async function person({ page, field, click, submit, upload, type, pause }
                 !wp.data.select('core/editor').isEditedPostDirty(),
         );
         await page.goto(url);
+    }
+    if (step.thisIsMe) {
+        await submit('.familypedia-identity-form button[type=submit]');
+        await page.locator('.familypedia-identity-form').waitFor({ state: 'detached' });
     }
     return id;
 }

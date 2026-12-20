@@ -1,4 +1,7 @@
 <?php
+// Skip email notifications for the temporary recording site.
+add_filter('pre_wp_mail', '__return_false');
+
 // Supply metadata that the front-end forms don't expose. Never create content here.
 $anna_data = json_decode(file_get_contents(dirname(ABSPATH) . '/metadata.json'), true);
 add_action('save_post_memex_note', static function ($id, $post) use ($anna_data) {

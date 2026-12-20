@@ -2,6 +2,8 @@
 
 [Open Anna’s WordPress in Playground](https://playground.wordpress.net/?dock=minimized&blueprint-url=https%3A%2F%2Fwpapps.kirk.at%2Fwp-content%2Fuploads%2Fdemos%2Fanna.zip) · [Download anna.zip](https://wpapps.kirk.at/wp-content/uploads/demos/anna.zip)
 
+[Watch the walkthrough](https://wpapps.kirk.at/wp-content/uploads/demos/anna.mp4) · [Watch at a slower pace](https://wpapps.kirk.at/wp-content/uploads/demos/anna-slower.mp4)
+
 Anna’s recipes, trips, notes and conversations come from one fictional
 WordPress site. We play through her [stories](stories/) once during the build.
 Each visitor gets a fresh copy of the resulting site.
@@ -97,15 +99,31 @@ npm run record
 
 This writes one continuous, silent recording at two playback speeds.
 `dist/anna.mp4` plays at the captured pace and `dist/anna-slower.mp4` plays
-at 75% of that speed. Both have a named MP4 chapter for each story, including
-each entry in a JSON array. Use the chapter menu in a player such as VLC
-to jump between stories.
+at 75% of that speed. `dist/anna.png` captures the final My Apps view at
+twice the recording’s pixel density (2732 × 1536), rendered directly by
+the browser for sharp text on high-density screens. The build saves Helga Auer
+as the family widget’s starting person, and the recorder selects her through
+its Person setting before the closing shot.
+Visitors can use “Another person” to explore; reloading returns to Helga.
+This requires Familypedia’s saved-person setting from PR #86. Both videos have
+a named MP4 chapter for each story, including each entry in a JSON array.
+Use the chapter menu in a player such as VLC to jump between stories.
 
 Use `npm run record -- --speed 8` for a time-lapse or `--speed 4` for a
 slower walkthrough. The default is 1. Speed changes typing, pointer movement
 and pauses. The recorder waits for smooth scrolling to finish at every
 speed. Page loads and saves take their usual time, so doubling the speed
 doesn't halve the duration. You can also slow playback in a video player.
+
+To record and publish both videos and the PNG alongside the demo ZIP, run
+this on the wpapps.kirk.at server:
+
+```sh
+npm run deploy:recording -- --speed 8
+```
+
+This completes the recording and its checks before uploading the three files,
+then verifies each public download. `npm run record` writes the files locally.
 
 The recorder starts one temporary WordPress 7.2 site on localhost. Anna is
 signed in with only My Apps installed from the app list. She customizes the
@@ -135,7 +153,14 @@ from the itinerary.
 
 In Familypedia, Anna starts with her own page. She enters her parents,
 children and partner in the same form. Familypedia creates linked stubs
-when she saves. Later visits fill in selected pages and extend the tree.
+when she saves. She selects **This is me** on her page so relatives and the
+interactive tree use her as their personal reference point. Later visits fill
+in selected pages and extend the tree. After filling in her mother’s family,
+she opens the tree and follows the connection to Oma Helga through Eva.
+When revisiting relatives, Anna keeps the parents, children and partners
+already linked by earlier forms. Run `npm run check:family` to check those
+visits in the browser without recording a video.
+
 The Playground build includes every person’s recorded facts, even when
 the video leaves their page as a stub.
 
@@ -172,6 +197,7 @@ Only run trusted stories and plugins. The runner allows write operations.
   `input`. Each paragraph becomes an editable WordPress block. Link to a
   relative by slug, for example `[Rosa](rosa-leitner)`. Without a
   biography, the person appears in Familypedia’s Stubs list.
+  Set `thisIsMe: true` on Anna’s person step to connect her account to that page.
   In [the family stories](stories/01-family.json), `recordPeople` lists the
   `as` names of people whose forms Anna opens during that chapter. The
   recorder derives children and partners from the full set of family steps.
@@ -190,6 +216,17 @@ Only run trusted stories and plugins. The runner allows write operations.
   or assertion stops the build.
 
 ### Assistant conversations
+
+Set a story’s optional `assistantTheme` to `admin-classic`, `floating-button`
+or `sidebar`. The build saves Anna’s preference; the recorder visibly uses
+`/theme` to switch before that conversation. The last conversation leaves
+Sidebar selected for visitors.
+
+To revise a note, read it with `memex/get-note`, then pass its `id` to
+`memex/save-note` with the revised content. Content replaces the whole body,
+so keep the text and checklist items that should remain. Omit `tags` to
+preserve them. The album caption, dumpling shopping list and London lunch
+show updates to existing notes.
 
 Each story’s `turns` array pairs Anna’s `prompt` with an authored `reply`.
 For a turn with `steps`, add a short `intro` explaining what the assistant

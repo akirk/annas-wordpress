@@ -57,6 +57,14 @@ async function showTurn(page, messages, intro) {
 
 export async function conversation({ page, field, pause }, local, story, refs) {
     await page.waitForFunction(() => window.aiAssistant?.addMessage);
+    if (story.assistantTheme) {
+        await field('#ai-assistant-input', '/theme ' + story.assistantTheme);
+        await Promise.all([
+            page.waitForEvent('load'),
+            page.evaluate((theme) => window.aiAssistant.handleSlashCommand('/theme ' + theme), story.assistantTheme),
+        ]);
+        await page.waitForFunction(() => window.aiAssistant?.addMessage);
+    }
     // Keep the app's composer and renderer. Supply the story as the provider.
     await page.evaluate(() => {
         const panel = document.querySelector('#ai-assistant-messages');
