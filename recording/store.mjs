@@ -58,11 +58,19 @@ export async function addApp({ page, click, field, pause }, path) {
     const slug = Object.keys(apps).find((key) => (routes[key] || '/' + key + '/') === path);
     if (!slug) throw Error('Unknown launcher path ' + path);
     const name = apps[slug];
-    await click('.add-app-btn');
+    if (await page.locator('#ai-assistant-input').isVisible()) {
+        await click('#ai-assistant-link, #ai-assistant-standalone-trigger button');
+    }
+    if (!(await page.locator('#install-software-modal.active').isVisible())) await click('.add-app-btn');
     await field('#app-store-search', name);
     const item = page.locator('.app-store-item').filter({ has: page.getByText(name, { exact: true }) });
     await click(item.locator('button.app-store-install-btn'));
     await page.locator('a.app-link[href$="' + path + '"]').waitFor({ state: 'attached' });
+    if (slug === 'ai-assistant') {
+        await click('#ai-assistant-link, #ai-assistant-standalone-trigger button');
+        await page.locator('#ai-assistant-input').waitFor();
+        return true;
+    }
     await pause(1800);
     await page.waitForTimeout(700);
     await click('#install-software-modal .modal-close:visible');

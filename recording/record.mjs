@@ -49,14 +49,14 @@ try {
     page.setDefaultTimeout(10000);
     const ui = await controls(page, speed);
     await connectStore(page, local);
-    let pending = [];
     const refs = {};
     const go = (path) => page.goto(local.url + path);
     const installed = new Set();
     async function launch(path) {
-        if (installed.has(path) && path === '/cook-app/') return masterbar(ui, 'cook_app', 'recipes');
-        if (installed.has(path) && path === '/memex/') return masterbar(ui, 'memex', 'notes');
-        if (!page.url().startsWith(local.url + '/my-apps/')) {
+        const atHome = page.url().startsWith(local.url + '/my-apps/');
+        if (!atHome && installed.has(path) && path === '/cook-app/') return masterbar(ui, 'cook_app', 'recipes');
+        if (!atHome && installed.has(path) && path === '/memex/') return masterbar(ui, 'memex', 'notes');
+        if (!atHome) {
             const home = page.locator('a[href$="/my-apps/"]:visible').first();
             if (await home.isVisible()) await ui.click(home);
             else await go('/my-apps/');
@@ -64,12 +64,9 @@ try {
         await page.locator('.add-app-btn').waitFor();
         const icon = page.locator('a.app-link[href$="' + path + '"]');
         if (!installed.has(path)) {
-            await addApp(ui, path);
+            const opened = await addApp(ui, path);
             installed.add(path);
-            if (pending.length) {
-                await page.reload();
-                pending = await workspace(ui, pending);
-            }
+            if (opened) return;
         }
         await ui.click(icon);
         await page.waitForURL(local.url + path);
@@ -96,8 +93,13 @@ try {
         const steps = JSON.parse(
             JSON.stringify(story.steps).replace(/{{date ([+-]?\d+) days}}/g, (_, n) => date(n)),
         );
-        if (steps[0].ability === 'my-apps/set-background') {
-            pending = await workspace(ui, steps);
+        if (steps[0].ability.startsWith('my-apps/')) {
+            if (!page.url().startsWith(local.url + '/my-apps/')) {
+                const home = page.locator('a[href$="/my-apps/"]:visible').first();
+                if (await home.isVisible()) await ui.click(home);
+                else await go('/my-apps/');
+            }
+            await workspace(ui, steps);
             continue;
         }
         if (steps[0].ability === 'travel-app/create-travel-plan') {
@@ -141,7 +143,6 @@ try {
         }
     }
     await go('/my-apps/');
-    if (pending.length) throw Error('Missing widgets ' + pending.map((step) => step.input.id).join(', '));
     await showHelga(page);
     await page.waitForTimeout(3500);
     check(local.php, local.root + '/wp-content/database/.ht.sqlite', stories, date);

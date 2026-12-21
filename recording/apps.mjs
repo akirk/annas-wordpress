@@ -1,13 +1,7 @@
-// Widget providers register only after their apps are installed.
+// Add widgets only in their authored chapters, after their content exists.
 export async function workspace({ page, click, pause }, steps) {
-    const ready = [];
-    for (const step of steps) {
-        if (!step.input.id || (await page.locator('.widget-add[value="' + step.input.id + '"]').count()))
-            ready.push(step);
-    }
-    if (!ready.length) return steps;
     await click('.edit-btn');
-    for (const { input, ability } of ready) {
+    for (const { input, ability } of steps) {
         if (ability === 'my-apps/set-background') {
             await click('.bg-btn');
             await click('[data-bg="' + input.background + '"]');
@@ -22,7 +16,16 @@ export async function workspace({ page, click, pause }, steps) {
     }
     await page.keyboard.press('Escape');
     await page.reload();
-    return steps.filter((step) => !ready.includes(step));
+    for (const { input, recordContent } of steps) {
+        if (!recordContent) continue;
+        const widget = page.locator('[data-widget-type="' + input.id + '"]');
+        await widget.waitFor();
+        const text = await widget.innerText();
+        if (!recordContent.some((expected) => text.includes(expected))) {
+            throw Error('Widget has no expected content: ' + input.id + ': ' + text);
+        }
+        await pause(1800);
+    }
 }
 
 export async function recipe({ page, click, field, submit, upload }, { input, photo }) {
@@ -179,19 +182,21 @@ export async function figure({ page, field, click, submit, upload }, { input, ph
     await page.getByText(input.title, { exact: true }).first().waitFor();
 }
 
-export async function person({ page, field, click, submit, upload, type, pause }, step) {
-    const { input, portrait, biography, albumPhoto } = step;
+export async function person(ui, step) {
+    const { page, field, click, submit, upload } = ui;
+    const { input, portrait } = step;
     if (step.newPerson) {
         await click('.familypedia-footer a[href$="/new/"]');
         await field('[name=post_title]', input.title);
+        if (step.thisIsMe) await field('[name=this_is_me]', true);
     } else {
         const link = page.getByRole('link', { name: input.title, exact: true }).first();
         if (!(await link.isVisible())) await click('.familypedia-footer a[href$="/all/"]');
         await click(link);
+        if (step.biographyOnly) return personBiography(ui, step);
         await click('.familypedia-infobox__edit');
         if ((await page.inputValue('[name=post_title]')) !== input.title) throw Error('Wrong relative: ' + input.title);
     }
-    await field('[name=is_stub]', !biography);
     if (portrait) {
         await click('[data-photo-choose]');
         const tab = page.getByRole('tab', { name: 'Upload files' });
@@ -265,6 +270,12 @@ export async function person({ page, field, click, submit, upload, type, pause }
         }
     }
     await submit('.familypedia-form button[type=submit]');
+    if (step.thisIsMe) await page.locator('.familypedia-you-badge').waitFor();
+    return personBiography(ui, step);
+}
+
+async function personBiography({ page, field, click, upload, type, pause }, step) {
+    const { biography, albumPhoto } = step;
     const link = page.locator('a[href*="wp-admin/post.php?post="]:visible').first();
     const id = Number(new URL(await link.getAttribute('href')).searchParams.get('post'));
     if (biography) {
@@ -280,7 +291,25 @@ export async function person({ page, field, click, submit, upload, type, pause }
         );
         for (const [i, text] of biography.entries()) {
             if (i) await page.keyboard.press('Enter');
-            await type(text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'));
+            let offset = 0;
+            for (const match of text.matchAll(/\[([^\]]+)\]\(([a-z0-9-]+)\)/g)) {
+                await type(text.slice(offset, match.index) + match[1]);
+                await page.keyboard.down('Shift');
+                for (const char of match[1]) await page.keyboard.press('ArrowLeft');
+                await page.keyboard.up('Shift');
+                await page.keyboard.press('Control+k');
+                const url = new URL('/familypedia/' + match[2] + '/', page.url()).href;
+                const title = step.linkTargets[match[2]];
+                await field('.block-editor-link-control input[type="text"]', title.split(' ')[0]);
+                const suggestion = page.locator('.block-editor-link-control__search-item')
+                    .filter({ hasText: title }).filter({ hasText: '/familypedia/' });
+                await click(suggestion);
+                await editor.locator('a[href="' + url + '"]').waitFor();
+                await page.keyboard.press('Escape');
+                await page.keyboard.press('ArrowRight');
+                offset = match.index + match[0].length;
+            }
+            await type(text.slice(offset));
         }
         if (albumPhoto) {
             await page.keyboard.press('Enter');
@@ -298,12 +327,26 @@ export async function person({ page, field, click, submit, upload, type, pause }
             () =>
                 !wp.data.select('core/editor').isSavingPost() &&
                 !wp.data.select('core/editor').isEditedPostDirty(),
+            undefined,
+            { timeout: 60000 },
         );
+        const links = await page.evaluate(() => {
+            const content = wp.data.select('core/editor').getEditedPostContent();
+            const document = new DOMParser().parseFromString(content, 'text/html');
+            return [...document.querySelectorAll('a')].map((link) => ({
+                url: link.getAttribute('href'), text: link.textContent,
+            }));
+        });
+        for (const text of biography) {
+            for (const match of text.matchAll(/\[([^\]]+)\]\(([a-z0-9-]+)\)/g)) {
+                const expected = new URL('/familypedia/' + match[2] + '/', url).href;
+                if (!links.some((link) => link.url === expected && link.text === match[1])) {
+                    throw Error('Biography link was not saved: ' + match[0]);
+                }
+            }
+        }
         await page.goto(url);
-    }
-    if (step.thisIsMe) {
-        await submit('.familypedia-identity-form button[type=submit]');
-        await page.locator('.familypedia-identity-form').waitFor({ state: 'detached' });
+        await page.locator('.familypedia-person__stub').waitFor({ state: 'hidden' });
     }
     return id;
 }

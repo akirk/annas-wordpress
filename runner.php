@@ -24,8 +24,15 @@ function resolve_input($value, $refs) {
     if (is_array($value)) {
         return array_map(fn($v) => resolve_input($v, $refs), $value);
     }
-    if (!is_string($value) || !preg_match('/^\{\{(.+)\}\}$/', $value, $matches)) {
+    if (!is_string($value)) {
         return $value;
+    }
+    if (!preg_match('/^\{\{([^{}]+)\}\}$/', $value, $matches)) {
+        return preg_replace_callback('/\{\{[^{}]+\}\}/', static function ($match) use ($refs) {
+            $resolved = resolve_input($match[0], $refs);
+            if (!is_scalar($resolved)) throw new RuntimeException('Cannot embed a non-scalar reference: '.$match[0]);
+            return (string) $resolved;
+        }, $value);
     }
     if (str_starts_with($matches[1], 'date ')) {
         return current_datetime()->modify(substr($matches[1], 5))->format('Y-m-d');

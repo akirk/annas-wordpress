@@ -217,9 +217,23 @@ require __DIR__.'/wp-settings.php';`,
             '-S',
             '127.0.0.1:' + port,
         ],
-        { cwd: root, stdio: 'ignore' },
+        {
+            cwd: root,
+            stdio: 'ignore',
+            // Gutenberg's link previews fetch this same site while REST searches run.
+            env: { ...process.env, PHP_CLI_SERVER_WORKERS: '4' },
+            detached: true,
+        },
     );
-    process.once('exit', () => server.kill());
+    function stopServer() {
+        if (!server.pid) return;
+        try {
+            process.kill(-server.pid, 'SIGTERM');
+        } catch (error) {
+            if (error.code !== 'ESRCH') throw error;
+        }
+    }
+    process.once('exit', stopServer);
     for (let i = 0; i < 50; i++) {
         if (server.exitCode !== null) throw Error('PHP server failed');
         if (
@@ -236,9 +250,10 @@ require __DIR__.'/wp-settings.php';`,
                 root,
                 php,
                 close() {
-                    server.kill();
+                    stopServer();
                     clean();
                     process.off('exit', clean);
+                    process.off('exit', stopServer);
                 },
             };
         }

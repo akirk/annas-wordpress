@@ -33,23 +33,6 @@
     ]
   },
   {
-    "title": "Sunday bike ride",
-    "date": "-8 days",
-    "steps": [
-      {
-        "ability": "memex/save-note",
-        "input": {
-          "title": "Sunday bike ride",
-          "tags": [
-            "Vienna",
-            "family"
-          ],
-          "content": "Felix wants to lead the way along the canal. Take the small pump and stop for poppy seed rolls on the way home."
-        }
-      }
-    ]
-  },
-  {
     "title": "Thursday book club · next pick",
     "date": "-4 days",
     "steps": [
@@ -61,22 +44,6 @@
             "books"
           ],
           "content": "Pia suggested The Door. Dora will bring her translation notes. My turn to host, so borrow two extra chairs and remember tea for Aylin."
-        }
-      }
-    ]
-  },
-  {
-    "title": "A good line for a poster",
-    "date": "-2 days",
-    "steps": [
-      {
-        "ability": "memex/save-note",
-        "input": {
-          "title": "A good line for a poster",
-          "tags": [
-            "sketchbook"
-          ],
-          "content": "On the tram, a child looking out of the window: “All the houses are walking past us.” Black type on a strip of tracing paper?"
         }
       }
     ]

@@ -9,7 +9,7 @@
         {
           "ability": "memex/get-note",
           "input": {
-            "title": "Rosa identified the girl"
+            "title": "Stein, 1958"
           },
           "expect": "Leopold",
           "as": "rosaNote"
@@ -47,7 +47,7 @@
         {
           "ability": "memex/get-note",
           "input": {
-            "title": "The back of the photo"
+            "title": "Stein, 1958"
           },
           "expect": "Regen",
           "as": "photoBack"
@@ -64,27 +64,28 @@
       "reply": "Stein, nach dem Regen, 1958. Helga and Rosa with Papa’s bicycle. Rosa had just cut her own fringe. That’s why she’s wearing the scarf."
     },
     {
-      "prompt": "Save it and add a reminder to check with Rosa before printing.",
-      "intro": "I’ll save the caption with a reminder to check it with Rosa.",
+      "prompt": "Add the caption to the photo note, with a reminder to check with Rosa before printing.",
+      "intro": "I’ll add the caption and reminder to the existing photo note.",
       "steps": [
         {
           "ability": "memex/save-note",
           "input": {
-            "title": "Album caption · Stein, 1958",
-            "content": "Stein, nach dem Regen, 1958. Helga and Rosa with Papa’s bicycle. Rosa had just cut her own fringe. That’s why she’s wearing the scarf.\n\n- [ ] Check with Rosa before printing.\n\n[[Rosa identified the girl]]",
+            "title": "Stein, 1958",
+            "content": "{{rosaNote.content}}\n\n## Caption\n\nStein, nach dem Regen, 1958. Helga and Rosa with Papa’s bicycle. Rosa had just cut her own fringe. That’s why she’s wearing the scarf.\n\n- [ ] Check with Rosa before printing.",
             "tags": [
               "family",
               "archive"
-            ]
+            ],
+            "id": "{{rosaNote.id}}"
           },
           "expect": "Stein",
           "as": "captionNote"
         }
       ],
-      "reply": "Saved the caption and linked it to [Rosa’s account]({{rosaNote.view_url}}).",
+      "reply": "Added the caption and printing reminder to [your photo note]({{captionNote.view_url}}).",
       "navigate": {
         "url": "{{captionNote.view_url}}",
-        "link_text": "Album caption · Stein, 1958"
+        "link_text": "Stein, 1958"
       }
     },
     {
@@ -103,8 +104,8 @@
           "ability": "memex/save-note",
           "input": {
             "id": "{{captionBefore.id}}",
-            "content": "Stein, nach dem Regen, 1958. Helga and Rosa with Papa’s bicycle. Rosa had just cut her own fringe. That’s why she’s wearing the scarf.\n\n- [x] Check with Rosa before printing.\n\nRosa checked the caption. The scarf was hiding her fringe after she cut it herself; the bicycle belonged to Papa.\n\n[[Rosa identified the girl]]",
-            "title": "Album caption · Stein, 1958"
+            "content": "{{rosaNote.content}}\n\n## Caption\n\nStein, nach dem Regen, 1958. Helga and Rosa with Papa’s bicycle. Rosa had just cut her own fringe. That’s why she’s wearing the scarf.\n\n- [x] Check with Rosa before printing.\n\nRosa checked the caption. The scarf was hiding her fringe after she cut it herself; the bicycle belonged to Papa.",
+            "title": "Stein, 1958"
           },
           "as": "captionUpdated",
           "expect": "Rosa checked"
@@ -113,7 +114,7 @@
       "reply": "Updated [the caption note]({{captionUpdated.view_url}}) with Rosa’s confirmation and ticked off the printing check.",
       "navigate": {
         "url": "{{captionUpdated.view_url}}",
-        "link_text": "Album caption · Stein, 1958"
+        "link_text": "Stein, 1958"
       }
     }
   ],

@@ -3,8 +3,12 @@
 export function familyVisits(stories) {
     const isPerson = (step) => step.ability === 'familypedia/create-person';
     const people = stories.flatMap((story) => story.steps || []).filter(isPerson);
+    const linkTargets = Object.fromEntries(people.map(({ input }) => [
+        input.title.toLowerCase().replaceAll(' ', '-'), input.title,
+    ]));
     const created = new Set();
-    function visit(alias) {
+    const visited = new Set();
+    function visit(alias, factsOnly) {
         const step = people.find((person) => person.as === alias);
         if (!step) throw Error('Unknown family member: ' + alias);
         const input = { ...step.input };
@@ -22,10 +26,23 @@ export function familyVisits(stories) {
         created.add(input.title);
         for (const name of [input.father, input.mother, ...input.children]) if (name) created.add(name);
         for (const row of input.marriages || []) created.add(row.spouse);
-        return { ...step, input, newPerson };
+        const biography = factsOnly ? undefined : step.biography;
+        for (const text of biography || []) {
+            for (const match of text.matchAll(/\[([^\]]+)\]\(([a-z0-9-]+)\)/g)) {
+                const title = linkTargets[match[2]];
+                if (!title || !created.has(title)) throw Error('No link target yet for ' + match[0] + ' on ' + input.title);
+            }
+        }
+        const portrait = visited.has(alias) ? undefined : step.portrait;
+        const biographyOnly = visited.has(alias) && !!biography;
+        visited.add(alias);
+        return { ...step, input, newPerson, biography, portrait, linkTargets, biographyOnly };
     }
     return stories.map((story) => story.recordPeople
-        ? { ...story, steps: [...story.recordPeople.map(visit), ...story.steps.filter((step) => !isPerson(step))] }
+        ? { ...story, steps: [
+            ...story.recordPeople.map((alias) => visit(alias, story.recordFactsOnly?.includes(alias))),
+            ...story.steps.filter((step) => !isPerson(step)),
+        ] }
         : story);
 }
 
@@ -52,6 +69,11 @@ export async function familyTour({ page, click }, annaId) {
     await relationship.waitFor();
     if (!/grandmother/i.test(await relationship.innerText())) throw Error('Helga is not shown as Anna’s grandmother');
     await page.waitForTimeout(2500);
+    // Follow the biography links before opening the relationship tree.
+    await click(page.locator('p a[href$="/familypedia/rosa-leitner/"]').first());
+    await page.waitForURL('**/familypedia/rosa-leitner/');
+    await click(page.locator('p a[href$="/familypedia/helga-auer/"]').first());
+    await page.waitForURL('**/familypedia/helga-auer/');
     await click('[data-relationship-tree]');
     const dialog = page.locator('dialog.familypedia-related[open]');
     await dialog.waitFor();

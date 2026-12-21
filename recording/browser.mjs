@@ -4,6 +4,7 @@ export async function controls(page, speed) {
         if (window !== top) return;
         document.addEventListener('DOMContentLoaded', () => {
             const pointer = document.createElement('div');
+            pointer.dataset.recordingCursor = '';
             pointer.style.cssText =
                 'position:fixed;top:0;left:0;z-index:2147483647;pointer-events:none;filter:drop-shadow(0 1px 2px #0006)';
             pointer.innerHTML =

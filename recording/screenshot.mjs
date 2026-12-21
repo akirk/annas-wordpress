@@ -31,8 +31,13 @@ export async function showHelga(page) {
 // Render the final view at twice its CSS resolution for high-density displays.
 export async function screenshotFinalView(page) {
     await showHelga(page);
+    await page.locator('.my-apps-toast').waitFor({ state: 'hidden' });
     const viewport = page.viewportSize();
+    await page.mouse.move(viewport.width - 1, viewport.height - 1);
     const session = await page.context().newCDPSession(page);
+    const cursorStyle = await page.addStyleTag({
+        content: '[data-recording-cursor] { visibility: hidden !important; }',
+    });
     try {
         await session.send('Emulation.setDeviceMetricsOverride', {
             ...viewport,
@@ -55,6 +60,7 @@ export async function screenshotFinalView(page) {
         }
         writeFileSync('dist/anna.png', png);
     } finally {
+        await cursorStyle.evaluate((style) => style.remove());
         await session.send('Emulation.clearDeviceMetricsOverride');
         await session.detach();
     }

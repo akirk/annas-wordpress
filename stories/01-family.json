@@ -1,6 +1,6 @@
 [
   {
-    "title": "The blue biscuit tin",
+    "title": "Starting the family wiki",
     "date": "-730 days",
     "recordPeople": [
       "anna"
@@ -73,17 +73,10 @@
             }
           ]
         }
-      },
-      {
-        "ability": "memex/save-note",
-        "input": {
-          "title": "Things I wish I'd asked Oma",
-          "tags": [
-            "family"
-          ],
-          "content": "Who is next to Helga in the 1958 photo? Was it her sister or a friend from Krems?\n\nMum found another envelope in the blue biscuit tin. Coins, two tram tickets and the missing half of the strudel recipe."
-        }
       }
+    ],
+    "recordFactsOnly": [
+      "anna"
     ]
   },
   {
@@ -91,7 +84,8 @@
     "date": "-730 days",
     "recordPeople": [
       "leopold",
-      "rosa"
+      "rosa",
+      "helga"
     ],
     "steps": [
       {
@@ -113,14 +107,16 @@
         "portrait": "rosa",
         "albumPhoto": "stein-1958"
       }
-    ]
+    ],
+    "recordFamilyTour": true
   },
   {
     "title": "Helga’s children",
     "date": "-730 days",
     "recordPeople": [
       "eva",
-      "helga"
+      "helga",
+      "anna"
     ],
     "steps": [
       {
@@ -166,7 +162,9 @@
         }
       }
     ],
-    "recordFamilyTour": true
+    "recordFactsOnly": [
+      "helga"
+    ]
   },
   {
     "title": "Anna and Matthias",
@@ -205,9 +203,9 @@
           ]
         },
         "biography": [
-          "I grew up in Vienna with my younger brother [Simon](simon-berger). I studied graphic design and spent my first few years at Studio Nord sharing a desk with Julia Steiner. These days I mostly design books and exhibition catalogues.",
-          "I met [Matthias](matthias-kern) on a cycling weekend in the Wachau. I’d bent a wheel and he offered to take the train back to Vienna with me. We’ve been going back most summers, lately with [Felix](felix-berger) and [Emma](emma-berger) on their own bikes.",
-          "I started putting this family history together when [Mum](eva-berger) brought round a box of loose photographs from [Oma Helga](helga-auer). We’d both been waiting for the other one to do it."
+          "Anna grew up in Vienna with her younger brother [Simon](simon-berger). She studied graphic design and spent her first few years at Studio Nord sharing a desk with Julia Steiner. These days she mostly designs books and exhibition catalogues.",
+          "She met [Matthias](matthias-kern) on a cycling weekend in the Wachau. Anna had bent a wheel, and he offered to take the train back to Vienna with her. They have been going back most summers, lately with [Felix](felix-berger) and [Emma](emma-berger) on their own bikes.",
+          "Anna started putting this family history together when her mother [Eva](eva-berger) brought round a box of loose photographs from her grandmother [Helga](helga-auer). They had both been waiting for the other one to do it."
         ],
         "portrait": "anna",
         "thisIsMe": true

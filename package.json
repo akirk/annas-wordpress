@@ -5,6 +5,7 @@
     "deploy": "node deploy.mjs",
     "record": "node recording/record.mjs",
     "check:family": "node recording/check-family.mjs",
+    "check:family-links": "node recording/check-family.mjs --biographies",
     "deploy:recording": "node deploy-recording.mjs"
   },
   "dependencies": {

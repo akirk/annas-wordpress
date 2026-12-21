@@ -33,39 +33,6 @@
     ]
   },
   {
-    "title": "Nina’s opening",
-    "date": "-144 days",
-    "steps": [
-      {
-        "ability": "memex/save-note",
-        "input": {
-          "title": "Nina’s opening",
-          "tags": [
-            "design",
-            "friends"
-          ],
-          "content": "The smallest drawing in the room was a pencil sketch of a supermarket receipt. Sold before I got there. Nina saved the exhibition poster for Emma."
-        }
-      }
-    ]
-  },
-  {
-    "title": "Thursday book club · The Summer Book",
-    "date": "-121 days",
-    "steps": [
-      {
-        "ability": "memex/save-note",
-        "input": {
-          "title": "Thursday book club · The Summer Book",
-          "tags": [
-            "books"
-          ],
-          "content": "Aylin hosted. Everyone remembered a different island. Lea wants us to bring an object from a summer holiday next Thursday. I’ll take the orange chair sketch.\n\n[[Rovinj in five colours]]"
-        }
-      }
-    ]
-  },
-  {
     "title": "Courtyard supper",
     "date": "-106 days",
     "steps": [

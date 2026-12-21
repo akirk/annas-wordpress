@@ -101,7 +101,9 @@ This writes one continuous, silent recording at two playback speeds.
 `dist/anna.mp4` plays at the captured pace and `dist/anna-slower.mp4` plays
 at 75% of that speed. `dist/anna.png` captures the final My Apps view at
 twice the recording’s pixel density (2732 × 1536), rendered directly by
-the browser for sharp text on high-density screens. The build saves Helga Auer
+the browser for sharp text on high-density screens. The screenshot export hides
+the recording cursor and waits for transient notifications to disappear.
+The build saves Helga Auer
 as the family widget’s starting person, and the recorder selects her through
 its Person setting before the closing shot.
 Visitors can use “Another person” to explore; reloading returns to Helga.
@@ -125,14 +127,19 @@ npm run deploy:recording -- --speed 8
 This completes the recording and its checks before uploading the three files,
 then verifies each public download. `npm run record` writes the files locally.
 
-The recorder starts one temporary WordPress 7.2 site on localhost. Anna is
-signed in with only My Apps installed from the app list. She customizes the
-launcher and follows the same [story order](stories.mjs) as the build in one Chromium tab.
+The recorder starts one temporary WordPress 7.2 site on localhost. Concurrent
+PHP workers let Gutenberg’s link-preview requests fetch pages without blocking
+link searches. Anna is signed in with only My Apps installed from the app list.
+She customizes the launcher and follows the same [story order](stories.mjs) as
+the build in one Chromium tab.
 When she first needs an app, she clicks **+ Add**, searches for it, installs
-it and opens it. On return visits Anna also uses the masterbar to open
-Recipes, All Notes and Today from another app’s submenu.
-The family and recipe widgets wait for their apps. The last
-shot returns to the populated launcher.
+it and opens it. After installing AI Assistant, she clicks the new top latch
+and starts chatting directly on the launcher. On return visits Anna also uses
+the masterbar to open Recipes, All Notes and Today from another app’s submenu.
+Anna adds the recipe widget after saving Oma’s strudel, Family History after
+writing the family biographies, and Upcoming after scheduling London. Each
+card shows existing content when she adds it. The last shot returns to the
+populated launcher.
 
 My Apps normally sends installation requests to a parent Playground window.
 Here the local recorder handles those requests, using only the app packages
@@ -148,18 +155,29 @@ groups, with raw inputs and results folded. The replies come from the story
 files, so no AI key is needed. A recording-only plugin supplies photo credits, note tags
 and Anna’s avatar. For Today captures, the recorder supplies the fictional
 time in Memex’s startup response. Other edits use the recording session’s
-clock. Family links appear as plain text, and Travel App derives trip dates
+clock. Anna searches by first name in Gutenberg’s link dialog and chooses the
+correct full name from the suggested Familypedia pages. This requires
+[Familypedia PR #89](https://github.com/akirk/family-wiki/pull/89). She writes each
+biography once its linked relatives have pages or stubs, then follows the links
+between Helga and Rosa during the family tour. Travel App derives trip dates
 from the itinerary.
 
 In Familypedia, Anna starts with her own page. She enters her parents,
 children and partner in the same form. Familypedia creates linked stubs
-when she saves. She selects **This is me** on her page so relatives and the
-interactive tree use her as their personal reference point. Later visits fill
-in selected pages and extend the tree. After filling in her mother’s family,
+when she saves. She checks **This is me** below her name in the new-person
+form before saving, so relatives and the interactive tree use her as their
+personal reference point. The creation-form checkbox requires
+[Familypedia PR #88](https://github.com/akirk/family-wiki/pull/88). Later visits fill
+in selected pages and extend the tree. Biography-only return visits open
+Gutenberg directly. Saving a meaningful biography clears its stub marker
+automatically, using [Familypedia PR #91](https://github.com/akirk/family-wiki/pull/91);
+the recorder never changes the stub checkbox. After filling in her mother’s family,
 she opens the tree and follows the connection to Oma Helga through Eva.
 When revisiting relatives, Anna keeps the parents, children and partners
 already linked by earlier forms. Run `npm run check:family` to check those
-visits in the browser without recording a video.
+visits in the browser without recording a video. `npm run check:family-links`
+also checks the biographies, native link suggestions and saved links, rejecting
+any typed URLs or full-name searches.
 
 The Playground build includes every person’s recorded facts, even when
 the video leaves their page as a stub.
@@ -184,12 +202,16 @@ Keep prerequisites ahead of their use, including the first visit to an app
 before a conversation calls its abilities. For example, Anna saves the
 Marillenknödel recipe early and returns to it later for the vegan variation.
 Dates control the history shown in the imported site independently of playback.
+Keep widget additions after the content they show. A widget step’s optional
+`recordContent` array lists acceptable text the recorder must find on its card.
 Each step uses a registered ability and its normal input schema. Inspect
 `cache/abilities.json` for schemas and `cache/log.json` for inputs and results.
 Only run trusted stories and plugins. The runner allows write operations.
 
 - `as` stores a result. A whole value like `{{london.trip.id}}` resolves to
   the original type, including integers. Array indices start at zero.
+  Embed a scalar reference in text to keep existing content when extending a
+  note, for example `{{rosaNote.content}}` followed by a new caption.
 - `{{date +14 days}}` resolves relative to the build date in Vienna.
   Rebuild regularly to keep London upcoming. The story date backdates new
   WordPress posts and recorded messages.
@@ -202,7 +224,10 @@ Only run trusted stories and plugins. The runner allows write operations.
   `as` names of people whose forms Anna opens during that chapter. The
   recorder derives children and partners from the full set of family steps.
   Only the first person uses Add Person. Each later visit needs a relative
-  created by an earlier form. Keep the build steps in dependency order
+  created by an earlier form. List aliases in `recordFactsOnly` to save their
+  facts and portrait first, then repeat them in a later `recordPeople` visit
+  to write their biography once its link targets exist. Portraits are uploaded
+  only on the first visit. Keep the build steps in dependency order
   because the creation ability resolves names against existing pages.
 - For a dated Travel App activity with a location and time, set `entry` on
   the step to `trip` to type into the trip’s import form or `home` to use
@@ -226,7 +251,10 @@ To revise a note, read it with `memex/get-note`, then pass its `id` to
 `memex/save-note` with the revised content. Content replaces the whole body,
 so keep the text and checklist items that should remain. Omit `tags` to
 preserve them. The album caption, dumpling shopping list and London lunch
-show updates to existing notes.
+show updates to existing notes. The photo inscription, Rosa’s recollection and
+caption share one note; the book club checklist updates its existing note.
+Packing reminders stay on the Rovinj packing list, and Dora’s cooking tips
+live in the chard recipe.
 
 Each story’s `turns` array pairs Anna’s `prompt` with an authored `reply`.
 For a turn with `steps`, add a short `intro` explaining what the assistant

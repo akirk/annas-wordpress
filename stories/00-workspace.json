@@ -1,37 +1,67 @@
-{
-  "title": "Setting up My Apps",
-  "date": "-731 days",
-  "steps": [
-    {
-      "ability": "my-apps/set-background",
-      "input": {
-        "background": "gradient-coral"
-      },
-      "expect": "gradient-coral"
-    },
-    {
-      "ability": "my-apps/set-widget",
-      "input": {
-        "id": "my-apps-upcoming",
-        "enabled": true
+[
+  {
+    "title": "Choosing a background",
+    "date": "-731 days",
+    "steps": [
+      {
+        "ability": "my-apps/set-background",
+        "input": {
+          "background": "gradient-coral"
+        },
+        "expect": "gradient-coral"
       }
-    },
-    {
-      "ability": "my-apps/set-widget",
-      "input": {
-        "id": "cook-recipe",
-        "enabled": true,
-        "settings": {
-          "source": "latest"
-        }
+    ]
+  },
+  {
+    "title": "Oma’s recipe on the launcher",
+    "date": "-180 days",
+    "steps": [
+      {
+        "ability": "my-apps/set-widget",
+        "input": {
+          "id": "cook-recipe",
+          "enabled": true,
+          "settings": {
+            "source": "latest"
+          }
+        },
+        "recordContent": [
+          "Oma Helga’s Apfelstrudel"
+        ]
       }
-    },
-    {
-      "ability": "my-apps/set-widget",
-      "input": {
-        "id": "familypedia-history",
-        "enabled": true
+    ]
+  },
+  {
+    "title": "Family history on the launcher",
+    "date": "-730 days",
+    "steps": [
+      {
+        "ability": "my-apps/set-widget",
+        "input": {
+          "id": "familypedia-history",
+          "enabled": true
+        },
+        "recordContent": [
+          "Helga Auer",
+          "Rosa Leitner"
+        ]
       }
-    }
-  ]
-}
+    ]
+  },
+  {
+    "title": "London on the launcher",
+    "date": "-21 days",
+    "steps": [
+      {
+        "ability": "my-apps/set-widget",
+        "input": {
+          "id": "my-apps-upcoming",
+          "enabled": true
+        },
+        "recordContent": [
+          "Studio Nord design review in London"
+        ]
+      }
+    ]
+  }
+]

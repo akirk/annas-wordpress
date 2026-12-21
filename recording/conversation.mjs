@@ -55,7 +55,7 @@ async function showTurn(page, messages, intro) {
     }
 }
 
-export async function conversation({ page, field, pause }, local, story, refs) {
+export async function conversation({ page, field, click, pause }, local, story, refs) {
     await page.waitForFunction(() => window.aiAssistant?.addMessage);
     if (story.assistantTheme) {
         await field('#ai-assistant-input', '/theme ' + story.assistantTheme);
@@ -64,6 +64,9 @@ export async function conversation({ page, field, pause }, local, story, refs) {
             page.evaluate((theme) => window.aiAssistant.handleSlashCommand('/theme ' + theme), story.assistantTheme),
         ]);
         await page.waitForFunction(() => window.aiAssistant?.addMessage);
+    }
+    if (!(await page.locator('#ai-assistant-input').isVisible())) {
+        await click('#ai-assistant-link, #ai-assistant-standalone-trigger button');
     }
     // Keep the app's composer and renderer. Supply the story as the provider.
     await page.evaluate(() => {

@@ -40,11 +40,14 @@ if (($familyCard['title'] ?? '') !== 'Helga Auer' ||
     !str_contains($familyCard['subtitle'] ?? '', 'grandmother')) {
     throw new RuntimeException('Family widget did not show Helga as Anna’s grandmother');
 }
-$anotherPerson = \Family_Wiki\Highlights::random_family_history_widget($familySettings, (string) $refs['helga']['person']['id']);
+$anotherPerson = \Family_Wiki\Highlights::random_family_history_widget(
+    array_replace($familySettings, ['person'=>'random']),
+    (string) $refs['helga']['person']['id']
+);
 if (is_wp_error($anotherPerson) ||
     (string) ($anotherPerson['current'] ?? '') === (string) $refs['helga']['person']['id'] ||
     empty($anotherPerson['title'])) {
-    throw new RuntimeException('Another person did not change the pinned family widget');
+    throw new RuntimeException('Random family widget did not return another person');
 }
 $savedFamilySettings = (array) get_user_option('my_apps_widget_settings_familypedia-history');
 if (($savedFamilySettings['person'] ?? '') !== (string) $refs['helga']['person']['id'] ||
@@ -98,12 +101,22 @@ if ($refs['dumplingListUpdated']['id'] !== $shopping['id'] ||
 }
 $caption = verify_read('memex/get-note', ['id'=>$refs['captionNote']['id']], 'Rosa checked the caption');
 if ($caption['id'] !== $refs['captionUpdated']['id'] ||
+    $caption['id'] !== $refs['rosaNote']['id'] ||
+    !str_contains($caption['content'], 'In pencil on the back:') ||
+    !str_contains($caption['content'], 'The bicycle belonged to their father Leopold.') ||
     !str_contains($caption['content'], '- [x] Check with Rosa before printing.') ||
     !str_contains($caption['content'], 'Stein, nach dem Regen, 1958.') ||
     !in_array('archive', $caption['tags'], true)) {
     throw new RuntimeException('Caption update lost the original note, caption or tags');
 }
-foreach ([$shopping, $caption] as $note) {
+$bookClub = verify_read('memex/get-note', ['id'=>$refs['bookClub']['id']], 'Leave Pia’s bone folder by the door');
+if ($bookClub['id'] !== $refs['checklist']['id'] ||
+    !str_contains($bookClub['content'], 'Pia suggested The Door.') ||
+    !str_contains($bookClub['content'], 'Dora will bring her translation notes.') ||
+    !str_contains($bookClub['content'], '- [ ] Borrow two chairs')) {
+    throw new RuntimeException('Book club checklist did not update the existing note');
+}
+foreach ([$shopping, $caption, $bookClub] as $note) {
     $copies = get_posts(['post_type'=>'memex_note', 'post_status'=>'any', 'title'=>$note['title'], 'numberposts'=>-1]);
     if (count($copies) !== 1) throw new RuntimeException('Duplicate updated note: '.$note['title']);
 }
@@ -125,6 +138,17 @@ if (!str_contains($lunchNote['content'], 'Tate Modern')) {
     throw new RuntimeException('Lost the optional walk when confirming lunch');
 }
 $people = array_column(\Family_Wiki\Person::get_all(), null, 'post_title');
+$search = new WP_REST_Request('GET', '/wp/v2/search');
+$search->set_query_params(['search'=>'Simon Berger', 'type'=>'post', 'subtype'=>'any']);
+$response = rest_do_request($search);
+$suggested = false;
+if ($response->get_status() === 200) {
+    foreach ($response->get_data() as $result) {
+        if ($result['id'] === (int) $people['Simon Berger']->ID &&
+            $result['url'] === \Family_Wiki\Person::url($people['Simon Berger'])) $suggested = true;
+    }
+}
+if (!$suggested) throw new RuntimeException('Familypedia is missing from Gutenberg link suggestions');
 $stubs = wp_list_pluck(\Family_Wiki\Stubs::people(), 'ID');
 $expected = [];
 foreach (json_decode(file_get_contents('/build/stories.json'), true, 512, JSON_THROW_ON_ERROR) as $story) {
